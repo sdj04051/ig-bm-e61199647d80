@@ -2161,6 +2161,53 @@
     white-space: nowrap;
   }
 
+
+  /* === LARGER PC BOOK COVERS + OVERLAPPING STACK (NO COUNT BADGE) === */
+  .bk-cal-more { display: none !important; }
+  .bk-cal-stack {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin-top: 4px !important;
+    width: 100% !important;
+    min-height: 44px !important;
+  }
+  .bk-cal-stack .bk-cal-thumb,
+  .bk-cal-stack .bk-cal-thumb-ph {
+    width: 28px !important;
+    height: 40px !important;
+    object-fit: cover !important;
+    border-radius: 4px !important;
+    border: 1.5px solid #FFFFFF !important;
+    box-shadow: 0 2px 6px rgba(84, 55, 70, 0.22) !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+  }
+  .bk-cal-stack > *:not(:first-child) {
+    margin-left: -12px !important;
+  }
+  @media (min-width: 720px) {
+    .bk-cal-cell {
+      min-height: 112px !important;
+      padding: 6px 4px 8px !important;
+    }
+    .bk-cal-stack {
+      min-height: 76px !important;
+      margin-top: 6px !important;
+    }
+    .bk-cal-stack .bk-cal-thumb,
+    .bk-cal-stack .bk-cal-thumb-ph {
+      width: 48px !important;
+      height: 68px !important;
+      border-radius: 6px !important;
+      border: 2px solid #FFFFFF !important;
+      box-shadow: 0 3px 10px rgba(84, 55, 70, 0.22) !important;
+    }
+    .bk-cal-stack > *:not(:first-child) {
+      margin-left: -18px !important;
+    }
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 <script src="./sync.js?v=20261228v3"></script>
@@ -2942,27 +2989,27 @@
       num.textContent = d;
       cell.appendChild(num);
       if (hits.length) {
-        const b0 = hits[0];
-        if (b0.cover) {
-          const im = document.createElement("img");
-          im.className = "bk-cal-thumb";
-          im.src = b0.cover;
-          im.alt = b0.title;
-          cell.appendChild(im);
-        } else {
-          const ph = document.createElement("div");
-          ph.className = "bk-cal-thumb-ph";
-          ph.style.background = b0.color || "#F7DCE6";
-          ph.style.color = fgFor(b0.color);
-          ph.textContent = b0.title.slice(0, 8);
-          cell.appendChild(ph);
-        }
-        if (hits.length > 1) {
-          const mr = document.createElement("span");
-          mr.className = "bk-cal-more";
-          mr.textContent = hits.length;
-          cell.appendChild(mr);
-        }
+        const stack = document.createElement("div");
+        stack.className = "bk-cal-stack";
+        hits.slice(0, 3).forEach((bk, idx) => {
+          if (bk.cover) {
+            const im = document.createElement("img");
+            im.className = "bk-cal-thumb";
+            im.src = bk.cover;
+            im.alt = bk.title;
+            im.style.zIndex = String(10 - idx);
+            stack.appendChild(im);
+          } else {
+            const ph = document.createElement("div");
+            ph.className = "bk-cal-thumb-ph";
+            ph.style.background = "#F7DCE6";
+            ph.style.color = "#BA4A77";
+            ph.textContent = bk.title.slice(0, 4);
+            ph.style.zIndex = String(10 - idx);
+            stack.appendChild(ph);
+          }
+        });
+        cell.appendChild(stack);
       }
       cell.addEventListener("click", () => { calSel = key; renderCal(); });
       grid.appendChild(cell);
