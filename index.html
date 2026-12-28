@@ -1025,6 +1025,39 @@
     }
   }
 
+
+  /* === EQUAL HEIGHT 6 TABS (no active tab clipping!) === */
+  @media (max-width: 719px) {
+    .cy-tabs-mobile {
+      overflow-x: auto !important;
+      overflow-y: visible !important;
+      align-items: flex-end !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      gap: 3px !important;
+    }
+    .cy-tabs-mobile .cy-tab,
+    .cy-tabs-mobile .cy-tab.active {
+      height: 36px !important;
+      padding: 0 12px !important;
+      margin: 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-sizing: border-box !important;
+      font-size: 13px !important;
+      line-height: 1 !important;
+      border-radius: 10px 10px 0 0 !important;
+      border-bottom: 0 !important;
+      flex-shrink: 0 !important;
+    }
+    .cy-outer {
+      border-radius: 0 0 12px 12px !important;
+      border-top: 1.5px solid #E09BB8 !important;
+      margin-top: 0 !important;
+    }
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
