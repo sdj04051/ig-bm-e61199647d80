@@ -1776,6 +1776,68 @@
     }
   }
 
+
+  /* === SOFT PINK ACTIVE TAB + SEAMLESS BORDER + ZERO RIGHT-EDGE CLIPPING === */
+  .cy-tabs-mobile .cy-tab {
+    background: #F6DCE7 !important;
+    color: #8F5A72 !important;
+    border-color: #E3A7C1 !important;
+    border-bottom: 1.5px solid #E3A7C1 !important;
+  }
+  .cy-tabs-mobile .cy-tab.active {
+    background: #FCEBF2 !important;
+    color: #BA4A77 !important;
+    border-color: #C95E89 !important;
+    border-bottom-color: #FCEBF2 !important;
+    position: relative !important;
+    z-index: 3 !important;
+  }
+  @media (max-width: 719px) {
+    .cy-tabs-mobile {
+      display: flex !important;
+      gap: 1px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      overflow: visible !important;
+      box-sizing: border-box !important;
+    }
+    .cy-tabs-mobile .cy-tab,
+    .cy-tabs-mobile .cy-tab.active {
+      flex: 1 1 0 !important;
+      min-width: 0 !important;
+      font-size: 11px !important;
+      padding: 0 !important;
+      letter-spacing: -0.03em !important;
+      border-width: 1.5px !important;
+      border-radius: 7px 7px 0 0 !important;
+      white-space: nowrap !important;
+      text-align: center !important;
+      box-sizing: border-box !important;
+    }
+    .cy-tabs-mobile .cy-tab[href="./index.html"],
+    .cy-tabs-mobile .cy-tab[href="./index.html"].active {
+      flex: 0 0 32px !important;
+      width: 32px !important;
+      min-width: 32px !important;
+      max-width: 32px !important;
+    }
+  }
+  @media (min-width: 720px) {
+    .cy-tabs .cy-tab {
+      background: #F6DCE7 !important;
+      color: #8F5A72 !important;
+      border-color: #E3A7C1 !important;
+    }
+    .cy-tabs .cy-tab.active {
+      background: #FCEBF2 !important;
+      color: #BA4A77 !important;
+      border-color: #C95E89 !important;
+      border-left-color: #FCEBF2 !important;
+    }
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
