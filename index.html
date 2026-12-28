@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-wide>
+<html lang="ko">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
@@ -13,53 +13,28 @@
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=2" />
 <title>소희의 미니홈피</title>
 <style>
-  /*
-   * 3가지 후보:
-   * 1) 딸기우유 팩·파스텔 틴케이스 (부드러운 핑크 바탕, 흰 라벨 스티커와 둥근 도장)
-   * 2) 노란 포스트잇 코르크보드 (따뜻한 우드 바탕, 각진 메모지)
-   * 3) 네이비 밤하늘 다이어리 (짙은 남색 바탕, 별 스티커)
-   * 선택: 1) 딸기우유 틴케이스 — 소희(봄라이트·파우더 핑크·고양이 딸기·귀여운 무드)에 딱 맞는 색감.
-   * 바닥색은 딸기우유 핑크(#FCEAF0), 위에는 맑은 우유빛 시트(#FFFDFC)와 로즈베리 잉크(#4E2836)로 4.5:1 이상 대비를 지킨다.
-   */
   :root {
-    --ground: #FCE4DF;
-    --ground-deep: #F4CCC5;
-    --surface: #FFFAF8;
-    --surface-soft: #FFF1EE;
-    --line: #EBB3AB;
-    --ink: #4D2B28;
-    --ink-muted: #825753;
-    --berry: #DE6B68;
-    --berry-dark: #B8494A;
-    --berry-soft: #FCE0DA;
-    --mint: #3D8B74;
-    --mint-soft: #E4F5EE;
-    --amber: #B26A22;
-    --amber-soft: #FFF1DA;
-    --shadow: 0 4px 0 rgba(222, 107, 104, 0.14);
-    --radius: 16px;
-    --font-display: 'Jua', 'Pretendard', sans-serif;
-    --font-body: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --ground: #2B1B1B;
-      --ground-deep: #1E1218;
-      --surface: #3A2524;
-      --surface-soft: #462E2C;
-      --line: #543746;
-      --ink: #FCEBF1;
-      --ink-muted: #D2AFC0;
-      --berry: #EE8A86;
-      --berry-dark: #FF9CBA;
-      --berry-soft: #4F2A3B;
-      --mint: #6AD2AE;
-      --mint-soft: #1F3E33;
-      --amber: #F5C26B;
-      --amber-soft: #46351B;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-    }
+    --bg: #F6DCE7;
+    --grid: rgba(255, 255, 255, 0.58);
+    --shell: #FBEBF1;
+    --shell-line: #E09BB8;
+    --dash: #E3A7C1;
+    --paper: #FFFFFF;
+    --soft: #FFF4F8;
+    --pink: #E0709C;
+    --pink-dark: #BA4A77;
+    --pink-tab: #E682A9;
+    --pink-soft: #FDE5EE;
+    --tag-pink: #E86B97;
+    --tag-lilac: #A98AD4;
+    --tag-rose: #D9658A;
+    --ink: #422533;
+    --muted: #7C5868;
+    --green: #3A8E74;
+    --green-soft: #E5F5EF;
+    --amber: #A66517;
+    --amber-soft: #FFF1DC;
+    --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -67,773 +42,745 @@
   html, body {
     margin: 0;
     padding: 0;
-    background: var(--ground);
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 16px 16px;
     color: var(--ink);
-    font-family: var(--font-body);
-    line-height: 1.48;
+    font-family: var(--font);
+    font-size: 13px;
+    line-height: 1.45;
     min-height: 100%;
-    overflow-x: hidden;
   }
 
   body {
-    padding: 14px 12px calc(34px + env(safe-area-inset-bottom));
-    background-color: var(--ground);
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.52) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.52) 1px, transparent 1px);
-    background-size: 20px 20px;
+    padding: 12px 10px calc(28px + env(safe-area-inset-bottom));
   }
 
-  @media (prefers-color-scheme: dark) {
-    body {
-      background-image:
-        radial-gradient(circle at 14% 8%, rgba(242,124,162,0.12) 0, rgba(242,124,162,0) 40%);
-    }
-  }
-
-  .wrap {
+  /* Outer Cyworld binder shell */
+  .cy-shell {
     max-width: 920px;
     margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  /* Hero */
-  .hero {
-    background: var(--surface);
-    border: 1.5px solid var(--line);
-    border-radius: 28px;
-    padding: 20px 20px 18px;
-    box-shadow: var(--shadow);
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
     position: relative;
-    overflow: hidden;
   }
 
-  .hero-top {
+  /* Mobile-first folder tabs on top edge */
+  .cy-tabs-mobile {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    gap: 3px;
+    padding: 0 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: relative;
+    z-index: 2;
+    margin-bottom: -1px;
   }
+  .cy-tabs-mobile::-webkit-scrollbar { display: none; }
 
-  .hero-title-group {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 0;
-  }
-
-  .berry-mark {
-    width: 48px;
-    height: 48px;
+  .cy-tab {
     flex-shrink: 0;
+    min-height: 36px;
+    padding: 0 11px;
+    border: 1.5px solid var(--pink-dark);
+    border-bottom: 1.5px solid var(--shell-line);
+    border-radius: 9px 9px 0 0;
+    background: var(--pink-tab);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-family: var(--font);
+  }
+  .cy-tab.active {
+    background: var(--paper);
+    color: var(--pink-dark);
+    border-color: var(--shell-line);
+    border-bottom-color: var(--paper);
   }
 
-  h1 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: 26px;
-    letter-spacing: -0.01em;
-    color: var(--ink);
+  .cy-outer {
+    background: var(--shell);
+    border: 2px solid var(--shell-line);
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: 0 4px 16px rgba(186, 74, 119, 0.14);
   }
 
-  .subtitle {
-    margin: 2px 0 0;
-    font-size: 13px;
-    color: var(--ink-muted);
-  }
-
-  .stat-row {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .cy-dashed {
+    border: 1.5px dashed var(--dash);
+    border-radius: 10px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.45);
+    display: flex;
+    flex-direction: column;
     gap: 10px;
   }
 
-  .stat-box {
-    background: var(--surface-soft);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 12px 10px;
-    text-align: center;
+  /* Header counts & title */
+  .cy-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+    padding: 2px 4px 4px;
+  }
+  .cy-counts {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+  }
+  .cy-counts b { color: #E04F82; }
+  .cy-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: var(--pink-dark);
+    margin: 0;
+  }
+  .cy-url {
+    font-size: 10.5px;
+    color: var(--muted);
+    word-break: break-all;
   }
 
-  .stat-num {
-    font-family: var(--font-display);
-    font-size: 24px;
-    color: var(--berry-dark);
-    line-height: 1.1;
+  /* 2-column binder layout on desktop */
+  .cy-book {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
   }
 
-  .stat-label {
-    font-size: 12px;
-    color: var(--ink-muted);
-    margin-top: 4px;
+  .cy-rings { display: none; }
+
+  /* Left profile box */
+  .cy-left {
+    background: var(--paper);
+    border: 1.5px solid var(--shell-line);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
 
-  /* Grid for wide screens */
-  .grid {
+  .cy-today {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--dash);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 11px;
+    background: var(--soft);
+  }
+  .cy-today-label {
+    font-weight: 900;
+    color: var(--pink-dark);
+    letter-spacing: 0.03em;
+  }
+  .cy-today-mood {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .cy-profile-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .cy-photo {
+    width: 92px;
+    height: 92px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 2px solid var(--shell-line);
+    padding: 2px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .cy-bio {
+    font-size: 12.5px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .cy-bio strong {
+    display: block;
+    font-size: 14px;
+    color: var(--pink-dark);
+    margin-bottom: 2px;
+  }
+  .cy-bio-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+    border-top: 1px dashed var(--dash);
+    padding-top: 6px;
+  }
+
+  .cy-left-links {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .cy-mini-btn {
+    min-height: 36px;
+    border: 1px dashed var(--shell-line);
+    border-radius: 7px;
+    background: var(--soft);
+    color: var(--pink-dark);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px;
+  }
+  .cy-mini-btn.solid {
+    background: var(--pink);
+    border: 1px solid var(--pink-dark);
+    color: #fff;
   }
 
-  @media (min-width: 740px) {
-    .grid {
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-      align-items: start;
-    }
-    .span-2 {
-      grid-column: 1 / -1;
-    }
+  /* Right main white sheet */
+  .cy-right {
+    background: var(--paper);
+    border: 1.5px solid var(--shell-line);
+    border-radius: 10px;
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
   }
 
-  .panel {
-    background: var(--surface);
-    border: 1.5px solid var(--line);
-    border-radius: var(--radius);
-    padding: 18px;
-    box-shadow: var(--shadow);
-    min-width: 0;
-  }
-
-  .panel-head {
+  /* Cyworld section title */
+  .sec-head {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 12px;
+    border-bottom: 1.5px solid var(--pink-soft);
+    padding-bottom: 4px;
+    margin-bottom: 8px;
   }
-
-  h2 {
+  .sec-head h2 {
     margin: 0;
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: 19px;
-    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 900;
+    color: var(--pink-dark);
+    letter-spacing: 0.01em;
+  }
+  .sec-note {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
   }
 
-  .panel-note {
-    font-size: 12px;
-    color: var(--ink-muted);
-    white-space: nowrap;
-  }
-
-  /* Daily check buttons */
-  .check-list {
+  /* Updated news 2-col table */
+  .news-wrap {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
   }
-
-  .check-item {
+  .news-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .news-item {
     display: flex;
     align-items: center;
-    gap: 12px;
-    width: 100%;
-    min-height: 50px;
-    padding: 10px 14px;
-    border: 1.5px solid var(--line);
-    border-radius: 16px;
-    background: var(--surface-soft);
+    gap: 6px;
+    font-size: 12.5px;
     color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 14px;
-    text-align: left;
-    cursor: pointer;
-    transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    text-decoration: none;
   }
-
-  .check-item:active {
-    transform: scale(0.985);
-  }
-
-  .check-item.done {
-    background: var(--mint-soft);
-    border-color: var(--mint);
-    color: var(--ink);
-  }
-
-  .tick {
-    width: 24px;
-    height: 24px;
-    border-radius: 999px;
-    border: 2px solid var(--berry);
-    background: var(--surface);
+  .cy-badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
-    font-size: 13px;
-    color: transparent;
-    transition: all 0.15s ease;
-  }
-
-  .check-item.done .tick {
-    background: var(--mint);
-    border-color: var(--mint);
+    font-size: 10.5px;
+    font-weight: 800;
     color: #fff;
-  }
-
-  .check-text {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .check-title {
-    font-weight: 600;
-    display: block;
-  }
-
-  .check-item.done .check-title {
-    text-decoration: line-through;
-    opacity: 0.78;
-  }
-
-  .check-sub {
-    font-size: 12px;
-    color: var(--ink-muted);
-    display: block;
-    margin-top: 1px;
-  }
-
-  /* Timeline / Announcement rows */
-  .date-list {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-  }
-
-  .date-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 11px;
-    width: 100%;
-    min-height: 54px;
-    padding: 11px 13px;
-    border-radius: 16px;
-    border: 1.5px solid var(--line);
-    background: var(--surface-soft);
-    color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 13.5px;
-    text-align: left;
-    cursor: pointer;
-    transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
-  }
-
-  .date-item:active { transform: scale(0.988); }
-
-  .date-item.done {
-    background: var(--berry-soft);
-    border-color: var(--berry);
-  }
-
-  .date-pill {
-    min-width: 58px;
-    padding: 5px 6px;
-    border-radius: 12px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    font-family: var(--font-display);
-    font-size: 14px;
-    text-align: center;
-    color: var(--berry-dark);
-    flex-shrink: 0;
-    line-height: 1.2;
-  }
-
-  .date-item.done .date-pill {
-    background: var(--berry);
-    color: #fff;
-    border-color: var(--berry);
-  }
-
-  .date-body { flex: 1; min-width: 0; }
-  .date-title { font-weight: 600; display: block; }
-  .date-sub { font-size: 12px; color: var(--ink-muted); display: block; margin-top: 2px; }
-
-  .status-tag {
-    font-size: 11px;
-    font-weight: 600;
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: var(--amber-soft);
-    color: var(--amber);
-    flex-shrink: 0;
-    margin-top: 2px;
-  }
-
-  .date-item.done .status-tag {
-    background: var(--surface);
-    color: var(--berry-dark);
-  }
-
-  /* Filter tabs */
-  .tabs {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 12px;
-    overflow-x: auto;
-    padding-bottom: 2px;
-  }
-
-  .tab-btn {
-    min-height: 44px;
-    padding: 0 15px;
-    border-radius: 999px;
-    border: 1.5px solid var(--line);
-    background: var(--surface-soft);
-    color: var(--ink-muted);
-    font-family: var(--font-body);
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
+    padding: 1px 6px;
+    border-radius: 4px;
     flex-shrink: 0;
   }
+  .b-bm { background: var(--tag-pink); }
+  .b-job { background: var(--tag-lilac); }
+  .b-ev { background: var(--tag-rose); }
 
-  .tab-btn.active {
-    background: var(--berry);
-    border-color: var(--berry);
-    color: #fff;
-  }
-
-  /* Job summary card */
-  .job-box {
-    background: var(--surface-soft);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 13px 14px;
-    font-size: 13.5px;
-    margin-bottom: 12px;
-  }
-
-  .job-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 4px 0;
-    border-bottom: 1px dashed var(--line);
-  }
-
-  .job-row:last-child { border-bottom: none; }
-  .job-k { color: var(--ink-muted); flex-shrink: 0; }
-  .job-v { font-weight: 600; text-align: right; }
-
-  /* Personal note */
-  .note-area {
-    width: 100%;
-    min-height: 82px;
-    border: 1.5px solid var(--line);
-    border-radius: 16px;
-    background: var(--surface-soft);
-    color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 14px;
-    padding: 12px 14px;
-    resize: vertical;
-  }
-
-  .note-area:focus {
-    outline: 2px solid var(--berry);
-    outline-offset: 1px;
-  }
-
-  .note-saved {
-    font-size: 12px;
-    color: var(--ink-muted);
-    margin-top: 6px;
-    min-height: 18px;
-  }
-
-  /* Quick prompt links */
-  .quick-actions {
+  .news-counts {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    border-top: 1px dashed var(--dash);
+    border-left: 1px dashed var(--dash);
   }
-
-  .action-link {
+  .nc-cell {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 46px;
-    padding: 10px 12px;
-    border-radius: 16px;
-    background: var(--berry-soft);
-    border: 1.5px solid var(--line);
-    color: var(--berry-dark);
-    text-decoration: none;
-    font-size: 13.5px;
-    font-weight: 700;
-    text-align: center;
-    transition: transform 0.12s ease, background 0.15s ease;
-  }
-
-  .action-link:active { transform: scale(0.975); }
-
-  .action-link.primary {
-    background: var(--berry);
-    border-color: var(--berry);
-    color: #fff;
-  }
-
-  .footer {
-    text-align: center;
-    font-size: 12px;
-    color: var(--ink-muted);
-    padding: 6px 0 4px;
-  }
-
-
-  .nav-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .nav-card {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    padding: 14px 15px;
-    border-radius: 18px;
-    background: var(--surface-soft);
-    border: 1.5px solid var(--line);
-    color: var(--ink);
-    text-decoration: none;
-    transition: transform 0.12s ease;
-  }
-  .nav-card:active { transform: scale(0.98); }
-  .nav-card.main-bm {
-    grid-column: span 2;
-    background: var(--berry);
-    border-color: var(--berry);
-    color: #fff;
-    flex-direction: row;
-    align-items: center;
     justify-content: space-between;
+    padding: 5px 8px;
+    font-size: 12px;
+    border-right: 1px dashed var(--dash);
+    border-bottom: 1px dashed var(--dash);
+    background: var(--soft);
   }
-  .nav-title { font-size: 15px; font-weight: 800; }
-  .nav-sub { font-size: 12px; opacity: 0.86; }
-  .nav-arrow { font-size: 18px; font-weight: 800; }
+  .nc-cell b { color: #E04F82; }
 
+  /* Category jump chips */
   .chip-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 7px;
+    gap: 6px;
   }
   .cat-jump {
     display: inline-flex;
     align-items: center;
-    min-height: 36px;
-    padding: 0 12px;
+    min-height: 32px;
+    padding: 0 10px;
     border-radius: 999px;
-    background: var(--surface-soft);
-    border: 1.5px solid var(--line);
-    color: var(--ink);
+    border: 1px dashed var(--shell-line);
+    background: var(--soft);
+    color: var(--pink-dark);
+    font-size: 12px;
+    font-weight: 700;
     text-decoration: none;
+  }
+
+  /* Checklists & Todo */
+  .check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .check-item {
+    width: 100%;
+    border: 1px dashed var(--dash);
+    border-radius: 8px;
+    background: var(--soft);
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-align: left;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: var(--font);
+  }
+  .check-item.done {
+    background: var(--green-soft);
+    border-color: #9DD1BF;
+  }
+  .tick {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    border: 1.5px solid var(--shell-line);
+    background: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 900;
+    color: transparent;
+    flex-shrink: 0;
+  }
+  .check-item.done .tick {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+  .check-text { flex: 1; min-width: 0; }
+  .check-title {
+    display: block;
     font-size: 12.5px;
     font-weight: 700;
   }
-
-  .rec-job {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    padding: 12px 13px;
-    border-radius: 16px;
-    background: var(--surface-soft);
-    border: 1.5px solid var(--line);
-    text-decoration: none;
-    color: var(--ink);
+  .check-item.done .check-title {
+    text-decoration: line-through;
+    color: var(--muted);
   }
-  .rec-job + .rec-job { margin-top: 8px; }
-  .rec-job-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
-  .rec-job-co { font-size: 14px; font-weight: 800; color: var(--berry-dark); }
-  .rec-job-date { font-size: 11.5px; color: var(--ink-muted); font-weight: 600; flex-shrink: 0; }
-  .rec-job-title { font-size: 13.5px; font-weight: 700; }
-  .rec-job-meta { font-size: 12px; color: var(--ink-muted); }
-
+  .check-sub {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+  }
 
   .todo-form {
     display: flex;
-    gap: 8px;
-    margin-bottom: 10px;
+    gap: 6px;
+    margin-bottom: 8px;
   }
   .todo-input {
     flex: 1;
     min-width: 0;
-    min-height: 44px;
-    padding: 0 12px;
-    border: 1.5px solid var(--line);
-    border-radius: 14px;
-    background: var(--surface-soft);
+    min-height: 38px;
+    padding: 0 10px;
+    border: 1.5px solid var(--shell-line);
+    border-radius: 8px;
+    background: #fff;
     color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 14px;
-  }
-  .todo-input:focus {
-    outline: 2px solid var(--berry);
-    outline-offset: 1px;
+    font-family: var(--font);
+    font-size: 13px;
   }
   .todo-add-btn {
-    min-height: 44px;
-    padding: 0 14px;
-    border-radius: 14px;
-    border: 0;
-    background: var(--berry);
+    min-height: 38px;
+    padding: 0 12px;
+    border: 1px solid var(--pink-dark);
+    border-radius: 8px;
+    background: var(--pink);
     color: #fff;
-    font-family: var(--font-body);
-    font-size: 13.5px;
-    font-weight: 700;
-    flex-shrink: 0;
+    font-size: 12.5px;
+    font-weight: 800;
+    font-family: var(--font);
     cursor: pointer;
+    flex-shrink: 0;
   }
   .todo-row {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
   }
-  .todo-row .check-item {
-    flex: 1;
-    min-width: 0;
-  }
+  .todo-row .check-item { flex: 1; min-width: 0; }
   .todo-del-btn {
-    width: 36px;
-    height: 36px;
-    border-radius: 12px;
-    border: 1.5px solid var(--line);
-    background: transparent;
-    color: var(--ink-muted);
+    width: 32px;
+    height: 32px;
+    border: 1px dashed var(--shell-line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--muted);
     font-size: 16px;
     line-height: 1;
-    flex-shrink: 0;
     cursor: pointer;
+    flex-shrink: 0;
   }
-  .todo-empty {
-    font-size: 13px;
-    color: var(--ink-muted);
-    padding: 8px 2px;
-  }
+  .todo-empty { font-size: 12px; color: var(--muted); padding: 6px 2px; }
 
-
-  /* Cyworld mini-hompy skin */
-  .cy-outer {
-    border: 2px solid var(--line);
-    border-radius: 20px;
-    padding: 10px;
-    background: rgba(255, 250, 248, 0.65);
-    box-shadow: 0 6px 18px rgba(184, 73, 74, 0.12);
+  /* Job cards */
+  .rec-job {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 9px 11px;
+    border: 1px dashed var(--dash);
+    border-radius: 8px;
+    background: var(--soft);
+    text-decoration: none;
+    color: var(--ink);
   }
-  .cy-topbar {
+  .rec-job + .rec-job { margin-top: 6px; }
+  .rec-job-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .rec-job-co { font-size: 13px; font-weight: 800; color: var(--pink-dark); }
+  .rec-job-date { font-size: 10.5px; color: var(--muted); font-weight: 600; flex-shrink: 0; }
+  .rec-job-title { font-size: 12.5px; font-weight: 700; }
+  .rec-job-meta { font-size: 11px; color: var(--muted); }
+
+  /* Timeline */
+  .filter-row {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+  .filter-btn {
+    min-height: 30px;
+    padding: 0 10px;
+    border: 1px solid var(--shell-line);
+    border-radius: 6px;
+    background: var(--soft);
+    color: var(--pink-dark);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--font);
+  }
+  .filter-btn.active {
+    background: var(--pink);
+    border-color: var(--pink-dark);
+    color: #fff;
+  }
+  .date-list { display: flex; flex-direction: column; gap: 5px; }
+  .date-item {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 9px;
+    border: 1px dashed var(--dash);
+    border-radius: 8px;
+    background: var(--soft);
+    cursor: pointer;
+  }
+  .date-item.done { opacity: 0.55; text-decoration: line-through; }
+  .date-pill {
+    min-width: 44px;
+    text-align: center;
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 0.04em;
-    color: var(--berry-dark);
-    padding: 4px 6px 10px;
-    font-family: var(--font-body);
+    color: #fff;
+    background: var(--tag-pink);
+    padding: 2px 5px;
+    border-radius: 5px;
+    flex-shrink: 0;
   }
-  .cy-counts span {
-    color: #E05353;
-    margin-left: 3px;
-  }
-  .hero {
-    border: 1.5px dashed var(--line) !important;
-    border-radius: 16px !important;
-    box-shadow: none !important;
-  }
-  .panel {
-    border: 1.5px dashed var(--line) !important;
-    border-radius: 16px !important;
-    box-shadow: none !important;
-  }
-  .panel-head h2 {
-    position: relative;
-    padding-left: 10px;
-  }
-  .panel-head h2::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 4px;
-    bottom: 4px;
-    width: 4px;
-    border-radius: 2px;
-    background: var(--berry);
-  }
-  .berry-mark {
-    border: 2px solid var(--berry) !important;
-    padding: 2px;
-    background: #fff;
-  }
-  .nav-card.main-bm {
-    border-radius: 14px;
-    box-shadow: 0 3px 0 var(--berry-dark);
-  }
-  .cat-jump {
-    border-style: dashed;
-    background: #fff;
-    color: var(--berry-dark);
-  }
-  .cy-mood {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--berry-dark);
-    background: var(--surface-soft);
-    border: 1px dashed var(--line);
-    border-radius: 10px;
-    padding: 5px 10px;
-    align-self: flex-start;
-  }
-  @media (prefers-color-scheme: dark) {
-    .cy-outer { background: rgba(51, 33, 42, 0.7); }
-    .cat-jump { background: var(--surface-soft); }
+  .date-pill.life { background: var(--tag-lilac); }
+  .date-body { flex: 1; min-width: 0; }
+  .date-title { font-size: 12px; font-weight: 700; }
+  .date-sub { font-size: 11px; color: var(--muted); }
+
+  .cy-footer {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    padding: 4px 0 2px;
   }
 
-  .hidden { display: none !important; }
+  .cy-tabs-desktop { display: none; }
+
+  /* Desktop classic Cyworld side-by-side layout with spring rings + right vertical tabs */
+  @media (min-width: 720px) {
+    .cy-tabs-mobile { display: none; }
+    .cy-shell {
+      padding-right: 68px;
+    }
+    .cy-book {
+      display: grid;
+      grid-template-columns: 230px 20px minmax(0, 1fr);
+      gap: 0;
+      align-items: stretch;
+    }
+    .cy-profile-row {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .cy-photo {
+      width: 170px;
+      height: 170px;
+    }
+    .cy-rings {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+      padding: 40px 0;
+    }
+    .cy-ring {
+      width: 22px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #F8F8F8, #C9B2BC);
+      border: 1px solid #B08F9E;
+      position: relative;
+      z-index: 3;
+      margin: 0 -2px;
+    }
+    .news-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+    .cy-tabs-desktop {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      position: absolute;
+      right: 0;
+      top: 52px;
+      width: 70px;
+      z-index: 1;
+    }
+    .cy-tabs-desktop .cy-tab {
+      border-radius: 0 9px 9px 0;
+      border: 1.5px solid var(--pink-dark);
+      border-left: none;
+      justify-content: flex-start;
+      padding: 0 10px;
+      min-height: 36px;
+    }
+    .cy-tabs-desktop .cy-tab.active {
+      border-color: var(--shell-line);
+      border-left: 1.5px solid var(--paper);
+      margin-left: -2px;
+    }
+  }
 </style>
 </head>
 <body>
-<div class="wrap cy-outer">
-  <div class="cy-topbar"><div class="cy-counts">TODAY <span>134</span> &nbsp;|&nbsp; TOTAL <span>393</span></div><div>♡ SOHEE MINI HOMPY ♡</div></div>
-  <section class="hero">
-    <div class="hero-top">
-      <div class="hero-title-group">
-        <img class="berry-mark" src="./icon-512.png?v=2" alt="소희의 미니홈피" style="width:52px;height:52px;border-radius:16px;object-fit:cover;border:1.5px solid var(--line);flex-shrink:0;" />
-        <div>
-          <h1>소희의 미니홈피</h1>
-          <div class="cy-mood">TODAY IS... 🍑 설렘·정리 모드</div>
-          <p class="subtitle">업데이트 2026.12.28 · 딸기가 매일 자동으로 채워 둬요</p>
+<div class="cy-shell">
+  <!-- Mobile top folder tabs -->
+  <nav class="cy-tabs-mobile" aria-label="미니홈피 메뉴">
+    <a class="cy-tab active" href="./index.html">홈</a>
+    <a class="cy-tab" href="./bookmarks.html">북마크</a>
+    <a class="cy-tab" href="./bookmarks.html#done">방문완료</a>
+    <a class="cy-tab" href="#todo-sec">투두</a>
+    <a class="cy-tab" href="#jobs">공고</a>
+    <a class="cy-tab" href="#schedule">일정</a>
+  </nav>
+
+  <!-- Desktop right vertical folder tabs -->
+  <nav class="cy-tabs-desktop" aria-label="미니홈피 메뉴">
+    <a class="cy-tab active" href="./index.html">홈</a>
+    <a class="cy-tab" href="./bookmarks.html">북마크</a>
+    <a class="cy-tab" href="./bookmarks.html#done">방문완료</a>
+    <a class="cy-tab" href="#todo-sec">투두</a>
+    <a class="cy-tab" href="#jobs">공고</a>
+    <a class="cy-tab" href="#schedule">일정</a>
+  </nav>
+
+  <div class="cy-outer">
+    <div class="cy-dashed">
+      <div class="cy-head">
+        <div class="cy-counts">TODAY <b>134</b> &nbsp;|&nbsp; TOTAL <b>393</b></div>
+        <h1 class="cy-title">소희의 미니홈피</h1>
+        <div class="cy-url">sdj04051.github.io/ig-bm-e61199647d80</div>
+      </div>
+
+      <div class="cy-book">
+        <!-- Left Cyworld Profile Sidebar -->
+        <aside class="cy-left">
+          <div class="cy-today">
+            <span class="cy-today-label">TODAY IS..</span>
+            <span class="cy-today-mood">🩷 설렘 · 정리중</span>
+          </div>
+
+          <div class="cy-profile-row">
+            <img class="cy-photo" src="./icon-512.png?v=2" alt="소희 프로필" />
+            <div class="cy-bio">
+              <strong>소희의 미니홈피 ^_^</strong>
+              예쁜 거 · 맛있는 거<br />딸기가 매일 정리해 둠
+              <div class="cy-bio-sub">소희 (♀) · @xsh_berry<br />업데이트 2026.12.28</div>
+            </div>
+          </div>
+
+          <div class="cy-left-links">
+            <a class="cy-mini-btn solid" href="./bookmarks.html">🔖 북마크 (393)</a>
+            <a class="cy-mini-btn" href="./bookmarks.html#done">✅ 방문완료</a>
+          </div>
+        </aside>
+
+        <!-- Center spring rings (desktop) -->
+        <div class="cy-rings" aria-hidden="true">
+          <div class="cy-ring"></div>
+          <div class="cy-ring"></div>
+          <div class="cy-ring"></div>
+          <div class="cy-ring"></div>
         </div>
+
+        <!-- Right Main Content Sheet -->
+        <main class="cy-right">
+          <!-- Updated news -->
+          <section>
+            <div class="sec-head">
+              <h2>Updated news</h2>
+              <span class="sec-note">2026.12.28</span>
+            </div>
+            <div class="news-wrap">
+              <div class="news-list">
+                <a class="news-item" href="./bookmarks.html">
+                  <span class="cy-badge b-bm">북마크</span>
+                  <span>인스타 북마크 393장 · 최신순/가나다순</span>
+                </a>
+                <a class="news-item" href="#jobs">
+                  <span class="cy-badge b-job">공고</span>
+                  <span>브이젠㈜ 사업개발·사업기획 추천</span>
+                </a>
+                <a class="news-item" href="#schedule">
+                  <span class="cy-badge b-ev">일정</span>
+                  <span>지샘터 도서관 반납 12/30(수)까지</span>
+                </a>
+              </div>
+              <div class="news-counts">
+                <div class="nc-cell"><span>북마크</span><b>393</b></div>
+                <div class="nc-cell"><span>누적응모</span><b>134</b></div>
+                <div class="nc-cell"><span>오늘루틴</span><b id="stat-done">0/3</b></div>
+                <div class="nc-cell"><span>도서관</span><b id="stat-dday">D-2</b></div>
+              </div>
+            </div>
+            <div class="chip-row" style="margin-top:10px;">
+              <a class="cat-jump" href="./bookmarks.html#cat=맛집">맛집</a>
+              <a class="cat-jump" href="./bookmarks.html#cat=코스">코스</a>
+              <a class="cat-jump" href="./bookmarks.html#cat=쇼핑">쇼핑</a>
+              <a class="cat-jump" href="./bookmarks.html#cat=놀거리">놀거리</a>
+              <a class="cat-jump" href="./bookmarks.html#cat=뷰티">뷰티</a>
+              <a class="cat-jump" href="./bookmarks.html#cat=포토">포토</a>
+              <a class="cat-jump" href="./bookmarks.html#cat=레시피">레시피</a>
+              <a class="cat-jump" href="./bookmarks.html#cat=밈">밈</a>
+              <a class="cat-jump" href="./bookmarks.html#cat=유튜브 레퍼">유튜브 레퍼</a>
+            </div>
+          </section>
+
+          <!-- TO-DO LIST (daily routine) -->
+          <section id="todo-sec">
+            <div class="sec-head">
+              <h2>TO-DO LIST</h2>
+              <span class="sec-note">누르면 저장돼요</span>
+            </div>
+            <div class="check-list" id="daily-list"></div>
+          </section>
+
+          <!-- MY TO-DO (add / check / delete) -->
+          <section>
+            <div class="sec-head">
+              <h2>MY TO-DO</h2>
+              <span class="sec-note" id="todo-count">0/0</span>
+            </div>
+            <form class="todo-form" id="todo-form">
+              <input class="todo-input" id="todo-input" type="text" placeholder="할 일을 적어 보세요..." autocomplete="off" />
+              <button class="todo-add-btn" type="submit">추가</button>
+            </form>
+            <div class="check-list" id="todo-list"></div>
+          </section>
+
+          <!-- Recommended Jobs -->
+          <section id="jobs">
+            <div class="sec-head">
+              <h2>추천 이직 공고</h2>
+              <span class="sec-note">매일 20:00 업데이트</span>
+            </div>
+            <a class="rec-job" href="https://www.jobkorea.co.kr/Recruit/GI_Read/50594441" target="_blank" rel="noopener">
+              <div class="rec-job-head">
+                <span class="rec-job-co">브이젠㈜</span>
+                <span class="rec-job-date">12/27 추천 · ~01/24</span>
+              </div>
+              <div class="rec-job-title">[VPP/재생에너지] 사업개발·사업기획 경력직</div>
+              <div class="rec-job-meta">9호선 직통 31분 · 학력무관 · 1면접 · 정산 없음 · 잡플래닛 3.4</div>
+            </a>
+            <a class="rec-job" href="https://www.wanted.co.kr/wd/359562" target="_blank" rel="noopener">
+              <div class="rec-job-head">
+                <span class="rec-job-co">알티엠</span>
+                <span class="rec-job-date">찜한 공고</span>
+              </div>
+              <div class="rec-job-title">정부지원 사업 기획·운영</div>
+              <div class="rec-job-meta">방이동 43분 · 잡플래닛 3.9 · 워라밸 4.2 · 주 35시간</div>
+            </a>
+          </section>
+
+          <!-- Schedule & Prize Dates -->
+          <section id="schedule">
+            <div class="sec-head">
+              <h2>당첨 발표 & 다가오는 일정</h2>
+              <span class="sec-note">눌러서 완료 체크</span>
+            </div>
+            <div class="filter-row">
+              <button class="filter-btn active" data-filter="all" type="button">전체</button>
+              <button class="filter-btn" data-filter="prize" type="button">당첨 발표</button>
+              <button class="filter-btn" data-filter="life" type="button">일정·할 일</button>
+            </div>
+            <div class="date-list" id="timeline-list"></div>
+          </section>
+        </main>
       </div>
+
+      <div class="cy-footer">매일 09/16/23시 북마크 · 20시 설문&amp;공고 · 24시 출첵 자동 챙김 ♡</div>
     </div>
-
-    <div class="stat-row">
-      <div class="stat-box">
-        <div class="stat-num" id="stat-total">134</div>
-        <div class="stat-label">누적 응모(건)</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num" id="stat-done">0/3</div>
-        <div class="stat-label">오늘 루틴</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num" id="stat-dday">D-2</div>
-        <div class="stat-label">도서관 반납</div>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="panel">
-    <div class="panel-head">
-      <h2>바로가기 분류</h2>
-      <span class="panel-note">누르면 해당 페이지로</span>
-    </div>
-    <div class="nav-grid">
-      <a class="nav-card main-bm" href="./bookmarks.html">
-        <div>
-          <div class="nav-title">🔖 인스타 북마크</div>
-          <div class="nav-sub">카드 393장 · 최신순/가나다순 · 네이버 지도 연결</div>
-        </div>
-        <div class="nav-arrow">→</div>
-      </a>
-      <a class="nav-card" href="./bookmarks.html#done">
-        <div class="nav-title">✅ 방문완료</div>
-        <div class="nav-sub">체크한 곳 모아보기</div>
-      </a>
-      <a class="nav-card" href="#jobs">
-        <div class="nav-title">💼 추천 공고</div>
-        <div class="nav-sub">매일 20:00 업데이트</div>
-      </a>
-    </div>
-    <div class="chip-row" style="margin-top:10px;">
-      <a class="cat-jump" href="./bookmarks.html#cat=맛집">맛집</a>
-      <a class="cat-jump" href="./bookmarks.html#cat=코스">코스</a>
-      <a class="cat-jump" href="./bookmarks.html#cat=쇼핑">쇼핑</a>
-      <a class="cat-jump" href="./bookmarks.html#cat=놀거리">놀거리</a>
-      <a class="cat-jump" href="./bookmarks.html#cat=뷰티">뷰티</a>
-      <a class="cat-jump" href="./bookmarks.html#cat=포토">포토</a>
-      <a class="cat-jump" href="./bookmarks.html#cat=레시피">레시피</a>
-      <a class="cat-jump" href="./bookmarks.html#cat=밈">밈</a>
-      <a class="cat-jump" href="./bookmarks.html#cat=유튜브 레퍼">유튜브 레퍼</a>
-    </div>
-  </section>
-
-  <div class="grid">
-    <!-- 오늘 챙길 것 -->
-    <section class="panel">
-      <div class="panel-head">
-        <h2>TO-DO LIST</h2>
-        <span class="panel-note">누르면 저장돼요</span>
-      </div>
-      <div class="check-list" id="daily-list"></div>
-    </section>
-
-    <!-- 추천 이직 공고 -->
-    <section class="panel" id="jobs">
-      <div class="panel-head">
-        <h2>추천 이직 공고</h2>
-        <span class="panel-note">매일 20:00 업데이트</span>
-      </div>
-      <a class="rec-job" href="https://www.jobkorea.co.kr/Recruit/GI_Read/50594441" target="_blank" rel="noopener">
-        <div class="rec-job-head">
-          <span class="rec-job-co">브이젠㈜</span>
-          <span class="rec-job-date">12/27 추천 · ~01/24</span>
-        </div>
-        <div class="rec-job-title">[VPP/재생에너지] 사업개발·사업기획 경력직</div>
-        <div class="rec-job-meta">9호선 직통 31분 · 학력무관 · 1면접 · 정산 없음 · 잡플래닛 3.4</div>
-      </a>
-      <a class="rec-job" href="https://www.wanted.co.kr/wd/359562" target="_blank" rel="noopener">
-        <div class="rec-job-head">
-          <span class="rec-job-co">알티엠</span>
-          <span class="rec-job-date">찜한 공고</span>
-        </div>
-        <div class="rec-job-title">정부지원 사업 기획·운영</div>
-        <div class="rec-job-meta">방이동 43분 · 잡플래닛 3.9 · 워라밸 4.2 · 주 35시간</div>
-      </a>
-    </section>
-
-    <!-- 다가오는 일정 & 당첨 발표 -->
-    <section class="panel span-2">
-      <div class="panel-head">
-        <h2>당첨 발표 & 다가오는 일정</h2>
-        <span class="panel-note">확인한 항목은 눌러서 표시</span>
-      </div>
-      <div class="tabs" role="tablist">
-        <button class="tab-btn active" data-filter="all" type="button">전체</button>
-        <button class="tab-btn" data-filter="prize" type="button">당첨 발표</button>
-        <button class="tab-btn" data-filter="life" type="button">일정·할 일</button>
-      </div>
-      <div class="date-list" id="timeline-list"></div>
-    </section>
-
-    <!-- 투두리스트 -->
-    <section class="panel" id="todos">
-      <div class="panel-head">
-        <h2>MY TO-DO</h2>
-        <span class="panel-note" id="todo-count">0/0</span>
-      </div>
-      <form class="todo-form" id="todo-form">
-        <input class="todo-input" id="todo-input" type="text" placeholder="할 일을 적어 보세요..." autocomplete="off" />
-        <button class="todo-add-btn" type="submit">추가</button>
-      </form>
-      <div class="check-list" id="todo-list"></div>
-    </section>
   </div>
-
-  <div class="footer">매일 09/16/23시 북마크 · 20시 설문&공고 · 24시 출첵 자동 챙김</div>
 </div>
 
 <script>
@@ -843,16 +790,10 @@
     { key: "daily_20261226_survey", title: "오늘 무료 설문·퀴즈 확인", sub: "12/27 대행 8건 완료 (삼천리 1건 직접 응모)" }
   ];
 
-  const CAREER_ITEMS = [
-    { key: "career_pf_ai", title: "AI 바우처 사업계획서 마스킹 PDF", sub: "포폴 1순위 후보" },
-    { key: "career_pf_best", title: "대표 선정작 1건 마스킹 PDF", sub: "수치·논리 탄탄한 건" },
-    { key: "career_pf_ir", title: "IR / 발표자료 1건 (선택)", sub: "고객사·단가·연락처 가리기" }
-  ];
-
   const TIMELINE_ITEMS = [
-    { key: "ev_lib_alert", cat: "life", date: "12/27", title: "지샘터 도서관 반납 알림", sub: "12:00 알림 · 실제 반납 마감 12/30(수)" },
     { key: "ev_bjfez", cat: "prize", date: "12/28", title: "BJFEZ 1조 원을 찾아라 발표", sub: "BBQ 황금올리브+콜라 40명 · 18:00 자동 확인" },
     { key: "ev_1229", cat: "prize", date: "12/29", title: "대한어머니회 · 문체부 · 성남시 · 만화영상진흥원", sub: "다이소 5,000원 선착순 발송 포함 · 18:00 자동 확인" },
+    { key: "ev_lib_due", cat: "life", date: "12/30", title: "지샘터 도서관 책 3권 반납 마감", sub: "월요일 휴관 · 수요일(12/30)까지 반납" },
     { key: "ev_nextbuilder", cat: "life", date: "12/30", title: "㈜넥스트빌더 1차 면접 결과 예정", sub: "화(12/29) 오후 ~ 수(12/30) 오전 예상" },
     { key: "ev_1230", cat: "prize", date: "12/30", title: "신용보증재단 · 서울교통공사 · 씨울프 · 건설근로자", sub: "네이버페이 1만 원 500명 포함 · 18:00 자동 확인" },
     { key: "ev_1231", cat: "prize", date: "12/31", title: "경기문화재단 소통채널 발표", sub: "GS25 2,000원 300명 · 18:00 자동 확인" },
@@ -860,43 +801,29 @@
     { key: "ev_0108", cat: "prize", date: "1/8", title: "로지텍 LIFT · 인천 G20 · 사랑의열매 · 하나자산 ETF", sub: "신세계 3만 원·버티컬 마우스 등 · 18:00 자동 확인" }
   ];
 
-  function getSaved(key) {
-    try { return localStorage.getItem(key) === "1"; } catch { return false; }
-  }
-
-  function setSaved(key, val) {
-    try { localStorage.setItem(key, val ? "1" : "0"); } catch {}
-  }
+  function getSaved(k) { try { return localStorage.getItem(k) === "1"; } catch { return false; } }
+  function setSaved(k, v) { try { localStorage.setItem(k, v ? "1" : "0"); } catch {} }
 
   function updateStats() {
     const doneCount = DAILY_ITEMS.filter(i => getSaved(i.key)).length;
-    document.getElementById("stat-done").textContent = `${doneCount}/${DAILY_ITEMS.length}`;
-
+    const el = document.getElementById("stat-done");
+    if (el) el.textContent = `${doneCount}/${DAILY_ITEMS.length}`;
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const libDue = new Date(2026, 11, 30);
-    const diffDays = Math.round((libDue - today) / 86400000);
-    const ddayEl = document.getElementById("stat-dday");
-    if (diffDays > 0) ddayEl.textContent = `D-${diffDays}`;
-    else if (diffDays === 0) ddayEl.textContent = "D-DAY";
-    else ddayEl.textContent = `D+${Math.abs(diffDays)}`;
+    const diff = Math.round((libDue - today) / 86400000);
+    const dEl = document.getElementById("stat-dday");
+    if (dEl) dEl.textContent = diff > 0 ? `D-${diff}` : (diff === 0 ? "D-DAY" : `D+${Math.abs(diff)}`);
   }
 
-  function renderChecklist(targetId, items) {
-    const host = document.getElementById(targetId);
-    if (!host) return;
+  function renderDaily() {
+    const host = document.getElementById("daily-list");
     host.innerHTML = "";
-    items.forEach(item => {
+    DAILY_ITEMS.forEach(item => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "check-item" + (getSaved(item.key) ? " done" : "");
-      btn.innerHTML = `
-        <span class="tick">✓</span>
-        <span class="check-text">
-          <span class="check-title">${item.title}</span>
-          <span class="check-sub">${item.sub}</span>
-        </span>
-      `;
+      btn.innerHTML = `<span class="tick">✓</span><span class="check-text"><span class="check-title">${item.title}</span><span class="check-sub">${item.sub}</span></span>`;
       btn.addEventListener("click", () => {
         const next = !getSaved(item.key);
         setSaved(item.key, next);
@@ -907,75 +834,23 @@
     });
   }
 
-  let currentFilter = "all";
-
-  function renderTimeline() {
-    const host = document.getElementById("timeline-list");
-    host.innerHTML = "";
-    TIMELINE_ITEMS
-      .filter(i => currentFilter === "all" || i.cat === currentFilter)
-      .forEach(item => {
-        const done = getSaved(item.key);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "date-item" + (done ? " done" : "");
-        btn.innerHTML = `
-          <span class="date-pill">${item.date}</span>
-          <span class="date-body">
-            <span class="date-title">${item.title}</span>
-            <span class="date-sub">${item.sub}</span>
-          </span>
-          <span class="status-tag">${done ? "확인" : (item.cat === "prize" ? "발표" : "예정")}</span>
-        `;
-        btn.addEventListener("click", () => {
-          const next = !getSaved(item.key);
-          setSaved(item.key, next);
-          btn.classList.toggle("done", next);
-          btn.querySelector(".status-tag").textContent = next ? "확인" : (item.cat === "prize" ? "발표" : "예정");
-        });
-        host.appendChild(btn);
-      });
-  }
-
-  document.querySelectorAll(".tab-btn").forEach(tab => {
-    tab.addEventListener("click", () => {
-      document.querySelectorAll(".tab-btn").forEach(t => t.classList.remove("active"));
-      tab.classList.add("active");
-      currentFilter = tab.dataset.filter;
-      renderTimeline();
-    });
-  });
-
-
-  // --- 투두리스트 (localStorage 자동 저장) ---
   const TODO_KEY = "sohee_todos_v1";
   const DEFAULT_TODOS = [
     { id: "t1", text: "지샘터 도서관 책 3권 반납 (12/30까지)", done: false },
     { id: "t2", text: "삼천리그룹 퀴즈 직접 응모 (12/28 마감)", done: false }
   ];
-  function loadTodos() {
-    try {
-      const raw = localStorage.getItem(TODO_KEY);
-      if (raw) return JSON.parse(raw);
-    } catch {}
+  let todos = (() => {
+    try { const raw = localStorage.getItem(TODO_KEY); if (raw) return JSON.parse(raw); } catch {}
     return DEFAULT_TODOS.slice();
-  }
-  function saveTodos(list) {
-    try { localStorage.setItem(TODO_KEY, JSON.stringify(list)); } catch {}
-  }
-  let todos = loadTodos();
+  })();
+  function saveTodos() { try { localStorage.setItem(TODO_KEY, JSON.stringify(todos)); } catch {} }
   function renderTodos() {
     const host = document.getElementById("todo-list");
     const cnt = document.getElementById("todo-count");
-    if (!host) return;
-    const doneCnt = todos.filter(t => t.done).length;
-    if (cnt) cnt.textContent = `${doneCnt}/${todos.length}`;
+    cnt.textContent = `${todos.filter(t => t.done).length}/${todos.length}`;
     host.innerHTML = "";
     if (!todos.length) {
-      const empty = document.createElement("div");
-      empty.className = "todo-empty";
-      empty.textContent = "아직 할 일이 없어요. 위에서 추가해 보세요!";
-      host.appendChild(empty);
+      host.innerHTML = `<div class="todo-empty">아직 할 일이 없어요. 위에서 추가해 보세요!</div>`;
       return;
     }
     todos.forEach((t, idx) => {
@@ -985,41 +860,58 @@
       btn.type = "button";
       btn.className = "check-item" + (t.done ? " done" : "");
       btn.innerHTML = `<span class="tick">✓</span><span class="check-text"><span class="check-title">${t.text.replace(/</g,"&lt;")}</span></span>`;
-      btn.addEventListener("click", () => {
-        todos[idx].done = !todos[idx].done;
-        saveTodos(todos);
-        renderTodos();
-      });
+      btn.addEventListener("click", () => { todos[idx].done = !todos[idx].done; saveTodos(); renderTodos(); });
       const del = document.createElement("button");
       del.type = "button";
       del.className = "todo-del-btn";
-      del.setAttribute("aria-label", "삭제");
       del.textContent = "×";
-      del.addEventListener("click", () => {
-        todos.splice(idx, 1);
-        saveTodos(todos);
-        renderTodos();
-      });
+      del.setAttribute("aria-label", "삭제");
+      del.addEventListener("click", () => { todos.splice(idx, 1); saveTodos(); renderTodos(); });
       row.appendChild(btn);
       row.appendChild(del);
       host.appendChild(row);
     });
   }
-  const todoForm = document.getElementById("todo-form");
-  if (todoForm) {
-    todoForm.addEventListener("submit", e => {
-      e.preventDefault();
-      const inp = document.getElementById("todo-input");
-      const val = (inp.value || "").trim();
-      if (!val) return;
-      todos.unshift({ id: "t" + Date.now(), text: val, done: false });
-      saveTodos(todos);
-      inp.value = "";
-      renderTodos();
+  document.getElementById("todo-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const inp = document.getElementById("todo-input");
+    const val = (inp.value || "").trim();
+    if (!val) return;
+    todos.unshift({ id: "t" + Date.now(), text: val, done: false });
+    saveTodos();
+    inp.value = "";
+    renderTodos();
+  });
+
+  let tlFilter = "all";
+  function renderTimeline() {
+    const host = document.getElementById("timeline-list");
+    host.innerHTML = "";
+    TIMELINE_ITEMS.filter(it => tlFilter === "all" || it.cat === tlFilter).forEach(it => {
+      const el = document.createElement("div");
+      el.className = "date-item" + (getSaved(it.key) ? " done" : "");
+      el.innerHTML = `<span class="date-pill${it.cat === "life" ? " life" : ""}">${it.date}</span><div class="date-body"><div class="date-title">${it.title}</div><div class="date-sub">${it.sub}</div></div>`;
+      el.addEventListener("click", () => {
+        const next = !getSaved(it.key);
+        setSaved(it.key, next);
+        el.classList.toggle("done", next);
+      });
+      host.appendChild(el);
     });
   }
-  renderTodos();
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      tlFilter = btn.dataset.filter;
+      renderTimeline();
+    });
+  });
 
+  renderDaily();
+  renderTodos();
+  renderTimeline();
+  updateStats();
 </script>
 </body>
 </html>
