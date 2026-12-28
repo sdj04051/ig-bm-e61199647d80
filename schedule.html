@@ -1235,6 +1235,26 @@
   }
   .cal-cell .cal-dots { display: none !important; }
 
+
+  /* === REVERT TO CUTE MINI HEARTS BELOW DATE NUMBER === */
+  .cal-cell.has-ev,
+  .cal-cell.has-prize,
+  .cal-cell.has-both {
+    background-image: none !important;
+  }
+  .cal-cell .cal-dots {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    height: 11px !important;
+    line-height: 1 !important;
+  }
+  .cal-cell.has-ev .cal-num,
+  .cal-cell.has-prize .cal-num {
+    padding-bottom: 0 !important;
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
