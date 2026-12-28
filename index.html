@@ -941,6 +941,44 @@
   }
   @keyframes cySpin { to { transform: rotate(360deg); } }
 
+
+  /* === GUESTBOOK: narrower 일촌명, wider 이름, 2-line textarea === */
+  .gb-nick-input {
+    flex: 0.78 !important;
+    min-width: 0 !important;
+  }
+  .gb-real-input {
+    flex: 1.22 !important;
+    min-width: 0 !important;
+  }
+  .gb-row-msg {
+    align-items: stretch !important;
+  }
+  .gb-msg-textarea {
+    flex: 1 !important;
+    min-width: 0 !important;
+    height: 54px !important;
+    border: 1.5px solid #E3A7C1 !important;
+    border-radius: 8px !important;
+    background: #FFFFFF !important;
+    padding: 8px 10px !important;
+    font-size: 13px !important;
+    line-height: 1.38 !important;
+    color: var(--ink) !important;
+    outline: none !important;
+    resize: none !important;
+  }
+  .gb-msg-textarea:focus {
+    border-color: #C95E89 !important;
+  }
+  .gb-submit-tall {
+    height: auto !important;
+    min-height: 54px !important;
+  }
+  .gb-text {
+    white-space: pre-wrap !important;
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
@@ -1058,12 +1096,12 @@
             </div>
             <form class="gb-form gb-form-2row" id="gb-form">
               <div class="gb-row-inputs">
-                <input class="gb-half-input" id="gb-nick" type="text" maxlength="10" placeholder="일촌명 (기본: 일촌)" aria-label="일촌명" autocomplete="off" />
-                <input class="gb-half-input" id="gb-realname" type="text" maxlength="10" placeholder="이름" aria-label="이름" autocomplete="off" />
+                <input class="gb-half-input gb-nick-input" id="gb-nick" type="text" maxlength="10" placeholder="일촌명 (기본:일촌)" aria-label="일촌명" autocomplete="off" />
+                <input class="gb-half-input gb-real-input" id="gb-realname" type="text" maxlength="14" placeholder="이름" aria-label="이름" autocomplete="off" />
               </div>
-              <div class="gb-row-inputs">
-                <input class="gb-msg-input" id="gb-msg" type="text" maxlength="120" placeholder="방명록을 남겨주세요 ♡" aria-label="방명록 내용" autocomplete="off" />
-                <button class="gb-submit-btn" type="submit">남기기</button>
+              <div class="gb-row-inputs gb-row-msg">
+                <textarea class="gb-msg-textarea" id="gb-msg" rows="2" maxlength="120" placeholder="방명록을 남겨주세요 ♡" aria-label="방명록 내용"></textarea>
+                <button class="gb-submit-btn gb-submit-tall" type="submit">남기기</button>
               </div>
             </form>
             <div class="gb-list" id="gb-list"></div>
