@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>정부지원사업 1:1 실무 컨설팅 | 예창패·초창패</title>
-  <meta name="description" content="스타트업 7년 현업 실무자가 직접 돕는 예비창업패키지·초기창업패키지(모두의 창업) 1:1 실전 컨설팅. Zoom 비대면 및 서울 대면." />
+  <meta name="description" content="누적 약 18억 원 수주 기여 · 정부지원사업 20건+ 기획·운영 실무자가 직접 돕는 예비창업패키지·초기창업패키지(모두의 창업) 1:1 컨설팅." />
   <style>
     @font-face {
       font-family: 'Freesentation';
@@ -33,18 +33,21 @@
     }
 
     :root {
-      --blue: #2563EB;
-      --blue-deep: #1D4ED8;
-      --blue-dark: #1E3A8A;
-      --blue-soft: #EFF6FF;
-      --blue-line: #BFDBFE;
-      --ink: #0F172A;
-      --ink-2: #334155;
-      --muted: #64748B;
-      --bg: #F8FAFC;
+      --blue: #4A7BF7;
+      --blue-deep: #3664E0;
+      --blue-dark: #2548B8;
+      --blue-soft: #EEF3FF;
+      --blue-line: #D6E2FF;
+      --blue-glow: rgba(108, 146, 255, 0.28);
+      --ink: #111827;
+      --ink-2: #374151;
+      --muted: #6B7280;
+      --bg: #F8FAFF;
       --surface: #FFFFFF;
-      --line: #E2E8F0;
-      --radius: 16px;
+      --line: #E8EEFA;
+      --shadow: 0 12px 34px rgba(74, 123, 247, 0.08);
+      --shadow-lg: 0 20px 50px rgba(74, 123, 247, 0.12);
+      --radius: 20px;
       --font: 'Freesentation', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
@@ -53,7 +56,10 @@
     body {
       font-family: var(--font);
       color: var(--ink);
-      background: var(--bg);
+      background:
+        radial-gradient(640px 480px at 95% 4%, rgba(108, 146, 255, 0.20), transparent 65%),
+        radial-gradient(520px 420px at 0% 35%, rgba(139, 172, 255, 0.12), transparent 62%),
+        var(--bg);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       word-break: keep-all;
@@ -64,8 +70,8 @@
     /* Header */
     .hdr {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(255,255,255,0.88);
-      backdrop-filter: blur(12px);
+      background: rgba(255,255,255,0.82);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
     .hdr-in {
@@ -76,143 +82,188 @@
       font-weight: 800; font-size: 18px; letter-spacing: -0.02em; color: var(--ink);
     }
     .brand-dot {
-      width: 26px; height: 26px; border-radius: 8px;
-      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
-      color: #fff; font-size: 13px; font-weight: 800;
+      width: 28px; height: 28px; border-radius: 9px;
+      background: linear-gradient(135deg, #6E9BFF, var(--blue));
+      color: #fff; font-size: 14px; font-weight: 800;
       display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 16px rgba(74,123,247,0.28);
     }
-    .nav { display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 600; color: var(--ink-2); }
+    .nav { display: flex; align-items: center; gap: 26px; font-size: 15px; font-weight: 600; color: var(--ink-2); }
     .nav a:hover { color: var(--blue); }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      height: 44px; padding: 0 20px; border-radius: 10px;
+      height: 46px; padding: 0 22px; border-radius: 12px;
       font-size: 15px; font-weight: 700; cursor: pointer; transition: 0.16s ease;
-      border: 1px solid transparent; white-space: nowrap;
+      border: 1.5px solid transparent; white-space: nowrap;
     }
-    .btn-primary { background: var(--blue); color: #fff; }
-    .btn-primary:hover { background: var(--blue-deep); transform: translateY(-1px); }
-    .btn-ghost { background: #fff; color: var(--ink); border-color: var(--line); }
+    .btn-primary {
+      background: linear-gradient(135deg, #5A88FA, var(--blue-deep));
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(74,123,247,0.26);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 26px rgba(74,123,247,0.34); }
+    .btn-ghost { background: #fff; color: var(--ink); border-color: var(--blue-line); }
     .btn-ghost:hover { border-color: var(--blue); color: var(--blue); }
     .btn-sm { height: 38px; padding: 0 16px; font-size: 14px; }
 
-    /* Hero */
+    /* Hero — airy soft-blue portfolio feel */
     .hero {
+      padding: 78px 0 84px;
       background:
-        radial-gradient(900px 420px at 85% 15%, rgba(37,99,235,0.10), transparent 60%),
-        radial-gradient(700px 360px at 10% 80%, rgba(29,78,216,0.06), transparent 60%),
+        radial-gradient(620px 460px at 88% 82%, rgba(92, 134, 255, 0.34), transparent 68%),
+        radial-gradient(460px 360px at 14% 12%, rgba(168, 196, 255, 0.22), transparent 65%),
         #FFFFFF;
       border-bottom: 1px solid var(--line);
-      padding: 72px 0 80px;
     }
     .hero-grid {
-      display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 48px; align-items: center;
+      display: grid; grid-template-columns: 1.14fr 0.86fr; gap: 48px; align-items: center;
     }
     .badge {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 12px; border-radius: 999px;
+      padding: 6px 13px; border-radius: 999px;
       background: var(--blue-soft); border: 1px solid var(--blue-line);
-      color: var(--blue-deep); font-size: 13px; font-weight: 700; margin-bottom: 20px;
+      color: var(--blue-deep); font-size: 13px; font-weight: 700; margin-bottom: 14px;
     }
-    .badge .pulse {
-      width: 7px; height: 7px; border-radius: 50%; background: var(--blue);
+    .badge .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+    .eb-timer {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 14px; border-radius: 10px;
+      background: #1E293B; color: #FFFFFF;
+      font-size: 13.5px; font-weight: 700; margin-bottom: 22px;
+      font-variant-numeric: tabular-nums;
     }
+    .eb-timer b { color: #93B4FF; font-weight: 800; }
     .hero h1 {
-      font-size: clamp(32px, 4.4vw, 50px);
-      font-weight: 800; line-height: 1.18; letter-spacing: -0.03em; margin-bottom: 20px;
+      font-size: clamp(32px, 4.3vw, 48px);
+      font-weight: 800; line-height: 1.22; letter-spacing: -0.03em; margin-bottom: 18px;
     }
     .hero h1 em { font-style: normal; color: var(--blue); }
     .hero-sub {
-      font-size: 18px; color: var(--ink-2); line-height: 1.65; margin-bottom: 30px; max-width: 560px;
+      font-size: 17.5px; color: var(--ink-2); line-height: 1.68; margin-bottom: 28px; max-width: 560px;
     }
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
     .hero-meta { font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 16px; }
 
-    /* dfinite-inspired Mock Diagnosis Card */
+    /* Mock Diagnosis Card */
     .mock-card {
-      background: #fff; border: 1px solid var(--line); border-radius: 20px;
-      box-shadow: 0 24px 60px rgba(15,23,42,0.08);
+      background: rgba(255,255,255,0.96);
+      border: 1px solid var(--blue-line);
+      border-radius: 22px;
+      box-shadow: var(--shadow-lg);
       overflow: hidden;
     }
     .mock-top {
-      padding: 14px 18px; background: #0F172A; color: #fff;
-      display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600;
+      padding: 14px 20px; background: linear-gradient(135deg, #4A7BF7, #3664E0); color: #fff;
+      display: flex; align-items: center; justify-content: space-between; font-size: 13.5px; font-weight: 700;
     }
     .mock-top span.tag {
-      padding: 2px 8px; border-radius: 6px; background: rgba(37,99,235,0.35); color: #BFDBFE; font-size: 12px;
+      padding: 2px 9px; border-radius: 6px; background: rgba(255,255,255,0.22); color: #fff; font-size: 12px;
     }
-    .mock-body { padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+    .mock-body { padding: 22px; display: flex; flex-direction: column; gap: 12px; }
     .mock-alert {
       background: var(--blue-soft); border: 1px solid var(--blue-line);
-      border-radius: 12px; padding: 14px 16px;
+      border-radius: 14px; padding: 14px 16px;
     }
     .mock-alert .k { font-size: 12px; font-weight: 700; color: var(--blue-deep); margin-bottom: 4px; }
     .mock-alert .v { font-size: 15px; font-weight: 700; color: var(--ink); }
     .mock-row {
-      display: grid; grid-template-columns: 74px 1fr; gap: 10px;
+      display: grid; grid-template-columns: 68px 1fr; gap: 10px;
       padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px;
     }
     .mock-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .mock-row .lbl { font-weight: 700; color: var(--muted); }
+    .mock-row .lbl { font-weight: 700; color: var(--blue-deep); }
     .mock-row .txt { color: var(--ink-2); }
     .mock-row .txt b { color: var(--ink); }
     .mock-foot {
-      padding: 12px 18px; background: #F8FAFC; border-top: 1px solid var(--line);
+      padding: 12px 20px; background: #F5F8FF; border-top: 1px solid var(--line);
       font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between;
     }
 
     /* Section base */
-    .sec { padding: 84px 0; }
+    .sec { padding: 80px 0; }
     .sec-white { background: #FFFFFF; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .sec-eyebrow {
-      font-size: 13px; font-weight: 800; color: var(--blue); letter-spacing: 0.04em;
-      text-transform: uppercase; margin-bottom: 10px;
+      font-size: 13px; font-weight: 800; color: var(--blue); letter-spacing: 0.05em;
+      text-transform: uppercase; margin-bottom: 8px;
     }
     .sec-title {
-      font-size: clamp(26px, 3vw, 36px); font-weight: 800; letter-spacing: -0.025em;
-      line-height: 1.25; margin-bottom: 14px;
+      font-size: clamp(26px, 3vw, 35px); font-weight: 800; letter-spacing: -0.025em;
+      line-height: 1.25; margin-bottom: 12px;
     }
-    .sec-desc { font-size: 17px; color: var(--muted); max-width: 640px; margin-bottom: 40px; }
+    .sec-desc { font-size: 16.5px; color: var(--muted); max-width: 660px; margin-bottom: 36px; }
 
-    /* Strengths 3-col */
+    /* Soft Metrics Strip */
+    .metrics {
+      background: linear-gradient(135deg, #EEF3FF 0%, #F7F9FF 100%);
+      border-bottom: 1px solid var(--line);
+      padding: 48px 0;
+    }
+    .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .metric {
+      background: #fff; border: 1px solid var(--blue-line); border-radius: 18px;
+      padding: 22px 24px; box-shadow: var(--shadow);
+    }
+    .metric .n { font-size: 34px; font-weight: 800; color: var(--blue); line-height: 1.15; margin-bottom: 6px; }
+    .metric .l { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+    .metric .s { font-size: 13px; color: var(--muted); }
+
+    /* Track record project chips (portfolio-inspired cards!) */
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .proj-card {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 26px; box-shadow: var(--shadow); transition: 0.16s ease;
+    }
+    .proj-card:hover { border-color: var(--blue-line); transform: translateY(-2px); }
+    .proj-card h3 { font-size: 18.5px; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.015em; }
+    .proj-card .sub { font-size: 14px; color: var(--muted); margin-bottom: 14px; min-height: 42px; }
+    .proj-meta { font-size: 13.5px; color: var(--ink-2); display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px; }
+    .proj-meta b { color: var(--blue-deep); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 700;
+    }
+    .chip.blue { background: #EEF3FF; color: #3664E0; }
+    .chip.mint { background: #E9F8F2; color: #1E7E5B; }
+    .chip.lav { background: #F2EEFF; color: #6445B8; }
+    .chip.pink { background: #FFF0F5; color: #C24D78; }
+
+    /* Strengths / Achievement cards */
     .card {
       background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 28px; transition: 0.16s ease;
+      padding: 28px; box-shadow: var(--shadow); transition: 0.16s ease;
     }
-    .card:hover { border-color: var(--blue-line); box-shadow: 0 12px 30px rgba(37,99,235,0.06); }
+    .card:hover { border-color: var(--blue-line); }
     .card-num {
-      width: 38px; height: 38px; border-radius: 10px;
+      width: 38px; height: 38px; border-radius: 12px;
       background: var(--blue-soft); color: var(--blue);
       font-weight: 800; font-size: 15px;
-      display: inline-flex; align-items: center; justify-content: center; margin-bottom: 18px;
+      display: inline-flex; align-items: center; justify-content: center; margin-bottom: 16px;
     }
-    .card h3 { font-size: 20px; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.015em; }
+    .card h3 { font-size: 19px; font-weight: 800; margin-bottom: 10px; }
     .card p { font-size: 15px; color: var(--ink-2); line-height: 1.65; }
     .card .quote {
-      margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line);
-      font-size: 13.5px; font-weight: 600; color: var(--blue-deep);
+      margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line);
+      font-size: 13.5px; font-weight: 700; color: var(--blue-deep);
     }
 
-    /* Metric strip */
-    .metrics {
-      background: #0F172A; color: #fff; padding: 52px 0;
+    /* Pricing */
+    .eb-price-bar {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 14px; border-radius: 999px;
+      background: var(--blue-soft); border: 1px solid var(--blue-line);
+      color: var(--blue-deep); font-size: 14px; font-weight: 800;
+      margin: -18px 0 26px; font-variant-numeric: tabular-nums;
     }
-    .metrics-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: left;
-    }
-    .metric .n { font-size: 38px; font-weight: 800; color: #60A5FA; line-height: 1.1; margin-bottom: 8px; }
-    .metric .l { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 4px; }
-    .metric .s { font-size: 13.5px; color: #94A3B8; }
-
-    /* Pricing 2-col */
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
     .price-card {
-      background: #fff; border: 1.5px solid var(--line); border-radius: 20px;
+      background: #fff; border: 1.5px solid var(--line); border-radius: 22px;
       padding: 34px; display: flex; flex-direction: column; position: relative;
+      box-shadow: var(--shadow);
     }
     .price-card.featured {
       border-color: var(--blue);
-      box-shadow: 0 20px 44px rgba(37,99,235,0.10);
+      box-shadow: var(--shadow-lg);
     }
     .best-badge {
       position: absolute; top: 24px; right: 24px;
@@ -234,31 +285,31 @@
     .price-list li {
       font-size: 15px; color: var(--ink-2); display: flex; align-items: flex-start; gap: 10px;
     }
-    .price-list li::before {
-      content: "✓"; color: var(--blue); font-weight: 800; flex-shrink: 0;
-    }
+    .price-list li::before { content: "✓"; color: var(--blue); font-weight: 800; flex-shrink: 0; }
     .notice-bar {
-      margin-top: 20px; padding: 16px 20px; border-radius: 12px;
+      margin-top: 20px; padding: 16px 20px; border-radius: 14px;
       background: var(--blue-soft); border: 1px solid var(--blue-line);
       font-size: 14px; color: var(--ink-2);
     }
 
     /* Comparison table */
     .table-wrap {
-      overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #fff;
+      overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius);
+      background: #fff; box-shadow: var(--shadow);
     }
     table { width: 100%; border-collapse: collapse; min-width: 580px; }
     th, td { padding: 16px 20px; text-align: left; border-bottom: 1px solid var(--line); font-size: 15px; }
     tr:last-child td { border-bottom: none; }
-    thead th { background: #F8FAFC; font-weight: 800; font-size: 14.5px; color: var(--ink-2); }
+    thead th { background: #F5F8FF; font-weight: 800; font-size: 14.5px; color: var(--ink-2); }
     thead th.me { background: var(--blue); color: #fff; }
-    td.me { background: #F5F9FF; font-weight: 700; color: var(--blue-dark); }
+    td.me { background: #F4F7FF; font-weight: 700; color: var(--blue-dark); }
     td.item { font-weight: 700; color: var(--ink); width: 24%; }
 
-    /* Process 4-col */
+    /* Process */
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
     .step-card {
-      background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 24px; box-shadow: var(--shadow);
     }
     .step-num { font-size: 13px; font-weight: 800; color: var(--blue); margin-bottom: 10px; }
     .step-card h4 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
@@ -267,7 +318,8 @@
     /* FAQ */
     .faq-list { display: flex; flex-direction: column; gap: 12px; max-width: 820px; }
     details.faq {
-      background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+      background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      overflow: hidden; box-shadow: 0 6px 18px rgba(74,123,247,0.04);
     }
     details.faq summary {
       padding: 18px 22px; font-size: 16px; font-weight: 700; cursor: pointer;
@@ -281,44 +333,24 @@
     /* Bottom CTA */
     .cta-sec {
       padding: 76px 0;
-      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 100%);
+      background: linear-gradient(135deg, #3664E0 0%, #5B89FF 100%);
       color: #fff; text-align: center;
     }
     .cta-sec h2 { font-size: clamp(26px, 3.2vw, 38px); font-weight: 800; margin-bottom: 14px; letter-spacing: -0.02em; }
-    .cta-sec p { font-size: 17px; color: #DBEAFE; margin-bottom: 28px; }
+    .cta-sec p { font-size: 17px; color: #E4EDFF; margin-bottom: 28px; }
     .btn-white { background: #fff; color: var(--blue-dark); }
-    .btn-white:hover { background: #EFF6FF; transform: translateY(-1px); }
+    .btn-white:hover { background: #F5F8FF; transform: translateY(-1px); }
 
     /* Footer */
-    footer {
-      background: #0F172A; color: #94A3B8; padding: 36px 0; font-size: 13.5px;
-    }
+    footer { background: #F1F5FF; color: #475569; padding: 34px 0; font-size: 13.5px; border-top: 1px solid var(--line); }
     .foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 
     @media (max-width: 900px) {
       .hero-grid, .grid-3, .grid-2, .grid-4, .metrics-grid { grid-template-columns: 1fr; }
       .nav { display: none; }
       .hero { padding: 48px 0 56px; }
-      .sec { padding: 60px 0; }
+      .sec { padding: 56px 0; }
     }
-  
-    .eb-timer {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 8px 14px; border-radius: 10px;
-      background: #0F172A; color: #FFFFFF;
-      font-size: 13.5px; font-weight: 700; margin-bottom: 16px;
-      font-variant-numeric: tabular-nums;
-    }
-    .eb-timer b { color: #60A5FA; font-weight: 800; }
-    .eb-price-bar {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 7px 14px; border-radius: 999px;
-      background: #EFF6FF; border: 1px solid #BFDBFE;
-      color: #1D4ED8; font-size: 14px; font-weight: 800;
-      margin: -22px 0 28px;
-      font-variant-numeric: tabular-nums;
-    }
-
   </style>
 </head>
 <body>
@@ -330,10 +362,10 @@
       <span>실무형 정부사업 컨설팅</span>
     </a>
     <nav class="nav">
+      <a href="#track">수행 이력</a>
       <a href="#strengths">강점</a>
-      <a href="#pricing">서비스·가격</a>
+      <a href="#pricing">가격</a>
       <a href="#compare">비교표</a>
-      <a href="#process">진행방식</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a href="#cta" class="btn btn-primary btn-sm open-kakao-link">오픈카톡 상담</a>
@@ -345,14 +377,15 @@
     <div>
       <div class="badge"><span class="pulse"></span>2027 예창패(모두의 창업) · 초창패 대비</div>
       <div><span class="eb-timer">오픈 얼리버드 마감까지 <b id="eb-cd-hero">계산 중...</b></span></div>
-      <h1>AI가 못 쓰는 대표님만의<br /><em>사업 스토리</em>,<br />7년 현업 실무자가 잡습니다</h1>
+      <h1>AI가 못 쓰는 대표님만의<br /><em>사업 스토리</em>,<br />현업 실무자가 완성합니다</h1>
       <p class="hero-sub">
-        이론만 아는 컨설턴트가 아니라 스타트업에서 <strong>7년간 다양한 정부지원사업을 기획·수주·운영</strong>하고,
-        대표님의 발표평가까지 옆에서 지켜본 진짜 실무자가 1:1로 함께합니다.
+        <strong>누적 약 18억 원 수주 기여 · 정부지원사업 20건+ 기획·운영.</strong><br />
+        R&amp;D·기술사업화·ODA·바우처까지 현장에서 직접 기획·수주하고
+        대표님의 발표평가까지 옆에서 지켜본 실무자가 1:1로 함께합니다.
       </p>
       <div class="hero-cta">
         <a href="#pricing" class="btn btn-primary">얼리버드 가격 보기</a>
-        <a href="#compare" class="btn btn-ghost">일반 컨설팅과 비교</a>
+        <a href="#track" class="btn btn-ghost">실제 수행 이력 보기</a>
       </div>
       <div class="hero-meta">
         <span>✓ Zoom 비대면 &amp; 서울 대면 가능</span>
@@ -372,7 +405,7 @@
         </div>
         <div class="mock-row">
           <div class="lbl">문제인식</div>
-          <div class="txt">막연한 트렌드 나열 대신 <b>대표님이 현장에서 직접 겪은 고객 페인포인트</b>로 재설계</div>
+          <div class="txt">막연한 트렌드 나열 대신 <b>대표님이 현장에서 겪은 고객 페인포인트</b>로 재설계</div>
         </div>
         <div class="mock-row">
           <div class="lbl">차별화</div>
@@ -391,64 +424,154 @@
   </div>
 </section>
 
-<section class="sec" id="strengths">
-  <div class="container">
-    <div class="sec-eyebrow">WHY ME</div>
-    <h2 class="sec-title">AI도, 이론 중심 대행사도 대신 못 하는 영역</h2>
-    <p class="sec-desc">대표님들이 가장 막막해하는 지점을 실무자의 시선으로 정확히 뚫어 드립니다.</p>
-    <div class="grid-3">
-      <div class="card">
-        <div class="card-num">01</div>
-        <h3>다양한 유형의 사업 실전 경험</h3>
-        <p>스타트업 현장에서 7년간 여러 유형의 정부지원사업을 직접 기획하고 수주해 협약·운영·사후관리까지 맡아 왔습니다. (보안상 세부 사업명은 상담 시 필요한 범위에서 안내)</p>
-        <div class="quote">“공고문 줄간격과 평가표의 진짜 의도를 압니다.”</div>
-      </div>
-      <div class="card">
-        <div class="card-num">02</div>
-        <h3>AI가 못 하는 '스토리 구체화'</h3>
-        <p>AI로 초안을 뽑아도 다 비슷해 보여서 서류에서 떨어집니다. 대표님의 실제 경험·강점·고객 반응을 심사위원이 납득하는 한 편의 사업 스토리로 구체화합니다.</p>
-        <div class="quote">“뻔한 문장을 붙는 문장으로 바꿉니다.”</div>
-      </div>
-      <div class="card">
-        <div class="card-num">03</div>
-        <h3>대표님 발표평가 전 과정 동행</h3>
-        <p>수많은 발표평가 준비를 옆에서 직접 지켜보며 서류 통과 뒤 심사위원이 무엇을 검증하고 어디서 흔들리는지 현장에서 몸으로 익혔습니다.</p>
-        <div class="quote">“발표장 분위기까지 고려한 서류 구조를 설계합니다.”</div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="metrics">
   <div class="container metrics-grid">
     <div class="metric">
-      <div class="n">7년+</div>
-      <div class="l">스타트업 정부사업 실무</div>
-      <div class="s">현업 기획 · 수주 · 운영 · 정산</div>
+      <div class="n">6년+</div>
+      <div class="l">사업기획 · 정부사업 실무</div>
+      <div class="s">기획·신청·운영·정산·성과관리 전 주기</div>
     </div>
     <div class="metric">
-      <div class="n">다수</div>
-      <div class="l">다양한 유형 과제 수행</div>
-      <div class="s">창업·사업화·협약 관리 경험</div>
+      <div class="n">20건+</div>
+      <div class="l">정부지원사업 기획·운영</div>
+      <div class="s">R&amp;D · 기술사업화 · ODA · 바우처</div>
     </div>
     <div class="metric">
-      <div class="n">1:1</div>
-      <div class="l">맞춤형 스토리 구체화</div>
-      <div class="s">Zoom 비대면 또는 서울 대면</div>
+      <div class="n">약 18억</div>
+      <div class="l">누적 수주 기여 규모</div>
+      <div class="s">65억 대형 컨소시엄 R&amp;D 수행 포함</div>
     </div>
     <div class="metric">
-      <div class="n">2027</div>
-      <div class="l">최신 통합공고 방향 반영</div>
-      <div class="s">예창패(모두의 창업)·초창패 대비</div>
+      <div class="n">1위</div>
+      <div class="l">글로벌 피칭 대회 우승</div>
+      <div class="s">스타트업월드컵 베트남 본선 (영문 IR)</div>
     </div>
   </div>
 </section>
 
-<section class="sec sec-white" id="pricing">
+<section class="sec" id="track">
+  <div class="container">
+    <div class="sec-eyebrow">TRACK RECORD</div>
+    <h2 class="sec-title">실제로 수행한 주요 정부지원사업 유형</h2>
+    <p class="sec-desc">보안상 소속 기업명과 세부 기관 정보는 비공개로 정리했습니다. 소규모 단독 과제부터 대형 컨소시엄까지 전 과정을 경험했습니다.</p>
+    <div class="grid-3">
+      <div class="proj-card">
+        <h3>글로벌 ODA 컨소시엄</h3>
+        <div class="sub">해외 지속가능 기술 모델 구축 및 현지 실증</div>
+        <div class="proj-meta">
+          <span>유형 · <b>ODA | 컨소시엄</b></span>
+          <span>규모 · <b>약 7억 원</b> (2024~2026)</span>
+        </div>
+        <div class="tag-row">
+          <span class="chip mint">과제운영</span>
+          <span class="chip blue">성과관리</span>
+          <span class="chip pink">최종보고서</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <h3>KOICA CTS SEED 2</h3>
+        <div class="sub">현지 중소농 기술혁신 및 솔루션 전환 지원</div>
+        <div class="proj-meta">
+          <span>유형 · <b>ODA | 컨소시엄</b></span>
+          <span>규모 · <b>5억 원</b> (2025~2027)</span>
+        </div>
+        <div class="tag-row">
+          <span class="chip mint">과제운영</span>
+          <span class="chip blue">성과관리</span>
+          <span class="chip pink">격월보고서</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <h3>네트워크형 기술개발 R&amp;BD</h3>
+        <div class="sub">AR 연계 판별 솔루션 기술개발·사업화</div>
+        <div class="proj-meta">
+          <span>유형 · <b>R&amp;D | 컨소시엄</b></span>
+          <span>규모 · <b>7.5억 원</b> (2021~2023)</span>
+        </div>
+        <div class="tag-row">
+          <span class="chip lav">사업신청</span>
+          <span class="chip mint">과제운영</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <h3>상생형 혁신도약사업</h3>
+        <div class="sub">AI · 디지털트윈 기반 통합 플랫폼 구축</div>
+        <div class="proj-meta">
+          <span>유형 · <b>R&amp;D | 대형 컨소시엄</b></span>
+          <span>규모 · <b>65억 원</b> (2026~2028)</span>
+        </div>
+        <div class="tag-row">
+          <span class="chip pink">참여기업 수행</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <h3>AI 바우처 지원사업</h3>
+        <div class="sub">수요기업 AI 통합 관제 솔루션 도입 과제</div>
+        <div class="proj-meta">
+          <span>유형 · <b>바우처 | 컨소시엄</b></span>
+          <span>규모 · <b>2.37억 원</b> (2026)</span>
+        </div>
+        <div class="tag-row">
+          <span class="chip lav">사업신청</span>
+          <span class="chip mint">과제운영</span>
+          <span class="chip blue">성과관리</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <h3>디딤돌 글로벌 R&amp;D</h3>
+        <div class="sub">해외 모듈형 기술 실증 · 최종평가 ‘우수’</div>
+        <div class="proj-meta">
+          <span>유형 · <b>R&amp;D | 단독</b></span>
+          <span>규모 · <b>1.6억 원</b> (2024~2025)</span>
+        </div>
+        <div class="tag-row">
+          <span class="chip lav">사업신청</span>
+          <span class="chip mint">과제운영</span>
+          <span class="chip blue">최종평가 우수</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-white" id="strengths">
+  <div class="container">
+    <div class="sec-eyebrow">WHY ME</div>
+    <h2 class="sec-title">AI도, 이론 중심 대행사도 대신 못 하는 영역</h2>
+    <p class="sec-desc">사업계획서·IR·디자인권·기업인증까지 함께 해 본 실무자의 눈으로 짚어 드립니다.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-num">01</div>
+        <h3>AI가 못 하는 '스토리 구체화'</h3>
+        <p>AI로 초안을 뽑아도 다 비슷해 보여 서류에서 탈락합니다. 대표님의 실제 경험·고객 반응·차별점을 심사위원이 납득하는 한 편의 사업 스토리로 구체화합니다.</p>
+        <div class="quote">“뻔한 문장을 붙는 문장으로 바꿉니다.”</div>
+      </div>
+      <div class="card">
+        <div class="card-num">02</div>
+        <h3>발표평가·IR 피칭 실전 감각</h3>
+        <p>스타트업월드컵 in 베트남 본선 1위($10,000) 영문 피칭자료 기획·디자인을 포함해, 수많은 대표님 발표평가 준비를 옆에서 직접 지켜본 실전 시선을 담았습니다.</p>
+        <div class="quote">“발표장 분위기까지 고려한 서류 구조를 잡습니다.”</div>
+      </div>
+      <div class="card">
+        <div class="card-num">03</div>
+        <h3>IP · 기업인증까지 아우르는 시야</h3>
+        <p>디자인권 10건 등록 및 벤처·이노비즈·메인비즈·직무발명우수기업·공장등록 실무까지 경험해, 초기 기업이 놓치기 쉬운 가점·로드맵까지 함께 짚어 드립니다.</p>
+        <div class="quote">“합격 이후의 성장 경로까지 연결합니다.”</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="pricing">
   <div class="container">
     <div class="sec-eyebrow">PRICING</div>
     <h2 class="sec-title">상황에 맞는 컨설팅을 선택하세요</h2>
-    <p class="sec-desc">오픈 기념 얼리버드 혜택을 운영 중입니다. 크몽 평균 시세 대비 합리적으로 구성했습니다.</p>
+    <p class="sec-desc">크몽 평균 시세 대비 합리적으로 구성한 오픈 얼리버드 혜택입니다.</p>
     <div><span class="eb-price-bar">⏰ 1월 31일 마감 · <span id="eb-cd-price">계산 중...</span></span></div>
     <div class="grid-2">
       <div class="price-card">
@@ -489,12 +612,12 @@
     </div>
     <div class="notice-bar">
       <strong>진행 원칙 안내:</strong> 본 서비스는 정부지원사업 지침을 준수하며 <strong>문서 대리작성·대리접수는 진행하지 않습니다.</strong>
-      대표님이 직접 작성·제출하실 수 있도록 방향성 코칭·스토리 구체화·참고자료 리서치로 돕습니다. 선정 결과는 평가기관 심사 기준에 따릅니다.
+      대표님이 직접 작성·제출하실 수 있도록 방향성 코칭·스토리 구체화·참고자료 리서치로 돕습니다.
     </div>
   </div>
 </section>
 
-<section class="sec" id="compare">
+<section class="sec sec-white" id="compare">
   <div class="container">
     <div class="sec-eyebrow">COMPARISON</div>
     <h2 class="sec-title">다른 곳과 무엇이 다른가요?</h2>
@@ -512,7 +635,7 @@
           <tr>
             <td class="item">경력 성격</td>
             <td>이론·외주·서면 첨삭 중심</td>
-            <td class="me">스타트업 7년 현업 실무자 (기획·수주·운영)</td>
+            <td class="me">6년+ 현업 실무자 · 20건+ / 약 18억 수주 기여</td>
           </tr>
           <tr>
             <td class="item">스토리 구체화</td>
@@ -520,9 +643,9 @@
             <td class="me">대표님 경험 기반 · AI가 못 쓰는 고유 스토리 설계</td>
           </tr>
           <tr>
-            <td class="item">발표평가 시선</td>
+            <td class="item">발표평가·IR 시선</td>
             <td>별도 고가 옵션 추가</td>
-            <td class="me">대표 발표 준비·실전 동행 경험 반영</td>
+            <td class="me">글로벌 피칭 1위 영문 IR · 발표 동행 경험 반영</td>
           </tr>
           <tr>
             <td class="item">간단 방향성 (60분)</td>
@@ -545,7 +668,7 @@
   </div>
 </section>
 
-<section class="sec sec-white" id="process">
+<section class="sec" id="process">
   <div class="container">
     <div class="sec-eyebrow">PROCESS</div>
     <h2 class="sec-title">간단한 4단계로 시작합니다</h2>
@@ -575,7 +698,7 @@
   </div>
 </section>
 
-<section class="sec" id="faq">
+<section class="sec sec-white" id="faq">
   <div class="container">
     <div class="sec-eyebrow">FAQ</div>
     <h2 class="sec-title">자주 묻는 질문</h2>
@@ -583,7 +706,7 @@
     <div class="faq-list">
       <details class="faq">
         <summary>대면 상담 장소는 어디인가요?</summary>
-        <div class="ans">서울 지역에서 진행하며, 정확한 장소는 오픈카톡으로 일정 조율 시 안내해 드립니다. 지방에 계시거나 일정이 바쁘신 대표님은 Zoom 비대면으로도 동일하게 진행 가능합니다.</div>
+        <div class="ans">서울 지역에서 진행하며, 정확한 장소는 오픈카톡으로 일정 조율 시 안내해 드립니다. Zoom 비대면으로도 동일하게 진행 가능합니다.</div>
       </details>
       <details class="faq">
         <summary>사업계획서 대리작성도 가능한가요?</summary>
@@ -591,11 +714,11 @@
       </details>
       <details class="faq">
         <summary>초안이 없고 아이디어만 있는데 신청해도 되나요?</summary>
-        <div class="ans">네, 가능합니다. 아직 문서가 없어도 어떤 문제를 풀고 싶은지 5줄 정도만 정리해 주시면, 지원사업 선택부터 스토리 방향까지 함께 잡아 드립니다.</div>
+        <div class="ans">네, 가능합니다. 어떤 문제를 풀고 싶은지 5줄 정도만 정리해 주시면 지원사업 선택부터 스토리 방향까지 함께 잡아 드립니다.</div>
       </details>
       <details class="faq">
         <summary>2027년 예비창업패키지가 바뀐다는 게 맞나요?</summary>
-        <div class="ans">2026년 12월 기준 예비창업패키지는 2027년 예산에서 '모두의 창업'으로 통합 예고되어 있고, 초기창업패키지는 계속 운영됩니다. 상담 시점의 최신 통합공고 기준으로 준비 방향을 안내해 드립니다.</div>
+        <div class="ans">2026년 12월 기준 예비창업패키지는 2027년 예산에서 '모두의 창업'으로 통합 예고되어 있고, 초기창업패키지는 계속 운영됩니다. 상담 시점의 최신 통합공고 기준으로 안내해 드립니다.</div>
       </details>
     </div>
   </div>
@@ -605,32 +728,23 @@
   <div class="container">
     <h2>올해 사업계획서, 막연하게 AI에만 맡기지 마세요</h2>
     <p>오픈카톡으로 편하게 말씀 주시면 일정과 서울 대면 장소·Zoom 링크를 바로 안내해 드립니다.</p>
-    <a href="#" class="btn btn-white open-kakao-link" id="kakao-cta-btn">오픈카톡으로 상담 문의하기</a>
-    
+    <a href="https://open.kakao.com/o/sbok1u3i" target="_blank" rel="noopener" class="btn btn-white open-kakao-link">오픈카톡으로 상담 문의하기</a>
   </div>
 </section>
 
 <footer>
   <div class="container foot-in">
-    <div><strong>실무형 정부사업 컨설팅</strong> · 스타트업 7년 현업 실무자의 예창패·초창패 1:1 코칭</div>
+    <div><strong>실무형 정부사업 컨설팅</strong> · 정부지원사업 20건+ 기획·운영 현업 실무자의 1:1 코칭</div>
     <div>© 2027 All rights reserved.</div>
   </div>
 </footer>
 
 <script>
-  // 오픈카톡 주소를 받으면 여기 한 줄만 넣어 주세요!
   const OPEN_KAKAO_URL = "https://open.kakao.com/o/sbok1u3i";
   document.querySelectorAll(".open-kakao-link").forEach(el => {
-    if (OPEN_KAKAO_URL) {
-      el.setAttribute("href", OPEN_KAKAO_URL);
-      el.setAttribute("target", "_blank");
-      el.setAttribute("rel", "noopener");
-    } else if (el.id === "kakao-cta-btn") {
-      el.addEventListener("click", (e) => {
-        e.preventDefault();
-        alert("오픈카톡 링크를 곧 연결할 예정이에요! 조금만 기다려 주세요.");
-      });
-    }
+    el.setAttribute("href", OPEN_KAKAO_URL);
+    el.setAttribute("target", "_blank");
+    el.setAttribute("rel", "noopener");
   });
 
   // 실시간 얼리버드 마감 카운트다운 (2027-01-31 23:59:59 KST)
@@ -650,14 +764,12 @@
       const h = Math.floor((diff % 86400000) / 3600000);
       const m = Math.floor((diff % 3600000) / 60000);
       const sec = Math.floor((diff % 60000) / 1000);
-      const txt = `D-${d} · ${pad(h)}:${pad(m)}:${pad(sec)}`;
-      if (heroEl) heroEl.textContent = txt;
+      if (heroEl) heroEl.textContent = `D-${d} · ${pad(h)}:${pad(m)}:${pad(sec)}`;
       if (priceEl) priceEl.textContent = `${d}일 ${pad(h)}시간 ${pad(m)}분 ${pad(sec)}초 남음`;
     }
     tick();
     setInterval(tick, 1000);
   })();
-
 </script>
 </body>
 </html>
