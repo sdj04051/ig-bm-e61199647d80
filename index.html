@@ -857,6 +857,36 @@
     display: block;
   }
 
+
+  /* === GUESTBOOK 2-ROW FORM (일촌명 + 이름 / 내용 + 남기기) === */
+  .gb-form-2row {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    align-items: stretch !important;
+  }
+  .gb-row-inputs {
+    display: flex !important;
+    gap: 6px !important;
+    width: 100% !important;
+    align-items: center !important;
+  }
+  .gb-half-input {
+    flex: 1 !important;
+    min-width: 0 !important;
+    height: 38px !important;
+    border: 1.5px solid #E3A7C1 !important;
+    border-radius: 8px !important;
+    background: #FFFFFF !important;
+    padding: 0 10px !important;
+    font-size: 13px !important;
+    color: var(--ink) !important;
+    outline: none !important;
+  }
+  .gb-half-input:focus {
+    border-color: #C95E89 !important;
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
@@ -968,10 +998,15 @@
               <h2>방명록</h2>
               <span class="sec-note" id="gb-count">0건</span>
             </div>
-            <form class="gb-form" id="gb-form">
-              <input class="gb-name-input" id="gb-name" type="text" maxlength="12" placeholder="일촌" aria-label="일촌명 (비워두면 일촌)" autocomplete="off" />
-              <input class="gb-msg-input" id="gb-msg" type="text" maxlength="120" placeholder="방명록을 남겨주세요 ♡" aria-label="방명록 내용" autocomplete="off" />
-              <button class="gb-submit-btn" type="submit">남기기</button>
+            <form class="gb-form gb-form-2row" id="gb-form">
+              <div class="gb-row-inputs">
+                <input class="gb-half-input" id="gb-nick" type="text" maxlength="10" placeholder="일촌명 (기본: 일촌)" aria-label="일촌명" autocomplete="off" />
+                <input class="gb-half-input" id="gb-realname" type="text" maxlength="10" placeholder="이름" aria-label="이름" autocomplete="off" />
+              </div>
+              <div class="gb-row-inputs">
+                <input class="gb-msg-input" id="gb-msg" type="text" maxlength="120" placeholder="방명록을 남겨주세요 ♡" aria-label="방명록 내용" autocomplete="off" />
+                <button class="gb-submit-btn" type="submit">남기기</button>
+              </div>
             </form>
             <div class="gb-list" id="gb-list"></div>
           </section>
@@ -1246,17 +1281,20 @@
   }
   (function initGuestbook() {
     const form = document.getElementById("gb-form");
-    const nameIn = document.getElementById("gb-name");
+    const nickIn = document.getElementById("gb-nick");
+    const realIn = document.getElementById("gb-realname");
     const msgIn = document.getElementById("gb-msg");
     const submitBtn = form ? form.querySelector("button[type=submit]") : null;
-    if (!form || !nameIn || !msgIn) return;
+    if (!form || !nickIn || !realIn || !msgIn) return;
     renderGuestbook(loadGbCache());
     syncGuestbook();
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const msg = msgIn.value.trim();
       if (!msg) { msgIn.focus(); return; }
-      const name = nameIn.value.trim() || "일촌";
+      const nick = nickIn.value.trim() || "일촌";
+      const real = realIn.value.trim();
+      const name = real ? `(${nick}) ${real}` : nick;
       if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "등록중"; }
       try {
         const res = await fetch(GB_API, {
