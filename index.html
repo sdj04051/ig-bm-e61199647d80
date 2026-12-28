@@ -1852,6 +1852,28 @@
     }
   }
 
+
+  /* === PC-ONLY HELLO KITTY MINIROOM ABOVE UPDATED NEWS === */
+  .cy-miniroom-pc { display: none; }
+  @media (min-width: 720px) {
+    .cy-left .cy-miniroom-wrap { display: none !important; }
+    .cy-miniroom-pc {
+      display: block !important;
+      margin: 0 0 14px 0 !important;
+      border-radius: 10px !important;
+      overflow: hidden !important;
+      border: 1.5px solid #F0CFD9 !important;
+      background: #FFF6F9 !important;
+    }
+    .cy-miniroom-pc img {
+      display: block !important;
+      width: 100% !important;
+      height: auto !important;
+      max-height: 360px !important;
+      object-fit: cover !important;
+    }
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 <script src="./sync.js?v=20261228v3"></script>
@@ -1935,7 +1957,8 @@
         <main class="cy-right">
           <!-- Updated news -->
           <section>
-            <div class="sec-head">
+            <div class="cy-miniroom-pc"><img src="./miniroom.gif?v=3" alt="소희 미니룸" /></div>
+<div class="sec-head">
               <h2>Updated news</h2>
               <span class="sec-note">2026.12.28</span>
             </div>
@@ -2508,12 +2531,12 @@
   } catch { vid = "anon"; }
 
   function applyCounts(today, total) {
-    const tEl = document.querySelector(".cy-today, #today-cnt, [data-today]");
-    const totEl = document.querySelector(".cy-total, #total-cnt, [data-total]");
+    const tEl = document.getElementById("visit-today") || document.getElementById("today-cnt");
+    const totEl = document.getElementById("visit-total") || document.getElementById("total-cnt");
     if (tEl) tEl.textContent = String(today);
     if (totEl) totEl.textContent = String(total);
-    // Fallback text replacement inside .visit-line / .cy-visit
     document.querySelectorAll(".cy-stats, .visit-row, .cy-visit").forEach(el => {
+      if (el.closest(".cy-today")) return;
       const txt = el.innerHTML;
       if (txt.includes("TODAY") && txt.includes("TOTAL")) {
         el.innerHTML = txt
