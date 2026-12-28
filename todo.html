@@ -771,6 +771,7 @@
     <a class="cy-tab" href="./jobs.html">공고</a>
     <a class="cy-tab" href="./schedule.html">일정</a>
     <a class="cy-tab" href="./wish.html">위시</a>
+    <a class="cy-tab" href="./profile.html">프로필</a>
   </nav>
 
   <!-- Desktop right vertical folder tabs -->
@@ -781,6 +782,7 @@
     <a class="cy-tab" href="./jobs.html">공고</a>
     <a class="cy-tab" href="./schedule.html">일정</a>
     <a class="cy-tab" href="./wish.html">위시</a>
+    <a class="cy-tab" href="./profile.html">프로필</a>
   </nav>
 
   <div class="cy-outer">
@@ -1041,6 +1043,25 @@
   renderTodos();
   renderTimeline();
   updateStats();
+
+  // === AUTO-APPLY CUSTOM PROFILE (sohee_profile_v1) ===
+  (function applyCustomProfile() {
+    try {
+      const raw = localStorage.getItem("sohee_profile_v1");
+      if (!raw) return;
+      const p = JSON.parse(raw);
+      if (p.photo) {
+        document.querySelectorAll(".cy-photo").forEach(el => { el.src = p.photo; });
+      }
+      if (p.miniroom) {
+        document.querySelectorAll(".cy-miniroom-img").forEach(el => { el.src = p.miniroom; });
+      }
+      if (p.bio && String(p.bio).trim()) {
+        document.querySelectorAll(".cy-bio strong").forEach(el => { el.textContent = p.bio; });
+      }
+    } catch {}
+  })();
+
 </script>
 </body>
 </html>
