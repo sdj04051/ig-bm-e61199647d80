@@ -1,0 +1,2336 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="소희의 미니홈피" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2" />
+<link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon.png?v=2" />
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=2" />
+<title>소희의 미니홈피 ꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</title>
+<style>
+@font-face {
+  font-family: 'Ownglyph_ParkDaHyun';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+  :root {
+    --bg: #F6DCE7;
+    --grid: rgba(255, 255, 255, 0.58);
+    --shell: #FBEBF1;
+    --shell-line: #E09BB8;
+    --dash: #E3A7C1;
+    --paper: #FFFFFF;
+    --soft: #FFF4F8;
+    --pink: #E0709C;
+    --pink-dark: #BA4A77;
+    --pink-tab: #E682A9;
+    --pink-soft: #FDE5EE;
+    --tag-pink: #E86B97;
+    --tag-lilac: #A98AD4;
+    --tag-rose: #D9658A;
+    --ink: #422533;
+    --muted: #7C5868;
+    --green: #3A8E74;
+    --green-soft: #E5F5EF;
+    --amber: #A66517;
+    --amber-soft: #FFF1DC;
+    --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 16px 16px;
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 13px;
+    line-height: 1.45;
+    min-height: 100%;
+  }
+
+  body {
+    padding: 12px 10px calc(28px + env(safe-area-inset-bottom));
+  }
+
+  /* Outer Cyworld binder shell */
+  .cy-shell {
+    max-width: 920px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  /* Mobile-first folder tabs on top edge */
+  .cy-tabs-mobile {
+    display: flex;
+    gap: 3px;
+    padding: 0 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: relative;
+    z-index: 2;
+    margin-bottom: -1px;
+  }
+  .cy-tabs-mobile::-webkit-scrollbar { display: none; }
+
+  .cy-tab {
+    flex-shrink: 0;
+    min-height: 36px;
+    padding: 0 11px;
+    border: 1.5px solid var(--pink-dark);
+    border-bottom: 1.5px solid var(--shell-line);
+    border-radius: 9px 9px 0 0;
+    background: var(--pink-tab);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-family: var(--font);
+  }
+  .cy-tab.active {
+    background: var(--paper);
+    color: var(--pink-dark);
+    border-color: var(--shell-line);
+    border-bottom-color: var(--paper);
+  }
+
+  .cy-outer {
+    background: var(--shell);
+    border: 2px solid var(--shell-line);
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: 0 4px 16px rgba(186, 74, 119, 0.14);
+  }
+
+  .cy-dashed {
+    border: 1.5px dashed var(--dash);
+    border-radius: 10px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.45);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* Header counts & title */
+  .cy-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+    padding: 2px 4px 4px;
+  }
+  .cy-counts {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+  }
+  .cy-counts b { color: #E04F82; }
+  .cy-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: var(--pink-dark);
+    margin: 0;
+  }
+  .cy-url {
+    font-size: 10.5px;
+    color: var(--muted);
+    word-break: break-all;
+  }
+
+  /* 2-column binder layout on desktop */
+  .cy-book {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+  }
+
+  .cy-rings { display: none; }
+
+  /* Left profile box */
+  .cy-left {
+    background: var(--paper);
+    border: 1.5px solid var(--shell-line);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cy-today {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--dash);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 11px;
+    background: var(--soft);
+  }
+  .cy-today-label {
+    font-weight: 900;
+    color: var(--pink-dark);
+    letter-spacing: 0.03em;
+  }
+  .cy-today-mood {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .cy-profile-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .cy-photo {
+    width: 92px;
+    height: 92px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 2px solid var(--shell-line);
+    padding: 2px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .cy-bio {
+    font-size: 12.5px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .cy-bio strong {
+    display: block;
+    font-size: 14px;
+    color: var(--pink-dark);
+    margin-bottom: 2px;
+  }
+  .cy-bio-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+    border-top: 1px dashed var(--dash);
+    padding-top: 6px;
+  }
+
+  .cy-ddays {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 6px;
+  }
+  .cy-dday-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--pink-dark);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 2px 0;
+  }
+  .cy-dday-pill b {
+    color: #E04F82;
+    font-weight: 900;
+  }
+
+  .cy-left-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .cy-mini-btn {
+    min-height: 36px;
+    border: 1px dashed var(--shell-line);
+    border-radius: 7px;
+    background: var(--soft);
+    color: var(--pink-dark);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px;
+  }
+  .cy-mini-btn.solid {
+    background: var(--pink);
+    border: 1px solid var(--pink-dark);
+    color: #fff;
+  }
+
+  /* Right main white sheet */
+  .cy-right {
+    background: var(--paper);
+    border: 1.5px solid var(--shell-line);
+    border-radius: 10px;
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Cyworld section title */
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1.5px solid var(--pink-soft);
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 900;
+    color: var(--pink-dark);
+    letter-spacing: 0.01em;
+  }
+  .sec-note {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  /* Updated news 2-col table */
+  .news-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .news-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .news-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .cy-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #fff;
+    padding: 1px 6px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .b-bm { background: var(--tag-pink); }
+  .b-job { background: var(--tag-lilac); }
+  .b-ev { background: var(--tag-rose); }
+
+  .news-counts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px dashed var(--dash);
+    border-left: 1px dashed var(--dash);
+  }
+  .nc-cell {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 8px;
+    font-size: 12px;
+    border-right: 1px dashed var(--dash);
+    border-bottom: 1px dashed var(--dash);
+    background: var(--soft);
+  }
+  .nc-cell b { color: #E04F82; }
+
+  /* Category jump chips */
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .cat-jump {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px dashed var(--shell-line);
+    background: var(--soft);
+    color: var(--pink-dark);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  /* Checklists & Todo */
+  .check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .check-item {
+    width: 100%;
+    border: 1px dashed var(--dash);
+    border-radius: 8px;
+    background: var(--soft);
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-align: left;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: var(--font);
+  }
+  .check-item.done {
+    background: var(--green-soft);
+    border-color: #9DD1BF;
+  }
+  .tick {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    border: 1.5px solid var(--shell-line);
+    background: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 900;
+    color: transparent;
+    flex-shrink: 0;
+  }
+  .check-item.done .tick {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+  .check-text { flex: 1; min-width: 0; }
+  .check-title {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .check-item.done .check-title {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  .check-sub {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .todo-form {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .todo-input {
+    flex: 1;
+    min-width: 0;
+    min-height: 38px;
+    padding: 0 10px;
+    border: 1.5px solid var(--shell-line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 13px;
+  }
+  .todo-add-btn {
+    min-height: 38px;
+    padding: 0 12px;
+    border: 1px solid var(--pink-dark);
+    border-radius: 8px;
+    background: var(--pink);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 800;
+    font-family: var(--font);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .todo-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .todo-row .check-item { flex: 1; min-width: 0; }
+  .todo-del-btn {
+    width: 32px;
+    height: 32px;
+    border: 1px dashed var(--shell-line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .todo-empty { font-size: 12px; color: var(--muted); padding: 6px 2px; }
+
+  /* Job cards */
+  .rec-job {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 9px 11px;
+    border: 1px dashed var(--dash);
+    border-radius: 8px;
+    background: var(--soft);
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .rec-job + .rec-job { margin-top: 6px; }
+  .rec-job-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .rec-job-co { font-size: 13px; font-weight: 800; color: var(--pink-dark); }
+  .rec-job-date { font-size: 10.5px; color: var(--muted); font-weight: 600; flex-shrink: 0; }
+  .rec-job-title { font-size: 12.5px; font-weight: 700; }
+  .rec-job-meta { font-size: 11px; color: var(--muted); }
+
+  /* Timeline */
+  .filter-row {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+  .filter-btn {
+    min-height: 30px;
+    padding: 0 10px;
+    border: 1px solid var(--shell-line);
+    border-radius: 6px;
+    background: var(--soft);
+    color: var(--pink-dark);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--font);
+  }
+  .filter-btn.active {
+    background: var(--pink);
+    border-color: var(--pink-dark);
+    color: #fff;
+  }
+  .date-list { display: flex; flex-direction: column; gap: 5px; }
+  .date-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 9px;
+    border: 1px dashed var(--dash);
+    border-radius: 8px;
+    background: var(--soft);
+    cursor: pointer;
+  }
+  .date-item.done { opacity: 0.55; text-decoration: line-through; }
+  .date-pill {
+    min-width: 44px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #fff;
+    background: var(--tag-pink);
+    padding: 2px 5px;
+    border-radius: 5px;
+    flex-shrink: 0;
+  }
+  .date-pill.life { background: var(--tag-lilac); }
+  .date-body { flex: 1; min-width: 0; }
+  .date-title { font-size: 12px; font-weight: 700; }
+  .date-sub { font-size: 11px; color: var(--muted); }
+
+  .cy-footer {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    padding: 4px 0 2px;
+  }
+
+  .cy-tabs-desktop { display: none; }
+
+  /* Desktop classic Cyworld side-by-side layout with spring rings + right vertical tabs */
+  @media (min-width: 720px) {
+    .cy-tabs-mobile { display: none; }
+    .cy-shell {
+      padding-right: 68px;
+    }
+    .cy-book {
+      display: grid;
+      grid-template-columns: 230px 20px minmax(0, 1fr);
+      gap: 0;
+      align-items: stretch;
+    }
+    .cy-profile-row {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .cy-dday-pill {
+      justify-content: center;
+    }
+    .cy-photo {
+      width: 170px;
+      height: 170px;
+    }
+    .cy-rings {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+      padding: 40px 0;
+    }
+    .cy-ring {
+      width: 22px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #F8F8F8, #C9B2BC);
+      border: 1px solid #B08F9E;
+      position: relative;
+      z-index: 3;
+      margin: 0 -2px;
+    }
+    .news-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+    .cy-tabs-desktop {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      position: absolute;
+      right: 0;
+      top: 52px;
+      width: 70px;
+      z-index: 1;
+    }
+    .cy-tabs-desktop .cy-tab {
+      border-radius: 0 9px 9px 0;
+      border: 1.5px solid var(--pink-dark);
+      border-left: none;
+      justify-content: flex-start;
+      padding: 0 10px;
+      min-height: 36px;
+    }
+    .cy-tabs-desktop .cy-tab.active {
+      border-color: var(--shell-line);
+      border-left: 1.5px solid var(--paper);
+      margin-left: -2px;
+    }
+  }
+
+  /* Material Design 8dp grid + 온글잎 박다현체 */
+  body, button, input, select, textarea, h1, h2, h3, a {
+    font-family: 'Ownglyph_ParkDaHyun', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  }
+  body { font-size: 16px; line-height: 1.45; }
+  .cy-outer { padding: 12px; }
+  .cy-dashed { padding: 12px; gap: 12px; }
+  .cy-left { padding: 16px; gap: 12px; }
+  .cy-right { padding: 16px; gap: 20px; }
+  .sec-head { margin-bottom: 12px; padding-bottom: 6px; }
+  .sec-head h2 { font-size: 18px; }
+  .cy-title { font-size: 21px; }
+  .cy-counts { font-size: 14px; }
+  .cy-tab { min-height: 40px; padding: 0 14px; font-size: 15px; }
+  .cy-mini-btn { min-height: 40px; font-size: 15px; }
+  .check-item { padding: 12px 14px; gap: 12px; }
+  .check-title { font-size: 16px; }
+  .check-sub { font-size: 13.5px; }
+  .rec-job { padding: 14px 16px; gap: 4px; }
+  .rec-job-co { font-size: 16px; }
+  .rec-job-title { font-size: 15.5px; }
+  .rec-job-meta { font-size: 13.5px; }
+  .date-item { padding: 12px 14px; gap: 12px; }
+  .date-title { font-size: 15.5px; }
+  .date-sub { font-size: 13.5px; }
+  .news-item { font-size: 15.5px; }
+  .nc-cell { padding: 8px 10px; font-size: 14.5px; }
+  .cat-jump { min-height: 36px; padding: 0 12px; font-size: 14.5px; }
+  .cy-dday-pill { font-size: 15px; }
+
+
+  /* Distinct soft pastel colors for Updated news badges (북마크 / 공고 / 일정) */
+  .b-bm { background: #FDE5EE !important; color: #BA4A77 !important; }
+  .b-job { background: #DFEEFF !important; color: #356CA3 !important; }
+  .b-ev { background: #DFF5EE !important; color: #2F7564 !important; }
+  /* Plain metadata text (M3/HIG: non-interactive labels must not look like buttons) */
+  .sec-note, .cy-counts, .cy-bio-sub { background: transparent !important; border: 0 !important; }
+
+
+  .todo-form { gap: 8px !important; margin-bottom: 12px !important; }
+  .todo-input { min-height: 44px !important; padding: 0 14px !important; border-radius: 10px !important; border: 1.5px solid #E09BB8 !important; font-size: 16px !important; }
+  .todo-add-btn { min-height: 44px !important; padding: 0 18px !important; border-radius: 10px !important; font-size: 15px !important; }
+
+
+  .sec-head { margin-bottom: 10px !important; align-items: baseline !important; }
+  .filter-row { gap: 8px !important; margin-bottom: 12px !important; }
+  .filter-btn { min-height: 36px !important; padding: 0 12px !important; }
+  .rec-job { padding: 14px 16px !important; border-radius: 12px !important; }
+
+
+  /* === FONT LOCK: prevent reverting to system font on any tab/control === */
+  html, body, button, input, select, textarea, a, h1, h2, h3, p, span, div, b, li {
+    font-family: "Ownglyph_ParkDaHyun", -apple-system, BlinkMacSystemFont, sans-serif !important;
+  }
+
+
+  /* === COMPACT MOOD SELECT: tight gap between mood text and arrow === */
+  #cy-mood-select {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    border: 0 !important;
+    background-color: transparent !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23BA4A77' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 2px center !important;
+    background-size: 10px 6px !important;
+    padding: 2px 15px 2px 2px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    color: var(--ink) !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    outline: none !important;
+    text-align: right !important;
+    text-align-last: right !important;
+  }
+
+
+  /* === IOS WEBAPP REFRESH BUTTON (force cache-bust reload) === */
+  .cy-head { position: relative !important; }
+  .cy-refresh-btn {
+    border: 0 !important;
+    background: transparent !important;
+    color: #BA4A77 !important;
+    width: 26px !important;
+    height: 26px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+    border-radius: 50% !important;
+  }
+  .cy-head .cy-refresh-btn {
+    position: absolute !important;
+    top: 2px !important;
+    right: 2px !important;
+  }
+  .cy-refresh-btn:active {
+    background: rgba(201, 94, 137, 0.14) !important;
+  }
+  .cy-refresh-btn svg {
+    width: 15px !important;
+    height: 15px !important;
+    display: block !important;
+  }
+  .cy-refresh-btn.spin svg {
+    animation: cySpin 0.6s linear infinite;
+  }
+  @keyframes cySpin { to { transform: rotate(360deg); } }
+
+
+  /* === PROFILE EDITOR PAGE === */
+  .prof-note {
+    margin: 0 0 10px;
+    font-size: 11.5px;
+    color: #8F5A72;
+    line-height: 1.4;
+    background: #FDF1F6;
+    border: 1px dashed #E3A7C1;
+    border-radius: 8px;
+    padding: 7px 10px;
+  }
+  .prof-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+    background: #FFFFFF;
+    border: 1.5px solid #E3A7C1;
+    border-radius: 10px;
+    padding: 10px;
+  }
+  .prof-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #BA4A77;
+  }
+  .prof-input {
+    width: 100%;
+    height: 38px;
+    border: 1.5px solid #E3A7C1;
+    border-radius: 8px;
+    padding: 0 10px;
+    font-size: 13px;
+    color: var(--ink);
+    outline: none;
+  }
+  .prof-preview-photo {
+    width: 78px;
+    height: 78px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1.5px solid #E3A7C1;
+    background: #FCEAF1;
+  }
+  .prof-preview-room {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    border-radius: 10px;
+    border: 1.5px solid #E3A7C1;
+    display: block;
+  }
+  .prof-file {
+    font-size: 12px;
+    color: #8F5A72;
+  }
+  .prof-btn-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .prof-save-btn {
+    flex: 1;
+    height: 38px;
+    border: 1.5px solid #C95E89;
+    border-radius: 8px;
+    background: #E682A9;
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .prof-reset-btn {
+    height: 38px;
+    padding: 0 14px;
+    border: 1.5px solid #E3A7C1;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #8F5A72;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .prof-status {
+    font-size: 12px;
+    color: #BA4A77;
+    font-weight: 700;
+    text-align: center;
+    margin-top: 8px;
+    min-height: 18px;
+  }
+
+
+  /* === SUBPAGES: hide repeated profile sidebar & expand main content full width === */
+  .cy-left, .cy-rings { display: none !important; }
+  .cy-book, .cy-body { display: block !important; grid-template-columns: 1fr !important; }
+  .cy-right { width: 100% !important; max-width: 100% !important; }
+
+
+  /* === SUBPAGE CLEAN HEADER: back link + refresh only (hide TODAY|TOTAL/title/url) === */
+  .cy-head .cy-counts, .cy-head .cy-title, .cy-head .cy-url { display: none !important; }
+  .cy-tabs-mobile, .cy-tabs-desktop { display: none !important; }
+  .sub-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 0 6px;
+  }
+  .sub-back-link {
+    background: transparent;
+    border: 0;
+    color: #111111;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 2px 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .sub-page-title {
+    margin: 0 0 8px;
+    font-size: 19px;
+    font-weight: 700;
+    color: #1F1319;
+  }
+  .cy-head .cy-refresh-btn {
+    position: static !important;
+  }
+
+
+  /* === SHOW SAME 6 TOP TABS ON SUBPAGES, REMOVE BACK LINK === */
+  .cy-tabs-mobile { display: flex !important; }
+  @media (min-width: 720px) {
+    .cy-tabs-mobile { display: none !important; }
+    .cy-tabs-desktop { display: flex !important; }
+  }
+  .sub-back-link { display: none !important; }
+  .sub-top-bar { justify-content: flex-end !important; padding: 0 !important; margin-bottom: -24px !important; position: relative !important; z-index: 4 !important; }
+  .sub-page-title { padding-right: 34px !important; }
+  @media (max-width: 719px) {
+    .cy-tabs-mobile {
+      flex-wrap: nowrap !important;
+      gap: 3px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      -webkit-overflow-scrolling: touch !important;
+      scrollbar-width: none !important;
+      position: relative !important;
+      z-index: 2 !important;
+      align-items: flex-end !important;
+    }
+    .cy-tabs-mobile::-webkit-scrollbar { display: none !important; }
+    .cy-tabs-mobile .cy-tab {
+      flex-shrink: 0 !important;
+      white-space: nowrap !important;
+      margin: 0 !important;
+      padding: 7px 11px !important;
+      border-radius: 10px 10px 0 0 !important;
+      border: 1.5px solid #C95E89 !important;
+      border-bottom: 0 !important;
+    }
+    .cy-tabs-mobile .cy-tab.active {
+      background: #FFFFFF !important;
+      border: 1.5px solid #E09BB8 !important;
+      border-bottom: 0 !important;
+      color: #BA4A77 !important;
+      position: relative !important;
+      z-index: 3 !important;
+      padding-bottom: 8.5px !important;
+      margin-bottom: -1.5px !important;
+    }
+    .cy-outer {
+      border-radius: 0 0 12px 12px !important;
+      border-top: 1.5px solid #E09BB8 !important;
+      margin-top: 0 !important;
+      position: relative !important;
+      z-index: 1 !important;
+    }
+  }
+
+
+  /* === EQUAL HEIGHT 6 TABS (no active tab clipping!) === */
+  @media (max-width: 719px) {
+    .cy-tabs-mobile {
+      overflow-x: auto !important;
+      overflow-y: visible !important;
+      align-items: flex-end !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      gap: 3px !important;
+    }
+    .cy-tabs-mobile .cy-tab,
+    .cy-tabs-mobile .cy-tab.active {
+      height: 36px !important;
+      padding: 0 12px !important;
+      margin: 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-sizing: border-box !important;
+      font-size: 13px !important;
+      line-height: 1 !important;
+      border-radius: 10px 10px 0 0 !important;
+      border-bottom: 0 !important;
+      flex-shrink: 0 !important;
+    }
+    .cy-outer {
+      border-radius: 0 0 12px 12px !important;
+      border-top: 1.5px solid #E09BB8 !important;
+      margin-top: 0 !important;
+    }
+  }
+
+
+  /* === FINAL POLISH: refresh placement, equal generous tabs (홈 min-width), smooth binder corners === */
+  .cy-url { padding-right: 30px !important; }
+  .cy-head .cy-refresh-btn {
+    position: absolute !important;
+    top: 50% !important;
+    right: 2px !important;
+    transform: translateY(-50%) !important;
+  }
+  .cy-outer {
+    border: 2px solid #E09BB8 !important;
+    box-sizing: border-box !important;
+  }
+  .cy-dashed {
+    border-radius: 8px !important;
+    border: 1.5px dashed #E3A7C1 !important;
+    box-sizing: border-box !important;
+  }
+  @media (max-width: 719px) {
+    .cy-tabs-mobile {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      align-items: flex-end !important;
+      gap: 3px !important;
+      padding: 0 10px 0 0 !important;
+      margin: 0 !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      -webkit-overflow-scrolling: touch !important;
+      scrollbar-width: none !important;
+      position: relative !important;
+      z-index: 2 !important;
+    }
+    .cy-tabs-mobile::-webkit-scrollbar { display: none !important; }
+    .cy-tabs-mobile .cy-tab,
+    .cy-tabs-mobile .cy-tab.active {
+      flex: 0 0 auto !important;
+      min-width: 54px !important;
+      height: 38px !important;
+      min-height: 38px !important;
+      padding: 0 12px !important;
+      margin: 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-sizing: border-box !important;
+      font-size: 13.5px !important;
+      font-weight: 700 !important;
+      line-height: 1 !important;
+      border-radius: 10px 10px 0 0 !important;
+      border-bottom: 0 !important;
+      white-space: nowrap !important;
+    }
+    .cy-tabs-mobile .cy-tab {
+      background: #E682A9 !important;
+      color: #FFFFFF !important;
+      border: 1.5px solid #C95E89 !important;
+      border-bottom: 0 !important;
+    }
+    .cy-tabs-mobile .cy-tab.active {
+      background: #FFFFFF !important;
+      color: #BA4A77 !important;
+      border: 1.5px solid #E09BB8 !important;
+      border-bottom: 0 !important;
+    }
+    .cy-outer {
+      border-radius: 0 10px 12px 12px !important;
+      border-top: 2px solid #E09BB8 !important;
+      margin-top: 0 !important;
+    }
+  }
+
+
+  /* === IDENTICAL WIDTH ACROSS ALL 5 PAGES (no jump when clicking 홈 vs other tabs) === */
+  html { overflow-y: scroll !important; }
+  body { margin: 0 !important; }
+  .cy-shell {
+    width: 100% !important;
+    max-width: 920px !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+  }
+  .cy-outer {
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .cy-tabs-desktop .cy-tab,
+  .cy-tabs-desktop .cy-tab.active {
+    width: 70px !important;
+    margin-left: 0 !important;
+    box-sizing: border-box !important;
+  }
+  @media (max-width: 719px) {
+    .cy-tabs-mobile .cy-tab,
+    .cy-tabs-mobile .cy-tab.active {
+      flex: 1 0 0px !important;
+      min-width: 0 !important;
+      width: auto !important;
+      padding: 0 4px !important;
+      margin: 0 !important;
+      height: 38px !important;
+      min-height: 38px !important;
+      font-size: 13px !important;
+      text-align: center !important;
+    }
+    .cy-tabs-mobile {
+      padding: 0 !important;
+      gap: 2px !important;
+      overflow: hidden !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+    }
+  }
+
+
+  /* === SLIM FIXED WIDTH FOR 홈 TAB (same whether active or inactive) === */
+  @media (max-width: 719px) {
+    .cy-tabs-mobile .cy-tab[href="./index.html"],
+    .cy-tabs-mobile .cy-tab[href="./index.html"].active {
+      flex: 0 0 46px !important;
+      width: 46px !important;
+      min-width: 46px !important;
+      max-width: 46px !important;
+      padding: 0 !important;
+    }
+  }
+
+
+  /* === BOOKS PAGE (책장형 + 캘린더형 + 책 검색 자동 채우기) === */
+  .bk-top-controls {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
+  }
+  .bk-view-seg {
+    display: inline-flex; background: #FCEBF2; border: 1.5px solid #E3A7C1; border-radius: 9px; padding: 2px; gap: 2px;
+  }
+  .bk-seg-btn {
+    border: 0; background: transparent; color: #BA4A77; font-size: 13px; font-weight: 700;
+    padding: 5px 12px; border-radius: 7px; cursor: pointer; min-height: 30px; line-height: 1;
+  }
+  .bk-seg-btn.active { background: #E682A9; color: #FFFFFF; }
+  .bk-add-btn {
+    border: 1.5px solid #C95E89; background: #E682A9; color: #FFFFFF; border-radius: 8px;
+    min-height: 34px; padding: 0 13px; font-size: 13px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .bk-pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .bk-pill {
+    border: 1.5px solid #E3A7C1; background: #FFFFFF; color: #8F5A72; border-radius: 8px;
+    min-height: 32px; padding: 0 11px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .bk-pill.active { background: #FCE5EE; border-color: #C95E89; color: #BA4A77; }
+  .bk-pill b { color: #E04F82; }
+
+  /* Bookshelf spine view */
+  .bk-shelf-box {
+    background: linear-gradient(180deg, #FFF7FA 0%, #FCECF2 100%);
+    border: 1.5px solid #E3A7C1; border-radius: 12px; padding: 14px 12px 0; margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .bk-shelf-row {
+    display: flex; align-items: flex-end; gap: 5px; overflow-x: auto; padding: 6px 4px 0;
+    scrollbar-width: none; min-height: 162px;
+  }
+  .bk-shelf-row::-webkit-scrollbar { display: none; }
+  .bk-spine {
+    flex-shrink: 0; border-radius: 4px 4px 0 0; border: 1px solid rgba(66,37,51,0.16);
+    border-bottom: 0; display: flex; flex-direction: column; align-items: center;
+    justify-content: space-between; padding: 8px 2px 6px; cursor: pointer; position: relative;
+    box-shadow: inset -3px 0 5px rgba(0,0,0,0.08), 1px 0 3px rgba(0,0,0,0.08);
+    transition: transform 0.14s ease;
+  }
+  .bk-spine:hover, .bk-spine:active { transform: translateY(-6px); }
+  .bk-spine-title {
+    writing-mode: vertical-rl; text-orientation: upright; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.04em; line-height: 1.05; overflow: hidden; max-height: 118px;
+    text-overflow: ellipsis; white-space: nowrap;
+  }
+  .bk-spine-dot {
+    width: 6px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.85);
+    margin-top: 4px; flex-shrink: 0;
+  }
+  .bk-spine-ribbon {
+    position: absolute; top: -4px; right: 5px; width: 6px; height: 14px;
+    background: #E04F82; border-radius: 0 0 2px 2px;
+  }
+  .bk-shelf-plank {
+    height: 10px; margin: 0 -12px;
+    background: linear-gradient(180deg, #EFC2D3 0%, #DF9DB8 100%);
+    border-top: 1.5px solid #C97D9B;
+  }
+  .bk-empty-shelf {
+    font-size: 13px; color: #9A6E82; padding: 48px 12px; text-align: center; width: 100%;
+  }
+
+  /* Book list cards */
+  .bk-list { display: flex; flex-direction: column; gap: 8px; }
+  .bk-card {
+    background: #FFFFFF; border: 1.5px solid #EBD0DC; border-radius: 12px; padding: 10px;
+    display: flex; gap: 11px; align-items: flex-start; cursor: pointer;
+  }
+  .bk-cover {
+    width: 56px; height: 80px; border-radius: 6px; object-fit: cover; flex-shrink: 0;
+    border: 1px solid #E3C1CF; background: #FCEBF2;
+  }
+  .bk-cover-ph {
+    width: 56px; height: 80px; border-radius: 6px; flex-shrink: 0; padding: 6px 4px;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    font-size: 11px; font-weight: 700; line-height: 1.25; border: 1px solid rgba(66,37,51,0.12);
+    word-break: keep-all; overflow: hidden;
+  }
+  .bk-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .bk-title-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .bk-title { font-size: 14.5px; font-weight: 700; color: #2D1B24; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bk-status-badge {
+    font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 6px; flex-shrink: 0;
+  }
+  .bk-status-badge.reading { background: #E8F8F1; color: #2C7D5E; }
+  .bk-status-badge.done { background: #F2ECFF; color: #6B46B5; }
+  .bk-status-badge.wish { background: #FDEBF2; color: #B83B6E; }
+  .bk-author { font-size: 12px; color: #8F5A72; }
+  .bk-prog-row { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
+  .bk-prog-bar { flex: 1; height: 7px; border-radius: 999px; background: #F8DCE7; overflow: hidden; }
+  .bk-prog-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #F099BA, #DF5D92); }
+  .bk-prog-txt { font-size: 11.5px; font-weight: 700; color: #BA4A77; white-space: nowrap; }
+  .bk-meta-row { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: #8A6A78; flex-wrap: wrap; }
+  .bk-stars { color: #E5A024; font-weight: 700; }
+  .bk-memo {
+    font-size: 12px; color: #5C3D4B; background: #FFF8FB; border-left: 2.5px solid #E682A9;
+    padding: 4px 7px; border-radius: 0 5px 5px 0; margin-top: 3px; line-height: 1.38;
+  }
+
+  /* Calendar view with book cover thumbnails */
+  .bk-cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .bk-cal-nav {
+    border: 1px solid #E3A7C1; background: #FFFFFF; color: #BA4A77; border-radius: 8px;
+    width: 32px; height: 32px; font-size: 16px; font-weight: 700; cursor: pointer;
+  }
+  .bk-cal-month { font-size: 16px; font-weight: 700; color: #BA4A77; }
+  .bk-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+  .bk-cal-dow { text-align: center; font-size: 11px; font-weight: 700; color: #8F5A72; padding: 3px 0; }
+  .bk-cal-dow.sun { color: #D95375; }
+  .bk-cal-dow.sat { color: #4A78B8; }
+  .bk-cal-cell {
+    min-height: 70px; background: #FFF9FB; border: 1px solid #F0D6E2; border-radius: 7px;
+    padding: 3px 2px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    cursor: pointer; position: relative; overflow: hidden;
+  }
+  .bk-cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
+  .bk-cal-cell.today { border-color: #E682A9; background: #FFF0F6; }
+  .bk-cal-cell.selected { border: 2px solid #BA4A77; }
+  .bk-cal-num { font-size: 10.5px; font-weight: 700; color: #7C5868; line-height: 1; }
+  .bk-cal-thumb {
+    width: 34px; height: 48px; border-radius: 3px; object-fit: cover; border: 1px solid rgba(66,37,51,0.14);
+  }
+  .bk-cal-thumb-ph {
+    width: 34px; height: 48px; border-radius: 3px; display: flex; align-items: center; justify-content: center;
+    font-size: 8.5px; font-weight: 700; text-align: center; padding: 2px; line-height: 1.1; overflow: hidden;
+    border: 1px solid rgba(66,37,51,0.12);
+  }
+  .bk-cal-more {
+    position: absolute; top: 14px; right: 2px; background: rgba(66,37,51,0.78); color: #fff;
+    font-size: 9px; font-weight: 700; border-radius: 999px; padding: 1px 4px;
+  }
+  .bk-day-sheet {
+    margin-top: 12px; background: #FFF9FC; border: 1.5px solid #E3A7C1; border-radius: 12px; padding: 12px;
+  }
+  .bk-day-head {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;
+  }
+  .bk-day-head h3 { margin: 0; font-size: 15px; color: #BA4A77; }
+
+  /* Modal */
+  .bk-modal-bg {
+    position: fixed; inset: 0; background: rgba(45,27,36,0.45); z-index: 99;
+    display: none; align-items: flex-end; justify-content: center; padding: 0;
+  }
+  .bk-modal-bg.open { display: flex; }
+  @media (min-width: 720px) { .bk-modal-bg { align-items: center; padding: 16px; } }
+  .bk-modal {
+    width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+    background: #FFFFFF; border-radius: 18px 18px 0 0; padding: 16px 15px 24px;
+    border: 2px solid #E09BB8; box-shadow: 0 -4px 24px rgba(186,74,119,0.2);
+  }
+  @media (min-width: 720px) { .bk-modal { border-radius: 16px; } }
+  .bk-modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .bk-modal-head h3 { margin: 0; font-size: 17px; color: #BA4A77; }
+  .bk-close-btn {
+    border: 1px solid #E3A7C1; background: #FFF4F8; color: #BA4A77; border-radius: 8px;
+    width: 32px; height: 32px; font-size: 16px; font-weight: 700; cursor: pointer;
+  }
+  .bk-search-row { display: flex; gap: 6px; margin-bottom: 8px; }
+  .bk-input, .bk-select, .bk-textarea {
+    width: 100%; border: 1.5px solid #E3A7C1; border-radius: 8px; padding: 8px 10px;
+    font-size: 14px; color: #2D1B24; background: #FFFFFF; box-sizing: border-box;
+  }
+  .bk-search-btn {
+    flex-shrink: 0; border: 1.5px solid #C95E89; background: #E682A9; color: #FFFFFF;
+    border-radius: 8px; padding: 0 14px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  }
+  .bk-res-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; max-height: 210px; overflow-y: auto; }
+  .bk-res-item {
+    display: flex; gap: 8px; align-items: center; padding: 7px; border: 1px solid #EBD0DC;
+    border-radius: 8px; background: #FFF8FB; cursor: pointer; text-align: left; width: 100%;
+  }
+  .bk-res-img { width: 34px; height: 48px; object-fit: cover; border-radius: 4px; background: #F5DCE6; flex-shrink: 0; }
+  .bk-res-meta { flex: 1; min-width: 0; }
+  .bk-res-t { font-size: 13px; font-weight: 700; color: #2D1B24; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bk-res-s { font-size: 11.5px; color: #8F5A72; }
+  .bk-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .bk-label { display: block; font-size: 12px; font-weight: 700; color: #8F5A72; margin-bottom: 3px; }
+  .bk-field { margin-bottom: 8px; }
+  .bk-cover-edit { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .bk-modal-acts { display: flex; gap: 8px; margin-top: 12px; }
+  .bk-save-btn {
+    flex: 1; height: 40px; border: 1.5px solid #C95E89; background: #E682A9; color: #fff;
+    border-radius: 9px; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .bk-del-btn {
+    height: 40px; padding: 0 14px; border: 1.5px solid #E0B6C5; background: #fff; color: #B44864;
+    border-radius: 9px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  }
+
+
+  /* === COMPACT 7 TABS ON MOBILE (홈 · 캘린더 · 북마크 · 활동 · 독서 · 위시 · 프로필) === */
+  @media (max-width: 719px) {
+    .cy-tabs-mobile .cy-tab[href="./index.html"],
+    .cy-tabs-mobile .cy-tab[href="./index.html"].active {
+      flex: 0 0 36px !important; width: 36px !important; min-width: 36px !important; max-width: 36px !important;
+    }
+    .cy-tabs-mobile .cy-tab,
+    .cy-tabs-mobile .cy-tab.active {
+      font-size: 12px !important;
+      padding: 0 2px !important;
+    }
+  }
+
+</style>
+<link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
+</head>
+<body>
+<div class="cy-shell">
+  <!-- Mobile top folder tabs -->
+  <nav class="cy-tabs-mobile" aria-label="미니홈피 메뉴">
+    <a class="cy-tab" href="./index.html">홈</a>
+    <a class="cy-tab" href="./schedule.html">캘린더</a>
+    <a class="cy-tab" href="./bookmarks.html?v=17">북마크</a>
+    <a class="cy-tab" href="./jobs.html">활동</a>
+    <a class="cy-tab active" href="./books.html">독서</a>
+    <a class="cy-tab" href="./wish.html">위시</a>
+    <a class="cy-tab" href="./profile.html">프로필</a>
+  </nav>
+
+  <!-- Desktop right vertical folder tabs -->
+  <nav class="cy-tabs-desktop" aria-label="미니홈피 메뉴">
+    <a class="cy-tab" href="./index.html">홈</a>
+    <a class="cy-tab" href="./schedule.html">캘린더</a>
+    <a class="cy-tab" href="./bookmarks.html?v=17">북마크</a>
+    <a class="cy-tab" href="./jobs.html">활동</a>
+    <a class="cy-tab active" href="./books.html">독서</a>
+    <a class="cy-tab" href="./wish.html">위시</a>
+    <a class="cy-tab" href="./profile.html">프로필</a>
+  </nav>
+
+  <div class="cy-outer">
+    <div class="cy-dashed">
+      <div class="cy-head">
+        <div class="sub-top-bar">
+          <a class="sub-back-link" href="./index.html">← 미니홈피</a>
+          <button class="cy-refresh-btn" type="button" aria-label="새로고침" onclick="this.classList.add('spin');const u=new URL(location.href);u.searchParams.set('r',Date.now());location.replace(u.toString());"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button>
+        </div>
+        <h1 class="sub-page-title">독서</h1>
+        
+        <div class="cy-counts">TODAY <b id="cy-today">1</b> &nbsp;|&nbsp; TOTAL <b id="cy-total">1</b></div>
+        <h1 class="cy-title">소희의 미니홈피 ꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</h1>
+        <div class="cy-url">sdj04051.github.io/ig-bm-e61199647d80</div>
+      </div>
+
+      <div class="cy-book">
+        <!-- Left Cyworld Profile Sidebar -->
+        <aside class="cy-left">
+          <div class="cy-today">
+            <span class="cy-today-label">TODAY IS..</span>
+            <select id="cy-mood-select" aria-label="오늘 기분 선택">
+              <option value="🩷 행복">🩷 행복</option>
+              <option value="😊 설렘">😊 설렘</option>
+              <option value="🥰 기쁨">🥰 기쁨</option>
+              <option value="😌 평온">😌 평온</option>
+              <option value="🐱 딸기힐링">🐱 딸기힐링</option>
+              <option value="🔥 열일">🔥 열일</option>
+              <option value="🥱 피곤">🥱 피곤</option>
+              <option value="😢 우울">😢 우울</option>
+              <option value="😤 빡침">😤 빡침</option>
+            </select>
+          </div>
+
+          <div class="cy-profile-row">
+            <img class="cy-photo" src="./icon-512.png?v=2" alt="소희 프로필" />
+            <div class="cy-bio">
+              <strong>소희의 미니홈피 ꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</strong>
+              <div class="cy-ddays">
+                <div class="cy-dday-pill"><span>🐶 도그</span><b id="dday-love">D+866</b></div>
+                <div class="cy-dday-pill"><span>🐱 딸기</span><b id="dday-cat">D+1943</b></div>
+              </div>
+
+            </div>
+          </div>
+        </aside>
+
+        <!-- Center spring rings (desktop) -->
+        <div class="cy-rings" aria-hidden="true">
+          <div class="cy-ring"></div>
+          <div class="cy-ring"></div>
+          <div class="cy-ring"></div>
+          <div class="cy-ring"></div>
+        </div>
+
+        <!-- Right Main Content Sheet -->
+        <main class="cy-right">
+          <section id="books-sec">
+            <div class="bk-top-controls">
+              <div class="bk-view-seg" role="tablist" aria-label="보기 방식">
+                <button class="bk-seg-btn active" id="view-shelf-btn" type="button">책장형</button>
+                <button class="bk-seg-btn" id="view-cal-btn" type="button">캘린더형</button>
+              </div>
+              <button class="bk-add-btn" id="open-add-book" type="button">+ 책 추가</button>
+            </div>
+
+            <div class="bk-pill-row" id="bk-filter-row">
+              <button class="bk-pill active" data-st="all" type="button">전체 <b id="cnt-all">0</b></button>
+              <button class="bk-pill" data-st="reading" type="button">독서 중 <b id="cnt-reading">0</b></button>
+              <button class="bk-pill" data-st="done" type="button">완독 <b id="cnt-done">0</b></button>
+              <button class="bk-pill" data-st="wish" type="button">관심 <b id="cnt-wish">0</b></button>
+            </div>
+
+            <div id="bk-shelf-wrap">
+              <div class="bk-shelf-box">
+                <div class="bk-shelf-row" id="bk-shelf-row"></div>
+                <div class="bk-shelf-plank"></div>
+              </div>
+              <div class="bk-list" id="bk-list"></div>
+            </div>
+
+            <div id="bk-cal-wrap" style="display:none;">
+              <div class="bk-cal-head">
+                <button class="bk-cal-nav" id="bk-cal-prev" type="button" aria-label="이전 달">‹</button>
+                <span class="bk-cal-month" id="bk-cal-month">2026.12</span>
+                <button class="bk-cal-nav" id="bk-cal-next" type="button" aria-label="다음 달">›</button>
+              </div>
+              <div class="bk-cal-grid" id="bk-cal-grid"></div>
+              <div class="bk-day-sheet" id="bk-day-sheet">
+                <div class="bk-day-head">
+                  <h3 id="bk-day-title">2026.12.28</h3>
+                  <button class="bk-add-btn" id="bk-day-add-btn" type="button" style="min-height:30px;padding:0 10px;font-size:12px;">+ 추가</button>
+                </div>
+                <div class="bk-list" id="bk-day-list"></div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <div class="cy-footer">매일 09/16/23시 북마크 · 20시 설문&amp;공고 · 24시 출첵 자동 챙김 ♡</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const DAILY_ITEMS = [
+    { key: "daily_20261226_tiktok", title: "틱톡라이트 출석체크", sub: "매일 자정 알림" },
+    { key: "daily_20261226_toss", title: "토스쇼핑 출석체크", sub: "매일 자정 알림" },
+    { key: "daily_20261226_survey", title: "오늘 무료 설문·퀴즈 확인", sub: "12/27 대행 8건 완료 (삼천리 1건 직접 응모)" },
+    { key: "daily_20261228_clip", title: "오늘클립 챌린지", sub: "4주차 오늘(12/28) 23:59 마감 · #오늘클립챌린지 + 정보태그 + 전체공개 (동영상 3+추가2 / 게시물 5+추가4)" }
+  ];
+
+  const TIMELINE_ITEMS = [
+    { key: "ev_1229", cat: "prize", date: "12/29", title: "대한어머니회 · 문체부 · 성남시 · 만화영상진흥원", sub: "당첨 유력 · 다이소 5,000원 선착순 발송 포함" },
+    { key: "ev_lib_due", cat: "life", date: "12/30", title: "지샘터 도서관 책 3권 반납 마감", sub: "월요일 휴관 · 수요일(12/30)까지 반납" },
+    { key: "ev_nextbuilder", cat: "life", date: "12/30", title: "㈜넥스트빌더 1차 면접 결과 예정", sub: "화(12/29) 오후 ~ 수(12/30) 오전 예상" },
+    { key: "ev_1230", cat: "prize", date: "12/30", title: "신용보증재단 · 서울교통공사 · 씨울프 · 건설근로자", sub: "당첨 유력 · 네이버페이 1만 원 500명 포함" },
+    { key: "ev_1231", cat: "prize", date: "12/31", title: "경기문화재단 소통채널 발표", sub: "당첨 유력 · GS25 2,000원 300명" },
+    { key: "ev_0104", cat: "prize", date: "1/4", title: "인천 도시재생 · 통일플러스 · 국립박물관문화재단", sub: "전원 발송 예정 · 메가커피 포함" }
+  ];
+
+  function getSaved(k) { try { return localStorage.getItem(k) === "1"; } catch { return false; } }
+  function setSaved(k, v) { try { localStorage.setItem(k, v ? "1" : "0"); } catch {} }
+
+  function updateStats() {
+    const doneCount = DAILY_ITEMS.filter(i => getSaved(i.key)).length;
+    const el = document.getElementById("stat-done");
+    if (el) el.textContent = `${doneCount}/${DAILY_ITEMS.length}`;
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const libDue = new Date(2026, 11, 30);
+    const diff = Math.round((libDue - today) / 86400000);
+    const dEl = document.getElementById("stat-dday");
+    if (dEl) dEl.textContent = diff > 0 ? `D-${diff}` : (diff === 0 ? "D-DAY" : `D+${Math.abs(diff)}`);
+  }
+
+  function renderDaily() {
+    const host = document.getElementById("daily-list");
+    if (!host) return;
+    host.innerHTML = "";
+    DAILY_ITEMS.forEach(item => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "check-item" + (getSaved(item.key) ? " done" : "");
+      btn.innerHTML = `<span class="tick">✓</span><span class="check-text"><span class="check-title">${item.title}</span><span class="check-sub">${item.sub}</span></span>`;
+      btn.addEventListener("click", () => {
+        const next = !getSaved(item.key);
+        setSaved(item.key, next);
+        btn.classList.toggle("done", next);
+      
+  // --- 기념일 / 딸기 생일 자동 디데이 (당일=1일차 기준) ---
+  (function updateDDays() {
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const calc = (y, m, d) => Math.floor((today - new Date(y, m - 1, d)) / 86400000) + 1;
+    const loveEl = document.getElementById("dday-love");
+    const catEl = document.getElementById("dday-cat");
+    if (loveEl) loveEl.textContent = "D+" + calc(2024, 8, 15);
+    if (catEl) catEl.textContent = "D+" + calc(2021, 9, 3);
+  })();
+
+  updateStats();
+      });
+      host.appendChild(btn);
+    });
+  }
+
+  const TODO_KEY = "sohee_todos_v1";
+  const DEFAULT_TODOS = [
+    { id: "t1", text: "지샘터 도서관 책 3권 반납 (12/30까지)", done: false },
+    { id: "t2", text: "삼천리그룹 퀴즈 직접 응모 (12/28 마감)", done: false }
+  ];
+  let todos = (() => {
+    try { const raw = localStorage.getItem(TODO_KEY); if (raw) return JSON.parse(raw); } catch {}
+    return DEFAULT_TODOS.slice();
+  })();
+  function saveTodos() { try { localStorage.setItem(TODO_KEY, JSON.stringify(todos)); } catch {} }
+  function renderTodos() {
+    const host = document.getElementById("todo-list");
+    if (!host) return;
+    const cnt = document.getElementById("todo-count");
+    if (cnt) cnt.textContent = `${todos.filter(t => t.done).length}/${todos.length}`;
+    host.innerHTML = "";
+    if (!todos.length) {
+      host.innerHTML = `<div class="todo-empty">아직 할 일이 없어요. 위에서 추가해 보세요!</div>`;
+      return;
+    }
+    todos.forEach((t, idx) => {
+      const row = document.createElement("div");
+      row.className = "todo-row";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "check-item" + (t.done ? " done" : "");
+      btn.innerHTML = `<span class="tick">✓</span><span class="check-text"><span class="check-title">${t.text.replace(/</g,"&lt;")}</span></span>`;
+      btn.addEventListener("click", () => { todos[idx].done = !todos[idx].done; saveTodos(); renderTodos(); });
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "todo-del-btn";
+      del.textContent = "×";
+      del.setAttribute("aria-label", "삭제");
+      del.addEventListener("click", () => { todos.splice(idx, 1); saveTodos(); renderTodos(); });
+      row.appendChild(btn);
+      row.appendChild(del);
+      host.appendChild(row);
+    });
+  }
+  const _tf = document.getElementById("todo-form"); if (_tf) _tf.addEventListener("submit", e => {
+    e.preventDefault();
+    const inp = document.getElementById("todo-input");
+    const val = (inp.value || "").trim();
+    if (!val) return;
+    todos.unshift({ id: "t" + Date.now(), text: val, done: false });
+    saveTodos();
+    inp.value = "";
+    renderTodos();
+  });
+
+  let tlFilter = "all";
+  function renderTimeline() {
+    const host = document.getElementById("timeline-list");
+    if (!host) return;
+    host.innerHTML = "";
+    TIMELINE_ITEMS.filter(it => tlFilter === "all" || it.cat === tlFilter).forEach(it => {
+      const el = document.createElement("div");
+      el.className = "date-item" + (getSaved(it.key) ? " done" : "");
+      el.innerHTML = `<span class="date-pill${it.cat === "life" ? " life" : ""}">${it.date}</span><div class="date-body"><div class="date-title">${it.title}</div><div class="date-sub">${it.sub}</div></div>`;
+      el.addEventListener("click", () => {
+        const next = !getSaved(it.key);
+        setSaved(it.key, next);
+        el.classList.toggle("done", next);
+      });
+      host.appendChild(el);
+    });
+  }
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      tlFilter = btn.dataset.filter;
+      renderTimeline();
+    });
+  });
+
+
+  // --- TODAY IS.. 기분 저장 ---
+  const MOOD_KEY = "sohee_mood_v1";
+  const moodSel = document.getElementById("cy-mood-select");
+  if (moodSel) {
+    try {
+      const savedMood = localStorage.getItem(MOOD_KEY);
+      if (savedMood) moodSel.value = savedMood;
+    } catch {}
+    moodSel.addEventListener("change", () => {
+      try { localStorage.setItem(MOOD_KEY, moodSel.value); } catch {}
+    });
+  }
+
+  // --- TODAY / TOTAL 방문 카운트 (이 기기 기준 자동 집계) ---
+  (function updateVisitCounter() {
+    try {
+      const d = new Date();
+      const todayStr = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+      const lastDate = localStorage.getItem("sohee_visit_date") || "";
+      let todayCnt = parseInt(localStorage.getItem("sohee_visit_today") || "0", 10) || 0;
+      let totalCnt = parseInt(localStorage.getItem("sohee_visit_total") || "0", 10) || 0;
+      const counted = sessionStorage.getItem("sohee_visit_counted") === todayStr;
+      if (lastDate !== todayStr) {
+        todayCnt = 1;
+        totalCnt += 1;
+        localStorage.setItem("sohee_visit_date", todayStr);
+        localStorage.setItem("sohee_visit_today", String(todayCnt));
+        localStorage.setItem("sohee_visit_total", String(totalCnt));
+        sessionStorage.setItem("sohee_visit_counted", todayStr);
+      } else if (!counted) {
+        todayCnt += 1;
+        totalCnt += 1;
+        localStorage.setItem("sohee_visit_today", String(todayCnt));
+        localStorage.setItem("sohee_visit_total", String(totalCnt));
+        sessionStorage.setItem("sohee_visit_counted", todayStr);
+      }
+      const tEl = document.getElementById("cy-today");
+      const totEl = document.getElementById("cy-total");
+      if (tEl) tEl.textContent = String(todayCnt);
+      if (totEl) totEl.textContent = String(totalCnt);
+    } catch {}
+  })();
+
+  renderDaily();
+  renderTodos();
+  renderTimeline();
+  updateStats();
+
+  // === AUTO-APPLY CUSTOM PROFILE (sohee_profile_v1) ===
+  (function applyCustomProfile() {
+    try {
+      const raw = localStorage.getItem("sohee_profile_v1");
+      if (!raw) return;
+      const p = JSON.parse(raw);
+      if (p.photo) {
+        document.querySelectorAll(".cy-photo").forEach(el => { el.src = p.photo; });
+      }
+      if (p.miniroom) {
+        document.querySelectorAll(".cy-miniroom-img").forEach(el => { el.src = p.miniroom; });
+      }
+      if (p.bio && String(p.bio).trim()) {
+        document.querySelectorAll(".cy-bio strong").forEach(el => { el.textContent = p.bio; });
+      }
+    } catch {}
+  })();
+
+
+  // === PROFILE EDITOR (localStorage: sohee_profile_v1) ===
+  (function initProfileEditor() {
+    const KEY = "sohee_profile_v1";
+    const bioEl = document.getElementById("prof-bio");
+    const prevPhoto = document.getElementById("prof-prev-photo");
+    const prevRoom = document.getElementById("prof-prev-room");
+    const filePhoto = document.getElementById("prof-file-photo");
+    const fileRoom = document.getElementById("prof-file-room");
+    const saveBtn = document.getElementById("prof-save");
+    const resetBtn = document.getElementById("prof-reset");
+    const statusEl = document.getElementById("prof-status");
+    if (!bioEl || !saveBtn) return;
+
+    let draft = {};
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) draft = JSON.parse(raw) || {};
+    } catch {}
+    if (draft.bio) bioEl.value = draft.bio;
+    if (draft.photo) prevPhoto.src = draft.photo;
+    if (draft.miniroom) prevRoom.src = draft.miniroom;
+
+    function readCompressed(file, maxW, quality, cb) {
+      if (file.type === "image/gif" && file.size < 1800000) {
+        const rd = new FileReader();
+        rd.onload = () => cb(rd.result);
+        rd.readAsDataURL(file);
+        return;
+      }
+      const rd = new FileReader();
+      rd.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = img.width > maxW ? (maxW / img.width) : 1;
+          const c = document.createElement("canvas");
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          const ctx = c.getContext("2d");
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          cb(c.toDataURL("image/jpeg", quality));
+        };
+        img.src = rd.result;
+      };
+      rd.readAsDataURL(file);
+    }
+
+    filePhoto.addEventListener("change", () => {
+      const f = filePhoto.files && filePhoto.files[0];
+      if (!f) return;
+      readCompressed(f, 400, 0.85, (url) => {
+        draft.photo = url;
+        prevPhoto.src = url;
+        statusEl.textContent = "사진 선택 완료 — 저장 버튼을 눌러 주세요!";
+      });
+    });
+
+    fileRoom.addEventListener("change", () => {
+      const f = fileRoom.files && fileRoom.files[0];
+      if (!f) return;
+      readCompressed(f, 800, 0.82, (url) => {
+        draft.miniroom = url;
+        prevRoom.src = url;
+        statusEl.textContent = "미니룸 선택 완료 — 저장 버튼을 눌러 주세요!";
+      });
+    });
+
+    saveBtn.addEventListener("click", () => {
+      draft.bio = bioEl.value.trim();
+      try {
+        localStorage.setItem(KEY, JSON.stringify(draft));
+        if (draft.photo) document.querySelectorAll(".cy-photo").forEach(el => { el.src = draft.photo; });
+        if (draft.bio) document.querySelectorAll(".cy-bio strong").forEach(el => { el.textContent = draft.bio; });
+        statusEl.textContent = "저장 완료! 모든 탭에 바로 적용됐어요 ♡";
+      } catch {
+        statusEl.textContent = "사진 용량이 너무 커서 저장에 실패했어요. 더 작은 사진으로 해 주세요!";
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      if (!confirm("프로필 사진·미니룸·소개문구를 기본값으로 되돌릴까요?")) return;
+      localStorage.removeItem(KEY);
+      draft = {};
+      bioEl.value = "";
+      prevPhoto.src = "./icon-512.png?v=2";
+      prevRoom.src = "./miniroom.gif?v=3";
+      document.querySelectorAll(".cy-photo").forEach(el => { el.src = "./icon-512.png?v=2"; });
+      document.querySelectorAll(".cy-bio strong").forEach(el => { el.textContent = "소희의 미니홈피 ꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱"; });
+      statusEl.textContent = "기본값으로 복원했어요!";
+    });
+  })();
+
+</script>
+
+<div class="bk-modal-bg" id="bk-modal-bg">
+  <div class="bk-modal" role="dialog" aria-modal="true" aria-labelledby="bk-modal-title">
+    <div class="bk-modal-head">
+      <h3 id="bk-modal-title">새 책 추가</h3>
+      <button class="bk-close-btn" id="bk-close-btn" type="button" aria-label="닫기">×</button>
+    </div>
+
+    <div class="bk-field">
+      <label class="bk-label" for="bk-search-q">책 검색 (제목·저자 → 사진·쪽수 자동 불러오기)</label>
+      <div class="bk-search-row">
+        <input class="bk-input" id="bk-search-q" type="text" placeholder="예: 고수의 보고법, 프로젝트 헤일메리" />
+        <button class="bk-search-btn" id="bk-search-btn" type="button">검색</button>
+      </div>
+      <div id="bk-search-status" style="font-size:11.5px;color:#8F5A72;margin-bottom:4px;"></div>
+      <div class="bk-res-list" id="bk-res-list"></div>
+    </div>
+
+    <div class="bk-cover-edit">
+      <img id="bk-prev-img" class="bk-cover" src="" alt="표지 미리보기" style="display:none;" />
+      <div id="bk-prev-ph" class="bk-cover-ph" style="background:#FDE5EE;color:#BA4A77;">표지</div>
+      <div style="flex:1;min-width:0;">
+        <label class="bk-label" for="bk-cover-file">직접 표지 업로드 (앨범)</label>
+        <input id="bk-cover-file" type="file" accept="image/*" style="font-size:12px;width:100%;" />
+      </div>
+    </div>
+
+    <div class="bk-field">
+      <label class="bk-label" for="bk-title">제목 *</label>
+      <input class="bk-input" id="bk-title" type="text" placeholder="책 제목" />
+    </div>
+    <div class="bk-form-grid">
+      <div>
+        <label class="bk-label" for="bk-author">저자</label>
+        <input class="bk-input" id="bk-author" type="text" placeholder="작가명" />
+      </div>
+      <div>
+        <label class="bk-label" for="bk-pub">출판사</label>
+        <input class="bk-input" id="bk-pub" type="text" placeholder="출판사" />
+      </div>
+    </div>
+    <div class="bk-form-grid">
+      <div>
+        <label class="bk-label" for="bk-total">전체 쪽수</label>
+        <input class="bk-input" id="bk-total" type="number" min="0" placeholder="예: 322" />
+      </div>
+      <div>
+        <label class="bk-label" for="bk-read">읽은 쪽수</label>
+        <input class="bk-input" id="bk-read" type="number" min="0" placeholder="예: 120" />
+      </div>
+    </div>
+    <div class="bk-form-grid">
+      <div>
+        <label class="bk-label" for="bk-status">상태</label>
+        <select class="bk-select" id="bk-status">
+          <option value="reading">독서 중</option>
+          <option value="done">완독</option>
+          <option value="wish">관심</option>
+        </select>
+      </div>
+      <div>
+        <label class="bk-label" for="bk-date">기록 날짜</label>
+        <input class="bk-input" id="bk-date" type="date" />
+      </div>
+    </div>
+    <div class="bk-form-grid">
+      <div>
+        <label class="bk-label" for="bk-rating">별점 (0~5)</label>
+        <select class="bk-select" id="bk-rating">
+          <option value="0">미선택</option>
+          <option value="5">★★★★★ (5.0)</option>
+          <option value="4.5">★★★★☆ (4.5)</option>
+          <option value="4">★★★★ (4.0)</option>
+          <option value="3.5">★★★☆ (3.5)</option>
+          <option value="3">★★★ (3.0)</option>
+          <option value="2.5">★★☆ (2.5)</option>
+          <option value="2">★★ (2.0)</option>
+          <option value="1.5">★☆ (1.5)</option>
+          <option value="1">★ (1.0)</option>
+        </select>
+      </div>
+      <div>
+        <label class="bk-label" for="bk-color">책등 색</label>
+        <select class="bk-select" id="bk-color">
+          <option value="#F7DCE6">딸기우유 핑크</option>
+          <option value="#DCEEFF">소다 하늘</option>
+          <option value="#E3F5EB">민트 크림</option>
+          <option value="#EAE2FA">라벤더</option>
+          <option value="#FFF1D6">버터 옐로우</option>
+          <option value="#FFE2DC">피치 코랄</option>
+          <option value="#D9E2EC">모던 슬레이트</option>
+        </select>
+      </div>
+    </div>
+    <div class="bk-field">
+      <label class="bk-label" for="bk-memo">간단 메모 · 후기</label>
+      <textarea class="bk-textarea" id="bk-memo" rows="3" placeholder="한줄평이나 인상 깊은 문장을 남겨 보세요 ♡"></textarea>
+    </div>
+
+    <div class="bk-modal-acts">
+      <button class="bk-del-btn" id="bk-del-btn" type="button" style="display:none;">삭제</button>
+      <button class="bk-save-btn" id="bk-save-btn" type="button">저장하기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function initBooksApp() {
+  const KEY = "sohee_books_v1";
+  const PALETTE = [
+    { bg: "#DCEEFF", fg: "#28588E" },
+    { bg: "#F7DCE6", fg: "#9C355E" },
+    { bg: "#EAE2FA", fg: "#593F8E" },
+    { bg: "#E3F5EB", fg: "#266D52" },
+    { bg: "#FFF1D6", fg: "#8C5B15" },
+    { bg: "#FFE2DC", fg: "#9A3F32" },
+    { bg: "#D9E2EC", fg: "#334E68" }
+  ];
+  const SEED_BOOKS = [
+    { id: "bk_gosu", title: "고수의 보고법", author: "박충일", pub: "", totalPages: 322, readPages: 120, status: "reading", date: "2026-12-27", rating: 0, memo: "지샘터 대출 · 보고·말하기 기본기", cover: "", color: "#DCEEFF" },
+    { id: "bk_cocktail", title: "칵테일, 러브, 좀비", author: "조예은", pub: "안전가옥", totalPages: 165, readPages: 0, status: "reading", date: "2026-12-15", rating: 0, memo: "지샘터 대출 · 술술 읽혀서 완전 재밌음", cover: "", color: "#F7DCE6" },
+    { id: "bk_emotion", title: "원하는 것이 있다면 감정을 흔들어라", author: "로저 피셔·다니엘 샤피로", pub: "", totalPages: 320, readPages: 0, status: "reading", date: "2026-12-15", rating: 0, memo: "지샘터 대출 · 협상·설득", cover: "", color: "#EAE2FA" }
+  ];
+
+  function loadBooks() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) return arr;
+      }
+    } catch {}
+    localStorage.setItem(KEY, JSON.stringify(SEED_BOOKS));
+    return SEED_BOOKS.slice();
+  }
+  function saveBooks(arr) {
+    try { localStorage.setItem(KEY, JSON.stringify(arr)); } catch {}
+  }
+
+  function fgFor(bg) {
+    const f = PALETTE.find(p => p.bg.toLowerCase() === String(bg || "").toLowerCase());
+    return f ? f.fg : "#422533";
+  }
+  function fmtToday() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  }
+  function starsText(r) {
+    const v = parseFloat(r) || 0;
+    return v > 0 ? `★ ${v.toFixed(v % 1 === 0 ? 1 : 1)}` : "";
+  }
+  function pctOf(b) {
+    if (b.status === "done") return 100;
+    const t = parseInt(b.totalPages, 10) || 0;
+    const r = parseInt(b.readPages, 10) || 0;
+    if (!t) return 0;
+    return Math.min(100, Math.round((r / t) * 100));
+  }
+
+  let curView = "shelf";
+  let curFilter = "all";
+  let calYear = 2026, calMonth = 11;
+  let calSel = fmtToday();
+  let editingId = null;
+  let modalCover = "";
+
+  function updateCounts(books) {
+    const cAll = books.length;
+    const cRead = books.filter(b => b.status === "reading").length;
+    const cDone = books.filter(b => b.status === "done").length;
+    const cWish = books.filter(b => b.status === "wish").length;
+    document.getElementById("cnt-all").textContent = cAll;
+    document.getElementById("cnt-reading").textContent = cRead;
+    document.getElementById("cnt-done").textContent = cDone;
+    document.getElementById("cnt-wish").textContent = cWish;
+  }
+
+  function makeBookCard(b) {
+    const card = document.createElement("div");
+    card.className = "bk-card";
+    if (b.cover) {
+      const img = document.createElement("img");
+      img.className = "bk-cover";
+      img.src = b.cover;
+      img.alt = b.title;
+      card.appendChild(img);
+    } else {
+      const ph = document.createElement("div");
+      ph.className = "bk-cover-ph";
+      ph.style.background = b.color || "#F7DCE6";
+      ph.style.color = fgFor(b.color);
+      ph.textContent = b.title;
+      card.appendChild(ph);
+    }
+
+    const body = document.createElement("div");
+    body.className = "bk-body";
+    const tRow = document.createElement("div");
+    tRow.className = "bk-title-row";
+    const tt = document.createElement("div");
+    tt.className = "bk-title";
+    tt.textContent = b.title;
+    const st = document.createElement("span");
+    st.className = "bk-status-badge " + (b.status || "reading");
+    st.textContent = b.status === "done" ? "완독" : (b.status === "wish" ? "관심" : "독서 중");
+    tRow.appendChild(tt);
+    tRow.appendChild(st);
+    body.appendChild(tRow);
+
+    if (b.author || b.pub) {
+      const au = document.createElement("div");
+      au.className = "bk-author";
+      au.textContent = [b.author, b.pub].filter(Boolean).join(" · ");
+      body.appendChild(au);
+    }
+
+    const pct = pctOf(b);
+    if ((parseInt(b.totalPages, 10) || 0) > 0 || b.status !== "wish") {
+      const pr = document.createElement("div");
+      pr.className = "bk-prog-row";
+      const bar = document.createElement("div");
+      bar.className = "bk-prog-bar";
+      const fill = document.createElement("div");
+      fill.className = "bk-prog-fill";
+      fill.style.width = pct + "%";
+      bar.appendChild(fill);
+      const tx = document.createElement("span");
+      tx.className = "bk-prog-txt";
+      const rp = b.status === "done" && b.totalPages ? b.totalPages : (b.readPages || 0);
+      tx.textContent = b.totalPages ? `${rp}/${b.totalPages}p (${pct}%)` : `${rp}p`;
+      pr.appendChild(bar);
+      pr.appendChild(tx);
+      body.appendChild(pr);
+    }
+
+    const mr = document.createElement("div");
+    mr.className = "bk-meta-row";
+    if (b.date) {
+      const dt = document.createElement("span");
+      dt.textContent = b.date.replace(/-/g, ".");
+      mr.appendChild(dt);
+    }
+    if ((parseFloat(b.rating) || 0) > 0) {
+      const sr = document.createElement("span");
+      sr.className = "bk-stars";
+      sr.textContent = starsText(b.rating);
+      mr.appendChild(sr);
+    }
+    if (mr.childNodes.length) body.appendChild(mr);
+
+    if (b.memo) {
+      const mm = document.createElement("div");
+      mm.className = "bk-memo";
+      mm.textContent = b.memo;
+      body.appendChild(mm);
+    }
+
+    card.appendChild(body);
+    card.addEventListener("click", () => openModal(b));
+    return card;
+  }
+
+  function renderShelf() {
+    const books = loadBooks();
+    updateCounts(books);
+    const filtered = books.filter(b => curFilter === "all" || b.status === curFilter);
+    const row = document.getElementById("bk-shelf-row");
+    const list = document.getElementById("bk-list");
+    row.innerHTML = "";
+    list.innerHTML = "";
+
+    if (!filtered.length) {
+      row.innerHTML = '<div class="bk-empty-shelf">아직 책이 없어요. 위 [+ 책 추가]로 채워 보세요 ♡</div>';
+      return;
+    }
+
+    filtered.forEach(b => {
+      const sp = document.createElement("div");
+      sp.className = "bk-spine";
+      const pages = parseInt(b.totalPages, 10) || 220;
+      const w = Math.max(28, Math.min(46, Math.round(pages / 10) + 12));
+      const h = Math.max(128, Math.min(156, 128 + ((b.title.length * 7) % 28)));
+      sp.style.width = w + "px";
+      sp.style.height = h + "px";
+      sp.style.background = b.color || "#F7DCE6";
+      sp.style.color = fgFor(b.color);
+      if (b.status === "reading") {
+        const rb = document.createElement("div");
+        rb.className = "bk-spine-ribbon";
+        sp.appendChild(rb);
+      }
+      const tt = document.createElement("div");
+      tt.className = "bk-spine-title";
+      tt.textContent = b.title;
+      sp.appendChild(tt);
+      const dot = document.createElement("div");
+      dot.className = "bk-spine-dot";
+      sp.appendChild(dot);
+      sp.addEventListener("click", () => openModal(b));
+      row.appendChild(sp);
+
+      list.appendChild(makeBookCard(b));
+    });
+  }
+
+  function renderCal() {
+    const books = loadBooks();
+    updateCounts(books);
+    const filtered = books.filter(b => curFilter === "all" || b.status === curFilter);
+    const monthEl = document.getElementById("bk-cal-month");
+    const grid = document.getElementById("bk-cal-grid");
+    monthEl.textContent = `${calYear}.${String(calMonth+1).padStart(2,"0")}`;
+    grid.innerHTML = "";
+    ["일","월","화","수","목","금","토"].forEach((w, i) => {
+      const el = document.createElement("div");
+      el.className = "bk-cal-dow" + (i===0?" sun":i===6?" sat":"");
+      el.textContent = w;
+      grid.appendChild(el);
+    });
+    const firstDow = new Date(calYear, calMonth, 1).getDay();
+    const days = new Date(calYear, calMonth + 1, 0).getDate();
+    const todayKey = fmtToday();
+
+    for (let i = 0; i < firstDow; i++) {
+      const e = document.createElement("div");
+      e.className = "bk-cal-cell empty";
+      grid.appendChild(e);
+    }
+    for (let d = 1; d <= days; d++) {
+      const key = `${calYear}-${String(calMonth+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+      const hits = filtered.filter(b => b.date === key);
+      const cell = document.createElement("div");
+      cell.className = "bk-cal-cell" + (key===todayKey?" today":"") + (key===calSel?" selected":"");
+      const num = document.createElement("span");
+      num.className = "bk-cal-num";
+      num.textContent = d;
+      cell.appendChild(num);
+      if (hits.length) {
+        const b0 = hits[0];
+        if (b0.cover) {
+          const im = document.createElement("img");
+          im.className = "bk-cal-thumb";
+          im.src = b0.cover;
+          im.alt = b0.title;
+          cell.appendChild(im);
+        } else {
+          const ph = document.createElement("div");
+          ph.className = "bk-cal-thumb-ph";
+          ph.style.background = b0.color || "#F7DCE6";
+          ph.style.color = fgFor(b0.color);
+          ph.textContent = b0.title.slice(0, 8);
+          cell.appendChild(ph);
+        }
+        if (hits.length > 1) {
+          const mr = document.createElement("span");
+          mr.className = "bk-cal-more";
+          mr.textContent = hits.length;
+          cell.appendChild(mr);
+        }
+      }
+      cell.addEventListener("click", () => { calSel = key; renderCal(); });
+      grid.appendChild(cell);
+    }
+
+    document.getElementById("bk-day-title").textContent = calSel.replace(/-/g, ".");
+    const dayList = document.getElementById("bk-day-list");
+    dayList.innerHTML = "";
+    const dayHits = filtered.filter(b => b.date === calSel);
+    if (!dayHits.length) {
+      dayList.innerHTML = '<div style="font-size:12.5px;color:#9A6E82;padding:6px 2px;">이 날짜에 기록된 책이 없어요.</div>';
+    } else {
+      dayHits.forEach(b => dayList.appendChild(makeBookCard(b)));
+    }
+  }
+
+  function renderAll() {
+    document.getElementById("bk-shelf-wrap").style.display = curView === "shelf" ? "" : "none";
+    document.getElementById("bk-cal-wrap").style.display = curView === "cal" ? "" : "none";
+    document.getElementById("view-shelf-btn").classList.toggle("active", curView === "shelf");
+    document.getElementById("view-cal-btn").classList.toggle("active", curView === "cal");
+    if (curView === "shelf") renderShelf(); else renderCal();
+  }
+
+  function updateModalPreview(title, color) {
+    const img = document.getElementById("bk-prev-img");
+    const ph = document.getElementById("bk-prev-ph");
+    if (modalCover) {
+      img.src = modalCover; img.style.display = "block"; ph.style.display = "none";
+    } else {
+      img.style.display = "none"; ph.style.display = "flex";
+      ph.style.background = color || "#F7DCE6";
+      ph.style.color = fgFor(color);
+      ph.textContent = title || "표지";
+    }
+  }
+
+  function openModal(book, presetDate) {
+    editingId = book ? book.id : null;
+    document.getElementById("bk-modal-title").textContent = book ? "책 기록 수정" : "새 책 추가";
+    document.getElementById("bk-del-btn").style.display = book ? "" : "none";
+    document.getElementById("bk-res-list").innerHTML = "";
+    document.getElementById("bk-search-status").textContent = "";
+    document.getElementById("bk-search-q").value = "";
+    document.getElementById("bk-title").value = book ? (book.title || "") : "";
+    document.getElementById("bk-author").value = book ? (book.author || "") : "";
+    document.getElementById("bk-pub").value = book ? (book.pub || "") : "";
+    document.getElementById("bk-total").value = book && book.totalPages ? book.totalPages : "";
+    document.getElementById("bk-read").value = book && book.readPages ? book.readPages : "";
+    document.getElementById("bk-status").value = book ? (book.status || "reading") : "reading";
+    document.getElementById("bk-date").value = book ? (book.date || fmtToday()) : (presetDate || fmtToday());
+    document.getElementById("bk-rating").value = book && book.rating ? String(book.rating) : "0";
+    document.getElementById("bk-color").value = book ? (book.color || "#F7DCE6") : PALETTE[Math.floor(Math.random()*PALETTE.length)].bg;
+    document.getElementById("bk-memo").value = book ? (book.memo || "") : "";
+    modalCover = book ? (book.cover || "") : "";
+    updateModalPreview(document.getElementById("bk-title").value, document.getElementById("bk-color").value);
+    document.getElementById("bk-modal-bg").classList.add("open");
+  }
+
+  function closeModal() {
+    document.getElementById("bk-modal-bg").classList.remove("open");
+  }
+
+  async function searchBooks() {
+    const q = (document.getElementById("bk-search-q").value || "").trim();
+    if (!q) return;
+    const st = document.getElementById("bk-search-status");
+    const list = document.getElementById("bk-res-list");
+    st.textContent = "책 정보 찾는 중…";
+    list.innerHTML = "";
+
+    let items = [];
+    try {
+      const res = await fetch("https://www.googleapis.com/books/v1/volumes?q=" + encodeURIComponent(q) + "&maxResults=8");
+      if (res.ok) {
+        const data = await res.json();
+        items = (data.items || []).map(it => {
+          const v = it.volumeInfo || {};
+          const img = ((v.imageLinks || {}).thumbnail || (v.imageLinks || {}).smallThumbnail || "").replace("http://", "https://");
+          return {
+            title: v.title || "",
+            author: (v.authors || []).join(", "),
+            pub: v.publisher || "",
+            pages: v.pageCount || "",
+            cover: img
+          };
+        });
+      }
+    } catch {}
+
+    if (!items.length) {
+      try {
+        const res2 = await fetch("https://openlibrary.org/search.json?q=" + encodeURIComponent(q) + "&limit=8");
+        if (res2.ok) {
+          const d2 = await res2.json();
+          items = (d2.docs || []).map(doc => ({
+            title: doc.title || "",
+            author: (doc.author_name || []).slice(0,2).join(", "),
+            pub: (doc.publisher || [])[0] || "",
+            pages: doc.number_of_pages_median || "",
+            cover: doc.cover_i ? `https://covers.openlibrary.org/b/id/${doc.cover_i}-M.jpg` : ""
+          }));
+        }
+      } catch {}
+    }
+
+    if (!items.length) {
+      st.textContent = "검색 결과가 없거나 일시적으로 막혔어요. 아래에 직접 입력하거나 앨범 사진을 올려 주세요!";
+      return;
+    }
+    st.textContent = `${items.length}건 찾았어요! 누르면 자동 입력돼요.`;
+    items.forEach(it => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "bk-res-item";
+      const im = document.createElement("img");
+      im.className = "bk-res-img";
+      if (it.cover) im.src = it.cover;
+      const meta = document.createElement("div");
+      meta.className = "bk-res-meta";
+      meta.innerHTML = `<div class="bk-res-t"></div><div class="bk-res-s"></div>`;
+      meta.querySelector(".bk-res-t").textContent = it.title;
+      meta.querySelector(".bk-res-s").textContent = [it.author, it.pub, it.pages ? it.pages + "쪽" : "쪽수 직접입력"].filter(Boolean).join(" · ");
+      btn.appendChild(im);
+      btn.appendChild(meta);
+      btn.addEventListener("click", () => {
+        document.getElementById("bk-title").value = it.title;
+        document.getElementById("bk-author").value = it.author;
+        document.getElementById("bk-pub").value = it.pub;
+        if (it.pages) document.getElementById("bk-total").value = it.pages;
+        modalCover = it.cover || "";
+        updateModalPreview(it.title, document.getElementById("bk-color").value);
+        st.textContent = `✓ '${it.title}' 불러오기 완료! 읽은 쪽수·별점·메모를 남겨 주세요.`;
+        list.innerHTML = "";
+      });
+      list.appendChild(btn);
+    });
+  }
+
+  document.getElementById("bk-cover-file").addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 360;
+        const scale = Math.min(1, maxW / img.width);
+        const cv = document.createElement("canvas");
+        cv.width = Math.round(img.width * scale);
+        cv.height = Math.round(img.height * scale);
+        cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+        modalCover = cv.toDataURL("image/jpeg", 0.8);
+        updateModalPreview(document.getElementById("bk-title").value, document.getElementById("bk-color").value);
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById("bk-save-btn").addEventListener("click", () => {
+    const title = (document.getElementById("bk-title").value || "").trim();
+    if (!title) { alert("책 제목을 입력해 주세요!"); return; }
+    const total = parseInt(document.getElementById("bk-total").value, 10) || 0;
+    let read = parseInt(document.getElementById("bk-read").value, 10) || 0;
+    let status = document.getElementById("bk-status").value;
+    if (status === "done" && total) read = total;
+    if (total && read >= total && status === "reading") status = "done";
+
+    const entry = {
+      id: editingId || ("bk_" + Date.now()),
+      title,
+      author: (document.getElementById("bk-author").value || "").trim(),
+      pub: (document.getElementById("bk-pub").value || "").trim(),
+      totalPages: total,
+      readPages: read,
+      status,
+      date: document.getElementById("bk-date").value || fmtToday(),
+      rating: parseFloat(document.getElementById("bk-rating").value) || 0,
+      color: document.getElementById("bk-color").value || "#F7DCE6",
+      memo: (document.getElementById("bk-memo").value || "").trim(),
+      cover: modalCover
+    };
+
+    const books = loadBooks();
+    if (editingId) {
+      const idx = books.findIndex(b => b.id === editingId);
+      if (idx >= 0) books[idx] = entry; else books.unshift(entry);
+    } else {
+      books.unshift(entry);
+    }
+    saveBooks(books);
+    calSel = entry.date;
+    closeModal();
+    renderAll();
+  });
+
+  document.getElementById("bk-del-btn").addEventListener("click", () => {
+    if (!editingId) return;
+    if (!confirm("이 책 기록을 삭제할까요?")) return;
+    const books = loadBooks().filter(b => b.id !== editingId);
+    saveBooks(books);
+    closeModal();
+    renderAll();
+  });
+
+  document.getElementById("view-shelf-btn").addEventListener("click", () => { curView = "shelf"; renderAll(); });
+  document.getElementById("view-cal-btn").addEventListener("click", () => { curView = "cal"; renderAll(); });
+  document.getElementById("open-add-book").addEventListener("click", () => openModal(null));
+  document.getElementById("bk-day-add-btn").addEventListener("click", () => openModal(null, calSel));
+  document.getElementById("bk-close-btn").addEventListener("click", closeModal);
+  document.getElementById("bk-modal-bg").addEventListener("click", (e) => { if (e.target.id === "bk-modal-bg") closeModal(); });
+  document.getElementById("bk-search-btn").addEventListener("click", searchBooks);
+  document.getElementById("bk-search-q").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); searchBooks(); } });
+  document.getElementById("bk-title").addEventListener("input", () => updateModalPreview(document.getElementById("bk-title").value, document.getElementById("bk-color").value));
+  document.getElementById("bk-color").addEventListener("change", () => updateModalPreview(document.getElementById("bk-title").value, document.getElementById("bk-color").value));
+  document.getElementById("bk-cal-prev").addEventListener("click", () => { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCal(); });
+  document.getElementById("bk-cal-next").addEventListener("click", () => { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCal(); });
+  document.querySelectorAll("#bk-filter-row .bk-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#bk-filter-row .bk-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      curFilter = btn.dataset.st;
+      renderAll();
+    });
+  });
+
+  renderAll();
+})();
+</script>
+
+</body>
+</html>
