@@ -1016,9 +1016,14 @@
                 <input class="wish-input" id="wish-price" type="text" style="width:94px;" placeholder="가격 (원)" aria-label="가격" autocomplete="off" />
               </div>
               <div class="wish-row">
-                <input class="wish-input wish-flex" id="wish-img" type="url" placeholder="사진 주소 (선택)" aria-label="사진 URL" autocomplete="off" />
+                <input class="wish-input wish-flex" id="wish-img" type="url" placeholder="사진 주소 (또는 아래 앨범 선택)" aria-label="사진 URL" autocomplete="off" />
+                <label class="wish-act-btn" style="height:36px;display:inline-flex;align-items:center;padding:0 10px;cursor:pointer;white-space:nowrap;">
+                  앨범 사진
+                  <input id="wish-file-img" type="file" accept="image/*" style="display:none;" />
+                </label>
                 <button class="wish-add-btn" type="submit">담기</button>
               </div>
+              <div id="wish-img-picked" style="font-size:11.5px;color:#BA4A77;display:none;"></div>
             </form>
             <div class="wish-filters" id="wish-filters">
               <button class="wish-chip active" data-cat="전체" type="button">전체</button>
@@ -1341,19 +1346,46 @@
   }
   (function initWish() {
     const form = document.getElementById("wish-form");
+    const fileIn = document.getElementById("wish-file-img");
+    const pickedEl = document.getElementById("wish-img-picked");
+    let pickedDataUrl = "";
+    if (fileIn) {
+      fileIn.addEventListener("change", () => {
+        const f = fileIn.files && fileIn.files[0];
+        if (!f) return;
+        const rd = new FileReader();
+        rd.onload = () => {
+          const im = new Image();
+          im.onload = () => {
+            const maxW = 360;
+            const sc = im.width > maxW ? (maxW / im.width) : 1;
+            const c = document.createElement("canvas");
+            c.width = Math.round(im.width * sc);
+            c.height = Math.round(im.height * sc);
+            c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+            pickedDataUrl = c.toDataURL("image/jpeg", 0.8);
+            if (pickedEl) { pickedEl.style.display = "block"; pickedEl.textContent = "✓ 사진 첨부됨 (담기 누르면 저장돼요)"; }
+          };
+          im.src = rd.result;
+        };
+        rd.readAsDataURL(f);
+      });
+    }
     if (form) {
       form.addEventListener("submit", (e) => {
         e.preventDefault();
         const url = document.getElementById("wish-url").value.trim();
         const title = document.getElementById("wish-title").value.trim();
         const price = document.getElementById("wish-price").value.trim();
-        const img = document.getElementById("wish-img").value.trim();
+        const img = pickedDataUrl || document.getElementById("wish-img").value.trim();
         const cat = document.getElementById("wish-cat").value;
         if (!title && !url) return;
         const arr = loadWishes();
         arr.unshift({ id: Date.now(), url, title: title || url, price, img, cat, bought: false });
         saveWishes(arr);
         form.reset();
+        pickedDataUrl = "";
+        if (pickedEl) { pickedEl.style.display = "none"; pickedEl.textContent = ""; }
         renderWishes();
       });
     }
