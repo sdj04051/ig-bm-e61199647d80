@@ -1131,6 +1131,48 @@
     color: #BA6D8D !important;
   }
 
+
+  /* === IDENTICAL WIDTH ACROSS ALL 5 PAGES (no jump when clicking 홈 vs other tabs) === */
+  html { overflow-y: scroll !important; }
+  body { margin: 0 !important; }
+  .cy-shell {
+    width: 100% !important;
+    max-width: 920px !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+  }
+  .cy-outer {
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .cy-tabs-desktop .cy-tab,
+  .cy-tabs-desktop .cy-tab.active {
+    width: 70px !important;
+    margin-left: 0 !important;
+    box-sizing: border-box !important;
+  }
+  @media (max-width: 719px) {
+    .cy-tabs-mobile .cy-tab,
+    .cy-tabs-mobile .cy-tab.active {
+      flex: 1 0 0px !important;
+      min-width: 0 !important;
+      width: auto !important;
+      padding: 0 4px !important;
+      margin: 0 !important;
+      height: 38px !important;
+      min-height: 38px !important;
+      font-size: 13px !important;
+      text-align: center !important;
+    }
+    .cy-tabs-mobile {
+      padding: 0 !important;
+      gap: 2px !important;
+      overflow: hidden !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+    }
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
