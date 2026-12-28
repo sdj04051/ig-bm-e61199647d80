@@ -739,6 +739,108 @@
     text-align-last: right !important;
   }
 
+
+  /* === CYWORLD GUESTBOOK (방명록) === */
+  .gb-form {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+    align-items: center;
+  }
+  .gb-name-input {
+    width: 82px;
+    flex-shrink: 0;
+    height: 38px;
+    border: 1.5px solid #E3A7C1;
+    border-radius: 8px;
+    background: #FFFFFF;
+    padding: 0 8px;
+    font-size: 13px;
+    color: var(--ink);
+    outline: none;
+  }
+  .gb-msg-input {
+    flex: 1;
+    min-width: 0;
+    height: 38px;
+    border: 1.5px solid #E3A7C1;
+    border-radius: 8px;
+    background: #FFFFFF;
+    padding: 0 10px;
+    font-size: 13px;
+    color: var(--ink);
+    outline: none;
+  }
+  .gb-name-input:focus, .gb-msg-input:focus {
+    border-color: #C95E89;
+  }
+  .gb-submit-btn {
+    flex-shrink: 0;
+    height: 38px;
+    padding: 0 12px;
+    border: 1.5px solid #C95E89;
+    border-radius: 8px;
+    background: #E682A9;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .gb-submit-btn:active { opacity: 0.85; }
+  .gb-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px dashed #E3A7C1;
+  }
+  .gb-empty {
+    padding: 14px 4px;
+    text-align: center;
+    font-size: 12.5px;
+    color: #8F5A72;
+  }
+  .gb-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 4px;
+    border-bottom: 1px dashed #E3A7C1;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .gb-row-main {
+    min-width: 0;
+    flex: 1;
+    word-break: break-word;
+  }
+  .gb-author {
+    font-weight: 700;
+    color: #BA4A77;
+    margin-right: 6px;
+  }
+  .gb-text {
+    color: var(--ink);
+  }
+  .gb-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    font-size: 11px;
+    color: #8F5A72;
+    white-space: nowrap;
+  }
+  .gb-del {
+    border: 0;
+    background: transparent;
+    color: #B48A9D;
+    font-size: 11px;
+    cursor: pointer;
+    padding: 0 2px;
+  }
+  .gb-del:hover { color: #C95E89; }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
@@ -839,6 +941,20 @@
                 <div class="nc-cell"><span>도서관</span><b id="stat-dday">D-2</b></div>
               </div>
             </div>
+          </section>
+
+          <!-- 방명록 (일촌평) -->
+          <section id="gb-sec">
+            <div class="sec-head">
+              <h2>방명록</h2>
+              <span class="sec-note" id="gb-count">0건</span>
+            </div>
+            <form class="gb-form" id="gb-form">
+              <input class="gb-name-input" id="gb-name" type="text" maxlength="12" placeholder="일촌" aria-label="일촌명 (비워두면 일촌)" autocomplete="off" />
+              <input class="gb-msg-input" id="gb-msg" type="text" maxlength="120" placeholder="방명록을 남겨주세요 ♡" aria-label="방명록 내용" autocomplete="off" />
+              <button class="gb-submit-btn" type="submit">남기기</button>
+            </form>
+            <div class="gb-list" id="gb-list"></div>
           </section>
         </main>
       </div>
@@ -1034,6 +1150,98 @@
   renderTodos();
   renderTimeline();
   updateStats();
+
+  // === 방명록 (localStorage: sohee_guestbook_v1) ===
+  const GB_KEY = "sohee_guestbook_v1";
+  function loadGuestbook() {
+    try {
+      const raw = localStorage.getItem(GB_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch { return []; }
+  }
+  function saveGuestbook(arr) {
+    try { localStorage.setItem(GB_KEY, JSON.stringify(arr)); } catch {}
+  }
+  function fmtGbTime(ts) {
+    const d = new Date(ts);
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const dd = String(d.getDate()).padStart(2, "0");
+    const hh = String(d.getHours()).padStart(2, "0");
+    const mi = String(d.getMinutes()).padStart(2, "0");
+    return `${mm}.${dd} ${hh}:${mi}`;
+  }
+  function renderGuestbook() {
+    const host = document.getElementById("gb-list");
+    const cnt = document.getElementById("gb-count");
+    if (!host) return;
+    const items = loadGuestbook();
+    if (cnt) cnt.textContent = `${items.length}건`;
+    host.innerHTML = "";
+    if (!items.length) {
+      const emp = document.createElement("div");
+      emp.className = "gb-empty";
+      emp.textContent = "첫 방명록을 남겨 보세요 ♡";
+      host.appendChild(emp);
+      return;
+    }
+    items.forEach((item, idx) => {
+      const row = document.createElement("div");
+      row.className = "gb-row";
+
+      const main = document.createElement("div");
+      main.className = "gb-row-main";
+      const author = document.createElement("span");
+      author.className = "gb-author";
+      author.textContent = item.name || "일촌";
+      const text = document.createElement("span");
+      text.className = "gb-text";
+      text.textContent = item.msg || "";
+      main.appendChild(author);
+      main.appendChild(text);
+
+      const meta = document.createElement("span");
+      meta.className = "gb-meta";
+      const timeEl = document.createElement("span");
+      timeEl.textContent = fmtGbTime(item.ts || Date.now());
+      const del = document.createElement("button");
+      del.className = "gb-del";
+      del.type = "button";
+      del.textContent = "삭제";
+      del.addEventListener("click", () => {
+        const next = loadGuestbook();
+        next.splice(idx, 1);
+        saveGuestbook(next);
+        renderGuestbook();
+      });
+      meta.appendChild(timeEl);
+      meta.appendChild(del);
+
+      row.appendChild(main);
+      row.appendChild(meta);
+      host.appendChild(row);
+    });
+  }
+  (function initGuestbook() {
+    const form = document.getElementById("gb-form");
+    const nameIn = document.getElementById("gb-name");
+    const msgIn = document.getElementById("gb-msg");
+    if (!form || !nameIn || !msgIn) return;
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const msg = msgIn.value.trim();
+      if (!msg) { msgIn.focus(); return; }
+      const rawName = nameIn.value.trim();
+      const name = rawName ? rawName : "일촌";
+      const items = loadGuestbook();
+      items.unshift({ name, msg, ts: Date.now() });
+      saveGuestbook(items);
+      msgIn.value = "";
+      renderGuestbook();
+    });
+    renderGuestbook();
+  })();
+
 </script>
 </body>
 </html>
