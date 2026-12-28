@@ -557,6 +557,68 @@
   .rec-job-title { font-size: 13.5px; font-weight: 700; }
   .rec-job-meta { font-size: 12px; color: var(--ink-muted); }
 
+
+  .todo-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .todo-input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 14px;
+  }
+  .todo-input:focus {
+    outline: 2px solid var(--berry);
+    outline-offset: 1px;
+  }
+  .todo-add-btn {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 14px;
+    border: 0;
+    background: var(--berry);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    font-weight: 700;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .todo-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .todo-row .check-item {
+    flex: 1;
+    min-width: 0;
+  }
+  .todo-del-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 16px;
+    line-height: 1;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .todo-empty {
+    font-size: 13px;
+    color: var(--ink-muted);
+    padding: 8px 2px;
+  }
+
   .hidden { display: none !important; }
 </style>
 </head>
@@ -673,14 +735,17 @@
       <div class="date-list" id="timeline-list"></div>
     </section>
 
-    <!-- 자유 메모 -->
-    <section class="panel">
+    <!-- 투두리스트 -->
+    <section class="panel" id="todos">
       <div class="panel-head">
-        <h2>소희 메모장</h2>
-        <span class="panel-note">자동 저장</span>
+        <h2>투두리스트</h2>
+        <span class="panel-note" id="todo-count">0/0</span>
       </div>
-      <textarea class="note-area" id="sohee-note" placeholder="살 것, 물어볼 것, 오늘 기분이나 딸기 기록까지 편하게 적어 두세요."></textarea>
-      <div class="note-saved" id="note-status"></div>
+      <form class="todo-form" id="todo-form">
+        <input class="todo-input" id="todo-input" type="text" placeholder="할 일을 적어 보세요..." autocomplete="off" />
+        <button class="todo-add-btn" type="submit">추가</button>
+      </form>
+      <div class="check-list" id="todo-list"></div>
     </section>
   </div>
 
@@ -798,7 +863,7 @@
   });
 
   // Memo persistence
-  const noteEl = document.getElementById("sohee-note");
+  const noteEl = document.getElementById("sohee-note"); if (noteEl)
   const noteStatus = document.getElementById("note-status");
   try {
     const existing = localStorage.getItem("sohee_memo");
@@ -823,6 +888,80 @@
   
   renderTimeline();
   updateStats();
+
+  // --- 투두리스트 (localStorage 자동 저장) ---
+  const TODO_KEY = "sohee_todos_v1";
+  const DEFAULT_TODOS = [
+    { id: "t1", text: "지샘터 도서관 책 3권 반납 (12/30까지)", done: false },
+    { id: "t2", text: "삼천리그룹 퀴즈 직접 응모 (12/28 마감)", done: false }
+  ];
+  function loadTodos() {
+    try {
+      const raw = localStorage.getItem(TODO_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch {}
+    return DEFAULT_TODOS.slice();
+  }
+  function saveTodos(list) {
+    try { localStorage.setItem(TODO_KEY, JSON.stringify(list)); } catch {}
+  }
+  let todos = loadTodos();
+  function renderTodos() {
+    const host = document.getElementById("todo-list");
+    const cnt = document.getElementById("todo-count");
+    if (!host) return;
+    const doneCnt = todos.filter(t => t.done).length;
+    if (cnt) cnt.textContent = `${doneCnt}/${todos.length}`;
+    host.innerHTML = "";
+    if (!todos.length) {
+      const empty = document.createElement("div");
+      empty.className = "todo-empty";
+      empty.textContent = "아직 할 일이 없어요. 위에서 추가해 보세요!";
+      host.appendChild(empty);
+      return;
+    }
+    todos.forEach((t, idx) => {
+      const row = document.createElement("div");
+      row.className = "todo-row";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "check-item" + (t.done ? " done" : "");
+      btn.innerHTML = `<span class="tick">✓</span><span class="check-text"><span class="check-title">${t.text.replace(/</g,"&lt;")}</span></span>`;
+      btn.addEventListener("click", () => {
+        todos[idx].done = !todos[idx].done;
+        saveTodos(todos);
+        renderTodos();
+      });
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "todo-del-btn";
+      del.setAttribute("aria-label", "삭제");
+      del.textContent = "×";
+      del.addEventListener("click", () => {
+        todos.splice(idx, 1);
+        saveTodos(todos);
+        renderTodos();
+      });
+      row.appendChild(btn);
+      row.appendChild(del);
+      host.appendChild(row);
+    });
+  }
+  const todoForm = document.getElementById("todo-form");
+  if (todoForm) {
+    todoForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const inp = document.getElementById("todo-input");
+      const val = (inp.value || "").trim();
+      if (!val) return;
+      todos.unshift({ id: "t" + Date.now(), text: val, done: false });
+      saveTodos(todos);
+      inp.value = "";
+      renderTodos();
+    });
+  }
+  renderTodos();
+
 </script>
 </body>
 </html>
