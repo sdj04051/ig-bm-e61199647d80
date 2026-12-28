@@ -3047,6 +3047,20 @@
     }
   }
 
+  
+  // Auto-fill readPages = totalPages when status changes to 'done' (완독)
+  (function wireAutoDonePages() {
+    const st = document.getElementById("bk-status");
+    const tot = document.getElementById("bk-total");
+    const rd = document.getElementById("bk-read");
+    if (!st || !tot || !rd) return;
+    st.addEventListener("change", () => {
+      if (st.value === "done" && tot.value && Number(tot.value) > 0) {
+        rd.value = tot.value;
+      }
+    });
+  })();
+
   function openModal(book, presetDate) {
     editingId = book ? book.id : null;
     document.getElementById("bk-modal-title").textContent = book ? "책 기록 수정" : "새 책 추가";
