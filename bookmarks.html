@@ -2054,6 +2054,83 @@
   .cy-right .grid-sheet { margin: 6px 0 0 0 !important; padding: 0 !important; border: none !important; }
   .cy-right .grid-sort-bar { margin: 0 !important; padding: 0 0 8px 0 !important; }
 
+
+  /* === KILL ALL HIDDEN GAP BETWEEN #cat-tabs AND .grid-sort-bar (MOBILE + PC) === */
+  .cy-right .hero {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .cy-right #cat-tabs {
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+  }
+  .cy-right .grid-sheet {
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 8px 0 0 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+  }
+  .cy-right .grid-sort-bar {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    gap: 6px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 0 8px 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+  }
+  .cy-right .grid-filter-left {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+
+  /* === SEAMLESS MOBILE ACTIVE TAB: COVER .cy-outer 2PX TOP BORDER COMPLETELY === */
+  @media (max-width: 719px) {
+    .cy-tabs-mobile {
+      position: relative !important;
+      z-index: 6 !important;
+      margin-bottom: 0 !important;
+    }
+    .cy-outer {
+      position: relative !important;
+      z-index: 1 !important;
+    }
+    .cy-tabs-mobile .cy-tab.active {
+      background: #FBEBF1 !important;
+      background-color: #FBEBF1 !important;
+      color: #BA4A77 !important;
+      border-top: 2px solid #E09BB8 !important;
+      border-left: 2px solid #E09BB8 !important;
+      border-right: 2px solid #E09BB8 !important;
+      border-bottom: 4px solid #FBEBF1 !important;
+      margin-bottom: -2px !important;
+      position: relative !important;
+      z-index: 10 !important;
+      box-shadow: none !important;
+    }
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 <script src="./sync.js?v=20261228v3"></script>
