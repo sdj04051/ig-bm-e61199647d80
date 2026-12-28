@@ -2151,6 +2151,16 @@
     }
   }
 
+
+  /* === CRISP MALGUN GOTHIC FOR KAOMOJI (MOBILE + PC) === */
+  .kaomoji {
+    font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Segoe UI", sans-serif !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap;
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 <script src="./sync.js?v=20261228v3"></script>
@@ -2189,7 +2199,7 @@
         <h1 class="sub-page-title">독서</h1>
         
         <div class="cy-counts">TODAY <b id="cy-today">1</b> &nbsp;|&nbsp; TOTAL <b id="cy-total">1</b></div>
-        <h1 class="cy-title">소희의 미니홈피 ꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</h1>
+        <h1 class="cy-title">소희의 미니홈피 <span class="kaomoji">꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</span></h1>
         <div class="cy-url">sdj04051.github.io/ig-bm-e61199647d80</div>
       </div>
 
@@ -2214,7 +2224,7 @@
           <div class="cy-profile-row">
             <img class="cy-photo" src="./icon-512.png?v=2" alt="소희 프로필" />
             <div class="cy-bio">
-              <strong>소희의 미니홈피 ꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</strong>
+              <strong>소희의 미니홈피 <span class="kaomoji">꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</span></strong>
               <div class="cy-ddays">
                 <div class="cy-dday-pill"><span>🐶 도그</span><b id="dday-love">D+866</b></div>
                 <div class="cy-dday-pill"><span>🐱 딸기</span><b id="dday-cat">D+1943</b></div>
@@ -2575,7 +2585,7 @@
       prevPhoto.src = "./icon-512.png?v=2";
       prevRoom.src = "./miniroom.gif?v=3";
       document.querySelectorAll(".cy-photo").forEach(el => { el.src = "./icon-512.png?v=2"; });
-      document.querySelectorAll(".cy-bio strong").forEach(el => { el.textContent = "소희의 미니홈피 ꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱"; });
+      document.querySelectorAll(".cy-bio strong").forEach(el => { el.textContent = "소희의 미니홈피 <span class="kaomoji">꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</span>"; });
       statusEl.textContent = "기본값으로 복원했어요!";
     });
   })();
