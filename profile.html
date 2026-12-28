@@ -1663,6 +1663,121 @@
     }
   }
 
+
+  /* === MASTER UNIFIED PC + MOBILE PINK BINDER & TABS (ALL 7 PAGES) === */
+  html, body {
+    overflow-x: hidden !important;
+    max-width: 100% !important;
+  }
+  body {
+    margin: 0 !important;
+    padding: 12px 10px calc(28px + env(safe-area-inset-bottom)) !important;
+    background-color: #F6DCE7 !important;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.58) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.58) 1px, transparent 1px) !important;
+    background-size: 16px 16px !important;
+    font-size: 13px !important;
+    box-sizing: border-box !important;
+  }
+  .cy-shell, .cy-shell-bm {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 920px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+  }
+  .cy-outer, .bm-outer-frame {
+    position: relative !important;
+    z-index: 2 !important;
+    background: #FBEBF1 !important;
+    border: 2px solid #E09BB8 !important;
+    border-radius: 0 0 14px 14px !important;
+    padding: 10px !important;
+    box-shadow: 0 4px 16px rgba(186, 74, 119, 0.14) !important;
+    box-sizing: border-box !important;
+  }
+  .cy-right, .cy-left, .cy-shell-bm .wrap {
+    background: #FFFFFF !important;
+    border: 1.5px solid #E09BB8 !important;
+    border-radius: 10px !important;
+    padding: 14px 12px 18px !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+  }
+  @media (max-width: 719px) {
+    .cy-tabs-desktop { display: none !important; }
+    .cy-tabs-mobile {
+      margin-bottom: -2px !important;
+      position: relative !important;
+      z-index: 4 !important;
+    }
+    .cy-tabs-mobile .cy-tab.active,
+    .cy-shell-bm .cy-tabs-mobile .cy-tab.active {
+      background: #FBEBF1 !important;
+      background-color: #FBEBF1 !important;
+      color: #BA4A77 !important;
+      border-bottom: 2px solid #FBEBF1 !important;
+    }
+  }
+  @media (min-width: 720px) {
+    body { padding: 20px 16px 36px !important; }
+    .cy-tabs-mobile { display: none !important; }
+    .cy-shell, .cy-shell-bm {
+      padding: 0 68px 0 0 !important;
+    }
+    .cy-outer, .bm-outer-frame {
+      border-radius: 14px !important;
+      padding: 14px !important;
+    }
+    .cy-right, .cy-left, .cy-shell-bm .wrap {
+      padding: 16px 18px 20px !important;
+    }
+    .cy-tabs-desktop {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 4px !important;
+      position: absolute !important;
+      right: 2px !important;
+      top: 44px !important;
+      width: 68px !important;
+      z-index: 3 !important;
+    }
+    .cy-tabs-desktop .cy-tab {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      height: 38px !important;
+      padding: 0 6px !important;
+      background: #E682A9 !important;
+      color: #FFFFFF !important;
+      border: 1.5px solid #C95E89 !important;
+      border-left: none !important;
+      border-radius: 0 10px 10px 0 !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      text-decoration: none !important;
+      white-space: nowrap !important;
+      box-sizing: border-box !important;
+    }
+    .cy-tabs-desktop .cy-tab.active {
+      background: #FBEBF1 !important;
+      color: #BA4A77 !important;
+      border: 2px solid #E09BB8 !important;
+      border-left: 2px solid #FBEBF1 !important;
+      margin-left: -2px !important;
+      width: 70px !important;
+    }
+    .cy-shell-bm .cy-refresh-btn {
+      top: 16px !important;
+      right: 84px !important;
+    }
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
