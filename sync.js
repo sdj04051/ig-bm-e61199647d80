@@ -24,6 +24,7 @@
   let pending = {};
   let timer = null;
   let applyingRemote = false;
+  let lastLocalWriteAt = {};
 
   function pushData(dataObj) {
     if (!dataObj || !Object.keys(dataObj).length) return;
@@ -38,6 +39,7 @@
 
   function schedulePush(k, v) {
     if (applyingRemote || !shouldSync(k)) return;
+    lastLocalWriteAt[k] = Date.now();
     pending[k] = v;
     clearTimeout(timer);
     timer = setTimeout(() => {
