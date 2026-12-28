@@ -932,6 +932,35 @@
   .badges .cat[data-cat="밈"] { background: #E3E8FF !important; color: #4658A6 !important; }
   .badges .cat[data-cat="유튜브 레퍼"] { background: #FFE0E3 !important; color: #A63641 !important; }
   .badges .cat[data-cat="방문완료"] { background: #DEF5E6 !important; color: #2E734B !important; }
+
+  /* M3/HIG cleanup: static counts are plain text, NOT pill buttons */
+  .count-pill {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 4px !important;
+    border-radius: 0 !important;
+    color: #7C5868 !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    pointer-events: none !important;
+  }
+  /* Consistent pill shapes for tappable controls only */
+  .edit-btn, #edit-toggle {
+    min-height: 36px !important;
+    padding: 0 12px !important;
+    border-radius: 8px !important;
+    background: #FFFFFF !important;
+    border: 1.5px solid #E09BB8 !important;
+    color: #BA4A77 !important;
+  }
+  .check-btn, .visit-btn {
+    min-height: 32px !important;
+    padding: 0 10px !important;
+    border-radius: 999px !important;
+    font-size: 13.5px !important;
+  }
+
 </style>
 </head>
 <body>
