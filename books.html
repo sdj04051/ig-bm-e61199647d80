@@ -2611,15 +2611,16 @@
         </select>
       </div>
       <div>
-        <label class="bk-label" for="bk-color">책등 색</label>
+        <label class="bk-label" for="bk-color">구매 · 대여처</label>
         <select class="bk-select" id="bk-color">
-          <option value="#F7DCE6">딸기우유 핑크</option>
-          <option value="#DCEEFF">소다 하늘</option>
-          <option value="#E3F5EB">민트 크림</option>
-          <option value="#EAE2FA">라벤더</option>
-          <option value="#FFF1D6">버터 옐로우</option>
-          <option value="#FFE2DC">피치 코랄</option>
-          <option value="#D9E2EC">모던 슬레이트</option>
+          <option value="지샘터 도서관">지샘터 도서관</option>
+          <option value="역삼 도서관">역삼 도서관</option>
+          <option value="열린도서관">열린도서관</option>
+          <option value="알라딘">알라딘</option>
+          <option value="교보문고">교보문고</option>
+          <option value="예스24">예스24</option>
+          <option value="밀리의 서재">밀리의 서재</option>
+          <option value="기타">기타</option>
         </select>
       </div>
     </div>
@@ -2956,7 +2957,7 @@
     document.getElementById("bk-status").value = book ? (book.status || "reading") : "reading";
     document.getElementById("bk-date").value = book ? (book.date || fmtToday()) : (presetDate || fmtToday());
     document.getElementById("bk-rating").value = book && book.rating ? String(book.rating) : "0";
-    document.getElementById("bk-color").value = book ? (book.color || "#F7DCE6") : PALETTE[Math.floor(Math.random()*PALETTE.length)].bg;
+    document.getElementById("bk-color").value = b.source || (b.color && !String(b.color).startsWith("#") ? b.color : "지샘터 도서관");
     document.getElementById("bk-memo").value = book ? (book.memo || "") : "";
     modalCover = book ? (book.cover || "") : "";
     updateModalPreview(document.getElementById("bk-title").value, document.getElementById("bk-color").value);
@@ -3099,7 +3100,7 @@
       status,
       date: document.getElementById("bk-date").value || fmtToday(),
       rating: parseFloat(document.getElementById("bk-rating").value) || 0,
-      color: document.getElementById("bk-color").value || "#F7DCE6",
+      source: document.getElementById("bk-color").value, color: "#F7DCE6" || "#F7DCE6",
       memo: (document.getElementById("bk-memo").value || "").trim(),
       cover: modalCover
     };
