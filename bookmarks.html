@@ -2173,6 +2173,42 @@
     height: 34px !important;
   }
 
+
+  /* === REMOVE WHITE OVERHANG UNDER MOBILE ACTIVE TAB (ALL 7 PAGES) === */
+  @media (max-width: 719px) {
+    .cy-tabs-mobile {
+      overflow: visible !important;
+      position: relative !important;
+      z-index: 15 !important;
+      margin-bottom: 0 !important;
+    }
+    .cy-tabs-mobile .cy-tab.active {
+      background: #FBEBF1 !important;
+      background-color: #FBEBF1 !important;
+      color: #BA4A77 !important;
+      border-top: 2px solid #E09BB8 !important;
+      border-left: 2px solid #E09BB8 !important;
+      border-right: 2px solid #E09BB8 !important;
+      border-bottom: 0 !important;
+      margin-bottom: -2px !important;
+      padding-bottom: 0 !important;
+      height: 38px !important;
+      min-height: 38px !important;
+      max-height: 38px !important;
+      box-shadow: none !important;
+    }
+  }
+
+
+  /* === ZERO OUT EXTRA SPACE BETWEEN #cat-tabs AND 전체 지역/최신순 === */
+  .cy-right .hero { margin: 0 !important; padding: 0 !important; gap: 6px !important; display: block !important; }
+  .cy-right #cat-tabs { margin: 8px 0 0 0 !important; padding: 0 !important; line-height: 1 !important; }
+  .cy-right .grid-sheet { margin: -8px 0 0 0 !important; padding: 0 !important; }
+  .cy-right .grid-sort-bar { margin: 0 0 8px 0 !important; padding: 0 4px 0 0 !important; }
+  @media (min-width: 720px) {
+    .cy-right .grid-sheet { margin: -12px 0 0 0 !important; }
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 <script src="./sync.js?v=20261228v3"></script>

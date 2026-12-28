@@ -2304,6 +2304,45 @@
   .wish-card > .wish-body { grid-column: 2 !important; grid-row: 1 !important; }
   .wish-card > .wish-actions { grid-column: 3 !important; grid-row: 1 !important; justify-self: end !important; }
 
+
+  /* === HIDE 상품 보기 BUTTON IN DEFAULT MODE (TITLE LINK OPENS PRODUCT) === */
+  body:not(.wish-edit-mode) .wish-card .wish-actions,
+  body:not(.wish-edit-mode) .wish-card .wish-actions a {
+    display: none !important;
+  }
+  body:not(.wish-edit-mode) .wish-card {
+    grid-template-columns: 72px minmax(0, 1fr) !important;
+  }
+  body.wish-edit-mode .wish-card {
+    grid-template-columns: 72px minmax(0, 1fr) auto !important;
+  }
+
+
+  /* === REMOVE WHITE OVERHANG UNDER MOBILE ACTIVE TAB (ALL 7 PAGES) === */
+  @media (max-width: 719px) {
+    .cy-tabs-mobile {
+      overflow: visible !important;
+      position: relative !important;
+      z-index: 15 !important;
+      margin-bottom: 0 !important;
+    }
+    .cy-tabs-mobile .cy-tab.active {
+      background: #FBEBF1 !important;
+      background-color: #FBEBF1 !important;
+      color: #BA4A77 !important;
+      border-top: 2px solid #E09BB8 !important;
+      border-left: 2px solid #E09BB8 !important;
+      border-right: 2px solid #E09BB8 !important;
+      border-bottom: 0 !important;
+      margin-bottom: -2px !important;
+      padding-bottom: 0 !important;
+      height: 38px !important;
+      min-height: 38px !important;
+      max-height: 38px !important;
+      box-shadow: none !important;
+    }
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 <script src="./sync.js?v=20261228v3"></script>
