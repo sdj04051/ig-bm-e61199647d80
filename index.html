@@ -2377,5 +2377,45 @@
 })();
 </script>
 
+
+<script>
+(function syncSharedVisits() {
+  const API = "https://script.google.com/macros/s/AKfycbwSEVD3i0d5p9AGCz6ZowpfKOsOOCgahvdJyKFd4eKXT9a8Mdop2PWIdC1oG8QC6C3Q8Q/exec";
+  const vidKey = "sohee_vid_v1";
+  let vid = "";
+  try {
+    vid = localStorage.getItem(vidKey) || "";
+    if (!vid) {
+      vid = "v_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+      localStorage.setItem(vidKey, vid);
+    }
+  } catch { vid = "anon"; }
+
+  function applyCounts(today, total) {
+    const tEl = document.querySelector(".cy-today, #today-cnt, [data-today]");
+    const totEl = document.querySelector(".cy-total, #total-cnt, [data-total]");
+    if (tEl) tEl.textContent = String(today);
+    if (totEl) totEl.textContent = String(total);
+    // Fallback text replacement inside .visit-line / .cy-visit
+    document.querySelectorAll(".cy-stats, .visit-row, .cy-visit").forEach(el => {
+      const txt = el.innerHTML;
+      if (txt.includes("TODAY") && txt.includes("TOTAL")) {
+        el.innerHTML = txt
+          .replace(/(TODAY[^0-9]*)(\d+)/i, "$1" + today)
+          .replace(/(TOTAL[^0-9]*)(\d+)/i, "$1" + total);
+      }
+    });
+  }
+
+  fetch(API, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ action: "visit", visitor_id: vid })
+  }).then(r => r.json()).then(d => {
+    if (d && d.ok) applyCounts(d.today, d.total);
+  }).catch(() => {});
+})();
+</script>
+
 </body>
 </html>

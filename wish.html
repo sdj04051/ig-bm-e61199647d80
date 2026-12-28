@@ -2212,5 +2212,56 @@
   })();
 
 </script>
+
+<script>
+(function wireWishAutoMeta() {
+  const API = "https://script.google.com/macros/s/AKfycbwSEVD3i0d5p9AGCz6ZowpfKOsOOCgahvdJyKFd4eKXT9a8Mdop2PWIdC1oG8QC6C3Q8Q/exec";
+  const urlIn = document.getElementById("wish-url") || document.querySelector('input[type="url"]');
+  if (!urlIn) return;
+  if (document.getElementById("wish-auto-meta-btn")) return;
+
+  const btn = document.createElement("button");
+  btn.id = "wish-auto-meta-btn";
+  btn.type = "button";
+  btn.textContent = "불러오기";
+  btn.style.cssText = "height:38px;padding:0 12px;border:1.5px solid #C95E89;background:#E682A9;color:#fff;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0;margin-left:6px;";
+  const row = document.createElement("div");
+  row.style.cssText = "display:flex;align-items:center;width:100%;";
+  urlIn.parentNode.insertBefore(row, urlIn);
+  row.appendChild(urlIn);
+  urlIn.style.flex = "1";
+  urlIn.style.minWidth = "0";
+  row.appendChild(btn);
+
+  btn.addEventListener("click", async () => {
+    const u = (urlIn.value || "").trim();
+    if (!u) { alert("상품 링크를 먼저 붙여넣어 주세요!"); return; }
+    btn.textContent = "…";
+    try {
+      const d = await (await fetch(API + "?action=meta&url=" + encodeURIComponent(u))).json();
+      if (d && d.ok) {
+        const nameIn = document.getElementById("wish-name") || document.querySelector('input[placeholder*="상품"]');
+        const priceIn = document.getElementById("wish-price") || document.querySelector('input[type="number"]');
+        if (nameIn && d.title && !nameIn.value) nameIn.value = d.title;
+        if (priceIn && d.price && !priceIn.value) priceIn.value = d.price;
+        if (d.image) {
+          window.__wishAutoImage = d.image;
+          const prev = document.getElementById("wish-prev-img") || document.querySelector(".wish-prev-img");
+          if (prev) { prev.src = d.image; prev.style.display = "block"; }
+        }
+        btn.textContent = "완료!";
+      } else {
+        alert("링크에서 정보를 못 가져왔어요 (봇 차단/권한 필요). 직접 입력하거나 앨범 사진을 올려 주세요!");
+        btn.textContent = "불러오기";
+      }
+    } catch {
+      alert("불러오기에 실패했어요. 직접 입력하거나 앨범 사진을 올려 주세요!");
+      btn.textContent = "불러오기";
+    }
+    setTimeout(() => { btn.textContent = "불러오기"; }, 1800);
+  });
+})();
+</script>
+
 </body>
 </html>

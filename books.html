@@ -2828,6 +2828,22 @@
 
     let items = [];
     try {
+      const r0 = await fetch("https://script.google.com/macros/s/AKfycbwSEVD3i0d5p9AGCz6ZowpfKOsOOCgahvdJyKFd4eKXT9a8Mdop2PWIdC1oG8QC6C3Q8Q/exec?action=book&q=" + encodeURIComponent(q));
+      if (r0.ok) {
+        const d0 = await r0.json();
+        if (d0 && d0.ok && Array.isArray(d0.items) && d0.items.length) {
+          items = d0.items.map(it => ({
+            title: it.title || "",
+            author: it.author || "",
+            pub: [it.source, it.pub].filter(Boolean).join(" · "),
+            pages: it.pages || "",
+            cover: it.cover || ""
+          }));
+        }
+      }
+    } catch {}
+
+    if (!items.length) try {
       const res = await fetch("https://www.googleapis.com/books/v1/volumes?q=" + encodeURIComponent(q) + "&maxResults=8");
       if (res.ok) {
         const data = await res.json();
