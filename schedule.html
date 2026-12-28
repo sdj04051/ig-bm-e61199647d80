@@ -13,6 +13,13 @@
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=2" />
 <title>소희의 미니홈피 ꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</title>
 <style>
+@font-face {
+  font-family: 'Ownglyph_ParkDaHyun';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
   :root {
     --bg: #F6DCE7;
     --grid: rgba(255, 255, 255, 0.58);
@@ -637,6 +644,37 @@
       margin-left: -2px;
     }
   }
+
+  /* Material Design 8dp grid + 온글잎 박다현체 */
+  body, button, input, select, textarea, h1, h2, h3, a {
+    font-family: 'Ownglyph_ParkDaHyun', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  }
+  body { font-size: 16px; line-height: 1.45; }
+  .cy-outer { padding: 12px; }
+  .cy-dashed { padding: 12px; gap: 12px; }
+  .cy-left { padding: 16px; gap: 12px; }
+  .cy-right { padding: 16px; gap: 20px; }
+  .sec-head { margin-bottom: 12px; padding-bottom: 6px; }
+  .sec-head h2 { font-size: 18px; }
+  .cy-title { font-size: 21px; }
+  .cy-counts { font-size: 14px; }
+  .cy-tab { min-height: 40px; padding: 0 14px; font-size: 15px; }
+  .cy-mini-btn { min-height: 40px; font-size: 15px; }
+  .check-item { padding: 12px 14px; gap: 12px; }
+  .check-title { font-size: 16px; }
+  .check-sub { font-size: 13.5px; }
+  .rec-job { padding: 14px 16px; gap: 4px; }
+  .rec-job-co { font-size: 16px; }
+  .rec-job-title { font-size: 15.5px; }
+  .rec-job-meta { font-size: 13.5px; }
+  .date-item { padding: 12px 14px; gap: 12px; }
+  .date-title { font-size: 15.5px; }
+  .date-sub { font-size: 13.5px; }
+  .news-item { font-size: 15.5px; }
+  .nc-cell { padding: 8px 10px; font-size: 14.5px; }
+  .cat-jump { min-height: 36px; padding: 0 12px; font-size: 14.5px; }
+  .cy-dday-pill { font-size: 15px; }
+
 </style>
 </head>
 <body>
@@ -644,7 +682,7 @@
   <!-- Mobile top folder tabs -->
   <nav class="cy-tabs-mobile" aria-label="미니홈피 메뉴">
     <a class="cy-tab" href="./index.html">홈</a>
-    <a class="cy-tab" href="./bookmarks.html?v=9">북마크</a>
+    <a class="cy-tab" href="./bookmarks.html?v=10">북마크</a>
     <a class="cy-tab" href="./todo.html">투두</a>
     <a class="cy-tab" href="./jobs.html">공고</a>
     <a class="cy-tab active" href="./schedule.html">일정</a>
@@ -653,7 +691,7 @@
   <!-- Desktop right vertical folder tabs -->
   <nav class="cy-tabs-desktop" aria-label="미니홈피 메뉴">
     <a class="cy-tab" href="./index.html">홈</a>
-    <a class="cy-tab" href="./bookmarks.html?v=9">북마크</a>
+    <a class="cy-tab" href="./bookmarks.html?v=10">북마크</a>
     <a class="cy-tab" href="./todo.html">투두</a>
     <a class="cy-tab" href="./jobs.html">공고</a>
     <a class="cy-tab active" href="./schedule.html">일정</a>
@@ -698,8 +736,8 @@
           </div>
 
           <div class="cy-left-links">
-            <a class="cy-mini-btn solid" href="./bookmarks.html?v=9">🔖 북마크 (393)</a>
-            <a class="cy-mini-btn" href="./bookmarks.html?v=9#done">✅ 방문완료</a>
+            <a class="cy-mini-btn solid" href="./bookmarks.html?v=10">🔖 북마크 (393)</a>
+            <a class="cy-mini-btn" href="./bookmarks.html?v=10#done">✅ 방문완료</a>
           </div>
         </aside>
 
