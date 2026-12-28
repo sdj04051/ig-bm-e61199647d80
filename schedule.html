@@ -2193,6 +2193,27 @@
     }
   }
 
+
+  /* === COLOR CALENDAR EVENT ROWS + HEARTS FOR JOB/INTERVIEW (#4A90C4 BLUE) === */
+  .cal-heart.cat-job { color: #4A90C4 !important; }
+  .cal-ev.cat-job, .cal-ev-item.cat-job, .ev-row.cat-job, .cal-item.cat-job {
+    border-left: 3.5px solid #4A90C4 !important;
+    background: #EBF5FF !important;
+  }
+  .cal-ev.cat-job .ev-txt, .cal-ev-item.cat-job span { color: #2D6DA3 !important; }
+  .cal-ev.cat-contest, .cal-ev-item.cat-contest, .ev-row.cat-contest {
+    border-left: 3.5px solid #A98DE0 !important;
+    background: #F2ECFF !important;
+  }
+  .cal-ev.cat-survey, .cal-ev-item.cat-survey, .ev-row.cat-survey {
+    border-left: 3.5px solid #5AB892 !important;
+    background: #E8F8F1 !important;
+  }
+  .cal-ev.cat-custom, .cal-ev-item.cat-custom, .ev-row.cat-custom {
+    border-left: 3.5px solid #F29A63 !important;
+    background: #FFF1E6 !important;
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 <script src="./sync.js?v=20261228v3"></script>
@@ -2871,8 +2892,8 @@
       const _getEvCat = (t) => {
         const str = String(t || "");
         if (/공모전/.test(str)) return "contest";
-        if (/발표|당첨|설문|퀴즈|추첨|기프티콘/.test(str)) return "survey";
         if (/면접|공고|채용|지원|넥스트빌더/.test(str)) return "job";
+        if (/발표|당첨|설문|퀴즈|추첨|기프티콘/.test(str)) return "survey";
         if (/도서관|반납|지샘터|북마크/.test(str)) return "pink";
         return "custom";
       };
@@ -2923,5 +2944,31 @@
   })();
 
 </script>
+
+<script>
+(function(){
+  function colorEvRows(){
+    const list = document.getElementById("cal-ev-list") || document.querySelector(".cal-events, .ev-list");
+    if (!list) return;
+    list.querySelectorAll("div, li").forEach(el => {
+      if (el.children.length > 3) return;
+      const t = (el.textContent || "").trim();
+      if (!t || t.length > 140) return;
+      if (/^\d{4}-\d{2}-\d{2}/.test(t) || el.tagName === "BUTTON") return;
+      el.classList.remove("cat-contest","cat-job","cat-survey","cat-pink","cat-custom");
+      if (/공모전/.test(t)) el.classList.add("cat-contest");
+      else if (/면접|공고|채용|지원|넥스트빌더/.test(t)) el.classList.add("cat-job");
+      else if (/발표|당첨|설문|퀴즈|추첨|기프티콘/.test(t)) el.classList.add("cat-survey");
+      else if (/도서관|반납|지샘터|북마크/.test(t)) el.classList.add("cat-pink");
+    });
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    colorEvRows();
+    const list = document.getElementById("cal-ev-list") || document.body;
+    new MutationObserver(colorEvRows).observe(list, { childList: true, subtree: true });
+  });
+})();
+</script>
+
 </body>
 </html>
