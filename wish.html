@@ -2441,5 +2441,45 @@
 })();
 </script>
 
+<!-- AUTO_WISH_META_ON_ADD -->
+
+<script>
+(function () {
+  const META_API = "https://script.google.com/macros/s/AKfycbwSEVD3i0d5p9AGCz6ZowpfKOsOOCgahvdJyKFd4eKXT9a8Mdop2PWIdC1oG8QC6C3Q8Q/exec";
+  document.addEventListener("DOMContentLoaded", () => {
+    const addBtn = document.getElementById("wish-add-btn");
+    const urlEl = document.getElementById("wish-url");
+    const titleEl = document.getElementById("wish-title");
+    const priceEl = document.getElementById("wish-price");
+    const imgEl = document.getElementById("wish-img");
+    if (addBtn && urlEl) {
+      addBtn.addEventListener("click", async () => {
+        const u = (urlEl.value || "").trim();
+        const t = titleEl ? (titleEl.value || "").trim() : "";
+        if (!u || !/^https?:\/\//i.test(u)) return;
+        if (t && !/^https?:\/\//i.test(t)) return;
+        // Auto-fetch metadata when user hits 추가 directly with just a URL
+        try {
+          const r = await fetch(META_API + "?action=meta&url=" + encodeURIComponent(u));
+          const j = await r.json();
+          if (j && j.ok) {
+            const raw = localStorage.getItem("sohee_wishlist_v1");
+            const arr = raw ? JSON.parse(raw) : [];
+            const target = arr.find(it => it.url === u && (!it.title || it.title === u));
+            if (target) {
+              if (j.title) target.title = j.title;
+              if (j.price && !target.price) target.price = Number(j.price).toLocaleString("ko-KR") + "원";
+              if (j.image && !target.image) target.image = j.image;
+              localStorage.setItem("sohee_wishlist_v1", JSON.stringify(arr));
+              window.location.reload();
+            }
+          }
+        } catch {}
+      });
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
