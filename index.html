@@ -716,6 +716,29 @@
     font-family: "Ownglyph_ParkDaHyun", -apple-system, BlinkMacSystemFont, sans-serif !important;
   }
 
+
+  /* === COMPACT MOOD SELECT: tight gap between mood text and arrow === */
+  #cy-mood-select {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    border: 0 !important;
+    background-color: transparent !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23BA4A77' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 2px center !important;
+    background-size: 10px 6px !important;
+    padding: 2px 15px 2px 2px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    color: var(--ink) !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    outline: none !important;
+    text-align: right !important;
+    text-align-last: right !important;
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
@@ -752,7 +775,7 @@
         <aside class="cy-left">
           <div class="cy-today">
             <span class="cy-today-label">TODAY IS..</span>
-            <select id="cy-mood-select" aria-label="오늘 기분 선택" style="border:0;background:transparent;color:var(--ink);font-size:11.5px;font-weight:700;font-family:var(--font);cursor:pointer;outline:none;">
+            <select id="cy-mood-select" aria-label="오늘 기분 선택">
               <option value="🩷 행복">🩷 행복</option>
               <option value="😊 설렘">😊 설렘</option>
               <option value="🥰 기쁨">🥰 기쁨</option>
