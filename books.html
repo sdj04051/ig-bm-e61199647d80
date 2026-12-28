@@ -2294,6 +2294,24 @@
     }
   }
 
+
+  /* === PC CALENDAR: FILL CELL TIGHTLY WITH BIGGER BOOK COVER (CELL SIZE UNCHANGED) === */
+  @media (min-width: 720px) {
+    .bk-cal-cell {
+      padding: 4px 2px 4px !important;
+      gap: 2px !important;
+    }
+    .bk-cal-cover, .bk-cal-cover img, .bk-cal-stack .bk-cal-cover {
+      width: 78px !important;
+      height: 108px !important;
+      max-width: 92% !important;
+      border-radius: 5px !important;
+    }
+    .bk-cal-stack {
+      min-height: 108px !important;
+    }
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 <script src="./sync.js?v=20261228v3"></script>
