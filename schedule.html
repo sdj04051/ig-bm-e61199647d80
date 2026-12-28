@@ -1186,6 +1186,25 @@
     }
   }
 
+
+  /* === CALENDAR HEART MARKERS (pink = general, yellow = prize) === */
+  .cal-dots {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    height: 11px !important;
+    line-height: 1 !important;
+  }
+  .cal-heart {
+    font-size: 9px !important;
+    line-height: 1 !important;
+    color: #E682A9 !important;
+  }
+  .cal-heart.prize {
+    color: #F0B82C !important;
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
@@ -1681,7 +1700,7 @@
       const sp = document.createElement("span");
       sp.style.flex = "1";
       sp.style.minWidth = "0";
-      sp.textContent = txt.startsWith("[") ? "🩷 " + txt : "📌 " + txt;
+      sp.textContent = txt.includes("당첨발표") ? "💛 " + txt : "🩷 " + txt;
       r.appendChild(sp);
       if (calEditMode) {
         const acts = document.createElement("span");
@@ -1755,9 +1774,18 @@
       const dots = document.createElement("div");
       dots.className = "cal-dots";
       const arr = Array.isArray(map[key]) ? map[key] : [];
-      if (arr.length) {
+      const hasPrize = arr.some(x => String(x).includes("당첨발표"));
+      const hasOther = arr.some(x => !String(x).includes("당첨발표"));
+      if (hasOther) {
         const dt = document.createElement("span");
-        dt.className = "cal-dot";
+        dt.className = "cal-heart";
+        dt.textContent = "♥";
+        dots.appendChild(dt);
+      }
+      if (hasPrize) {
+        const dt = document.createElement("span");
+        dt.className = "cal-heart prize";
+        dt.textContent = "♥";
         dots.appendChild(dt);
       }
       cell.appendChild(dots);
