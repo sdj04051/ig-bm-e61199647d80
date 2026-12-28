@@ -2555,5 +2555,18 @@
   })();
 
 </script>
+<!-- AUTO_EXPAND_REC_CONTEST_SURVEY -->
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  ["head-rec", "head-contest", "head-survey"].forEach(id => {
+    const h = document.getElementById(id);
+    if (!h) return;
+    const btn = h.querySelector("button");
+    if (btn && btn.textContent.includes("펼치기")) btn.click();
+  });
+});
+</script>
+
 </body>
 </html>

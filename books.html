@@ -2232,6 +2232,27 @@
     }
   }
 
+
+  /* === PC POLISH: 1-LINE CENTERED EMPTY SHELF + TALLER/WIDER BOOK MODAL === */
+  @media (min-width: 720px) {
+    .bk-empty-shelf {
+      grid-column: 1 / -1 !important;
+      width: 100% !important;
+      text-align: center !important;
+      white-space: nowrap !important;
+      padding: 28px 12px !important;
+      font-size: 14px !important;
+    }
+    .bk-modal {
+      max-width: 580px !important;
+      max-height: 94vh !important;
+      padding: 20px 22px 22px !important;
+    }
+    .bk-modal-bg {
+      padding: 10px 16px !important;
+    }
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 <script src="./sync.js?v=20261228v3"></script>
