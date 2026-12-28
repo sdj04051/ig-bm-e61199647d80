@@ -1884,7 +1884,7 @@
 
 
 /* === HIDE_WISH_BUY_BTN === */
-.wish-buy-btn, .wish-actions button:first-child:not(.wish-del-btn) { display: none !important; }
+.wish-buy-btn { display: none !important; }
 
   /* === MOBILE ACTIVE TAB: SEAMLESS SOFT-PINK FILL, NO MAGENTA BOTTOM LINE === */
   @media (max-width: 719px) {
@@ -2013,6 +2013,26 @@
     margin-right: auto; height: 38px; padding: 0 14px; border-radius: 8px;
     border: 1.5px solid #F0B4C5; background: #FFF5F8; color: #C23B61;
     font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+
+
+  /* === CRISP TRANSPARENT MODAL CLOSE X + VISIBLE 편집 BUTTON === */
+  .wm-close {
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    color: #BA4A77 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+  }
+  .wish-actions .wish-edit-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
   }
 
 </style>
@@ -2553,7 +2573,7 @@
   <div class="wm-box">
     <div class="wm-head">
       <h3 id="wm-title-head">상품 추가</h3>
-      <button class="wm-close" id="wm-close" type="button" aria-label="닫기">×</button>
+      <button class="wm-close" id="wm-close" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
     </div>
 
     <label class="wm-label" for="wm-url">상품 링크</label>
