@@ -993,6 +993,107 @@
     gap: 6px !important;
   }
 
+
+  /* === SOHEE POLISH v14: full-width icon search + sort inside white sheet + 0px fused tabs === */
+  .search-row {
+    width: 100% !important;
+    margin: 0 0 12px 0 !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+  .search-box {
+    position: relative !important;
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  .search-icon {
+    position: absolute !important;
+    left: 14px !important;
+    width: 18px !important;
+    height: 18px !important;
+    color: #B46A8A !important;
+    pointer-events: none !important;
+    z-index: 2 !important;
+  }
+  .search-row .search {
+    width: 100% !important;
+    min-height: 44px !important;
+    padding: 0 14px 0 42px !important;
+    border: 1.5px solid #E09BB8 !important;
+    border-radius: 10px !important;
+    background: #FFFFFF !important;
+    font-size: 16px !important;
+    color: #422533 !important;
+    box-sizing: border-box !important;
+  }
+  .search-row .search:focus {
+    outline: 2px solid #E0709C !important;
+    outline-offset: 0px !important;
+    border-color: #E0709C !important;
+  }
+  .hero {
+    padding: 4px 0 0 0 !important;
+    margin: 0 !important;
+    gap: 0 !important;
+    position: relative !important;
+    z-index: 3 !important;
+  }
+  .hero-row {
+    margin-bottom: 10px !important;
+  }
+  .tabs {
+    padding: 0 8px 0 8px !important;
+    margin: 0 0 -1.5px 0 !important;
+    gap: 4px !important;
+    align-items: flex-end !important;
+    position: relative !important;
+    z-index: 3 !important;
+  }
+  .grid-sheet {
+    background: #FFFFFF !important;
+    border: 1.5px solid #E09BB8 !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    position: relative !important;
+    z-index: 1 !important;
+    box-shadow: 0 2px 10px rgba(186, 74, 119, 0.06) !important;
+  }
+  .grid-sort-bar {
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    padding: 6px 14px !important;
+    border-bottom: 1px dashed #E8B8CB !important;
+    background: #FFFFFF !important;
+  }
+  .sort-select-inline {
+    border: 0 !important;
+    background: transparent !important;
+    color: #6B4B59 !important;
+    font-family: inherit !important;
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    padding: 4px 2px !important;
+    cursor: pointer !important;
+    outline: none !important;
+    min-height: 32px !important;
+  }
+  #grid, .grid {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 16px !important;
+    margin: 0 !important;
+  }
+  .card:first-child {
+    border-top: 0 !important;
+  }
+  .card:last-child {
+    border-bottom: 0 !important;
+  }
+
 </style>
 </head>
 <body>
@@ -1010,11 +1111,10 @@
       </div>
     </div>
     <div class="search-row">
-      <input class="search" id="search-input" type="search" placeholder="가게 이름, 동네, 메뉴, 카테고리로 검색..." />
-      <select class="sort-select" id="sort-select" aria-label="정렬 순서">
-        <option value="recent">최신순</option>
-        <option value="alpha">가나다순</option>
-      </select>
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="search" id="search-input" type="search" placeholder="" aria-label="북마크 검색" />
+      </div>
     </div>
     <div class="tabs" id="cat-tabs">
       <button class="tab active" data-cat="전체" type="button">전체</button>
@@ -1031,7 +1131,15 @@
     </div>
   </section>
 
-  <section class="grid" id="grid"></section>
+  <div class="grid-sheet">
+    <div class="grid-sort-bar">
+      <select class="sort-select-inline" id="sort-select" aria-label="정렬 순서">
+        <option value="recent">최신순</option>
+        <option value="alpha">가나다순</option>
+      </select>
+    </div>
+    <section class="grid" id="grid"></section>
+  </div>
 
 
 </div>
