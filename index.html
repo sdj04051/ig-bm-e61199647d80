@@ -1170,41 +1170,43 @@
   renderTimeline();
   updateStats();
 
-  // === 방명록 (localStorage: sohee_guestbook_v1) ===
+  // === 방명록 (Google Sheets Web App 공유 저장소 + localStorage 캐시) ===
+  const GB_API = "https://script.google.com/macros/s/AKfycbwSEVD3i0d5p9AGCz6ZowpfKOsOOCgahvdJyKFd4eKXT9a8Mdop2PWIdC1oG8QC6C3Q8Q/exec";
   const GB_KEY = "sohee_guestbook_v1";
-  function loadGuestbook() {
+  let gbItems = [];
+  function loadGbCache() {
     try {
       const raw = localStorage.getItem(GB_KEY);
       const arr = raw ? JSON.parse(raw) : [];
       return Array.isArray(arr) ? arr : [];
     } catch { return []; }
   }
-  function saveGuestbook(arr) {
+  function saveGbCache(arr) {
     try { localStorage.setItem(GB_KEY, JSON.stringify(arr)); } catch {}
   }
   function fmtGbTime(ts) {
-    const d = new Date(ts);
+    const d = new Date(Number(ts) || Date.now());
     const mm = String(d.getMonth() + 1).padStart(2, "0");
     const dd = String(d.getDate()).padStart(2, "0");
     const hh = String(d.getHours()).padStart(2, "0");
     const mi = String(d.getMinutes()).padStart(2, "0");
     return `${mm}.${dd} ${hh}:${mi}`;
   }
-  function renderGuestbook() {
+  function renderGuestbook(items) {
     const host = document.getElementById("gb-list");
     const cnt = document.getElementById("gb-count");
     if (!host) return;
-    const items = loadGuestbook();
-    if (cnt) cnt.textContent = `${items.length}건`;
+    gbItems = Array.isArray(items) ? items : [];
+    if (cnt) cnt.textContent = `${gbItems.length}건`;
     host.innerHTML = "";
-    if (!items.length) {
+    if (!gbItems.length) {
       const emp = document.createElement("div");
       emp.className = "gb-empty";
       emp.textContent = "첫 방명록을 남겨 보세요 ♡";
       host.appendChild(emp);
       return;
     }
-    items.forEach((item, idx) => {
+    gbItems.forEach((item) => {
       const row = document.createElement("div");
       row.className = "gb-row";
 
@@ -1212,7 +1214,7 @@
       main.className = "gb-row-main";
       const author = document.createElement("span");
       author.className = "gb-author";
-      author.textContent = item.name || "일촌";
+      author.textContent = (item.name && String(item.name).trim()) ? String(item.name).trim() : "일촌";
       const text = document.createElement("span");
       text.className = "gb-text";
       text.textContent = item.msg || "";
@@ -1222,43 +1224,62 @@
       const meta = document.createElement("span");
       meta.className = "gb-meta";
       const timeEl = document.createElement("span");
-      timeEl.textContent = fmtGbTime(item.ts || Date.now());
-      const del = document.createElement("button");
-      del.className = "gb-del";
-      del.type = "button";
-      del.textContent = "삭제";
-      del.addEventListener("click", () => {
-        const next = loadGuestbook();
-        next.splice(idx, 1);
-        saveGuestbook(next);
-        renderGuestbook();
-      });
+      timeEl.textContent = fmtGbTime(item.ts);
       meta.appendChild(timeEl);
-      meta.appendChild(del);
 
       row.appendChild(main);
       row.appendChild(meta);
       host.appendChild(row);
     });
   }
+  async function syncGuestbook() {
+    try {
+      const res = await fetch(GB_API, { method: "GET", cache: "no-store" });
+      const data = await res.json();
+      if (data && data.ok && Array.isArray(data.items)) {
+        saveGbCache(data.items);
+        renderGuestbook(data.items);
+      }
+    } catch (err) {
+      console.warn("guestbook sync failed:", err);
+    }
+  }
   (function initGuestbook() {
     const form = document.getElementById("gb-form");
     const nameIn = document.getElementById("gb-name");
     const msgIn = document.getElementById("gb-msg");
+    const submitBtn = form ? form.querySelector("button[type=submit]") : null;
     if (!form || !nameIn || !msgIn) return;
-    form.addEventListener("submit", (e) => {
+    renderGuestbook(loadGbCache());
+    syncGuestbook();
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const msg = msgIn.value.trim();
       if (!msg) { msgIn.focus(); return; }
-      const rawName = nameIn.value.trim();
-      const name = rawName ? rawName : "일촌";
-      const items = loadGuestbook();
-      items.unshift({ name, msg, ts: Date.now() });
-      saveGuestbook(items);
-      msgIn.value = "";
-      renderGuestbook();
+      const name = nameIn.value.trim() || "일촌";
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "등록중"; }
+      try {
+        const res = await fetch(GB_API, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ name, msg })
+        });
+        const data = await res.json();
+        if (data && data.ok && data.item) {
+          msgIn.value = "";
+          const next = [data.item, ...gbItems];
+          saveGbCache(next);
+          renderGuestbook(next);
+          syncGuestbook();
+        } else {
+          alert("방명록 저장에 실패했어요. 잠시 후 다시 시도해 주세요.");
+        }
+      } catch (err) {
+        alert("네트워크 오류로 저장하지 못했어요. 다시 시도해 주세요.");
+      } finally {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "남기기"; }
+      }
     });
-    renderGuestbook();
   })();
 
 </script>
