@@ -901,15 +901,21 @@
       const lastDate = localStorage.getItem("sohee_visit_date") || "";
       let todayCnt = parseInt(localStorage.getItem("sohee_visit_today") || "0", 10) || 0;
       let totalCnt = parseInt(localStorage.getItem("sohee_visit_total") || "0", 10) || 0;
+      const counted = sessionStorage.getItem("sohee_visit_counted") === todayStr;
       if (lastDate !== todayStr) {
         todayCnt = 1;
+        totalCnt += 1;
         localStorage.setItem("sohee_visit_date", todayStr);
-      } else {
+        localStorage.setItem("sohee_visit_today", String(todayCnt));
+        localStorage.setItem("sohee_visit_total", String(totalCnt));
+        sessionStorage.setItem("sohee_visit_counted", todayStr);
+      } else if (!counted) {
         todayCnt += 1;
+        totalCnt += 1;
+        localStorage.setItem("sohee_visit_today", String(todayCnt));
+        localStorage.setItem("sohee_visit_total", String(totalCnt));
+        sessionStorage.setItem("sohee_visit_counted", todayStr);
       }
-      totalCnt += 1;
-      localStorage.setItem("sohee_visit_today", String(todayCnt));
-      localStorage.setItem("sohee_visit_total", String(totalCnt));
       const tEl = document.getElementById("cy-today");
       const totEl = document.getElementById("cy-total");
       if (tEl) tEl.textContent = String(todayCnt);
