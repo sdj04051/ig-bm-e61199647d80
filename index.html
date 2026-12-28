@@ -11832,7 +11832,7 @@ function makePlaceHtml(item, p, origIdx, showCheck) {
     <div class="place${done ? " checked" : ""}">
       <div class="place-head">
         <div class="place-name">${p.name}${p.price ? `<span class="price-tag">${p.price}</span>` : ""}</div>
-        ${showCheck ? `<button class="pcheck${done ? " done" : ""}" type="button" data-card="${item.id}" data-idx="${origIdx}">${done ? "들름 ✓" : "체크"}</button>` : ""}
+        ${showCheck ? `<button class="pcheck${done ? " done" : ""}" type="button" data-card="${item.id}" data-idx="${origIdx}">${done ? "방문완료 ✓" : "체크"}</button>` : ""}
       </div>
       <div class="place-info">${p.addr}</div>
       <div class="place-info">${p.hours} · ${p.note}</div>
