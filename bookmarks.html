@@ -1409,6 +1409,29 @@
     border-radius: 8px !important;
   }
 
+
+  .grid-sort-bar {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+  .grid-filter-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .sort-select-inline {
+    border: 1px solid #E6B3C8 !important;
+    background: #FFF9FB !important;
+    color: #6B4B59 !important;
+    border-radius: 8px !important;
+    padding: 3px 6px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
@@ -1466,6 +1489,25 @@
 
   <div class="grid-sheet">
     <div class="grid-sort-bar">
+      <div class="grid-filter-left">
+        <select class="sort-select-inline" id="region-select" aria-label="지역 필터">
+          <option value="전체">전체 지역</option>
+          <option value="서울">서울</option>
+          <option value="경기·지방">경기·지방</option>
+          <option value="해외">해외</option>
+          <option value="기타">지역 무관</option>
+        </select>
+        <select class="sort-select-inline" id="district-select" aria-label="서울 지역 필터" style="display:none;">
+          <option value="전체">서울 전체</option>
+          <option value="송파·잠실">송파·잠실</option>
+          <option value="강남·서초">강남·서초</option>
+          <option value="마포·홍대">마포·홍대·연남</option>
+          <option value="용산·성수">용산·성수</option>
+          <option value="중구·종로">중구·종로</option>
+          <option value="영등포·여의도">영등포·여의도</option>
+          <option value="기타 서울">기타 서울</option>
+        </select>
+      </div>
       <select class="sort-select-inline" id="sort-select" aria-label="정렬 순서">
         <option value="recent">최신순</option>
         <option value="alpha">가나다순</option>
@@ -14959,6 +15001,46 @@ function makeNoteHtml(item) {
   `;
 }
 
+
+let regionMode = "전체";
+let districtMode = "전체";
+const _regionCache = new Map();
+function getRegionInfo(item) {
+  if (_regionCache.has(item.id)) return _regionCache.get(item.id);
+  const txt = [
+    item.title || "",
+    item.summary || "",
+    ...(item.places || []).map(p => (p.name || "") + " " + (p.addr || "")),
+    ...(item.blocks || []).flatMap(bl => [bl.text || "", ...(bl.chips || [])])
+  ].join(" ");
+  let region = "기타";
+  let district = "";
+
+  const overseasRe = /(도쿄|하라주쿠|시부야|신주쿠|오사카|교토|후쿠오카|삿포로|오키나와|후지큐|카와구치코|요나고|돗토리|나고야|일본|엔저|상하이|베이징|중국|위안|대만|타이베이|방콕|치앙마이|태국|호치민|다낭|하노이|베트남|발리|싱가포르|홍콩|마카오|마요르카|스페인|파리|프랑스|런던|영국|뮌헨|독일|스위스|이탈리아|뉴욕|미국|하와이|괌|사이판|유럽|해외)/;
+  const domesticProvRe = /(경기|수원|용인|수지|분당|판교|성남|고양|일산|하남|남양주|의정부|부천|안양|광명|화성|평택|파주|김포|가평|양평|포천|인천|송도|부산|해운대|광안리|대구|대전|광주|울산|세종|제주|강릉|속초|양양|춘천|원주|경주|전주|여수|순천|통영|거제|청도|단양|상주|포항|청주|천안|아산|안동)/;
+  const seoulRe = /(서울|송파|잠실|방이|문정|석촌|몽촌|강남|신논현|선릉|삼성동|역삼|청담|압구정|신사|가로수길|논현|서초|방배|교대|양재|마포|홍대|연남|합정|망원|상수|용산|이태원|한남|녹사평|삼각지|효창|성수|서울숲|뚝섬|왕십리|성동|중구|종로|명동|남대문|회현|을지로|충무로|동대문|광화문|안국|북촌|서촌|익선|혜화|대학로|덕수궁|청계천|시청|영등포|여의도|더현대|문래|타임스퀘어|광진|건대|구의|아차산|관악|샤로수길|서울대|신림|노원|강동|천호|금천|구로|도봉|신촌|서대문|연희|이대|신도림|은평|성북|강북|중랑|동작|사당|이수|노량진|한강)/;
+
+  if (overseasRe.test(txt)) {
+    region = "해외";
+  } else if (seoulRe.test(txt)) {
+    region = "서울";
+    if (/(송파|잠실|방이|문정|석촌|몽촌|올림픽공원|롯데월드)/.test(txt)) district = "송파·잠실";
+    else if (/(강남|신논현|선릉|삼성동|역삼|청담|압구정|신사|가로수길|논현|서초|방배|교대|양재|코엑스)/.test(txt)) district = "강남·서초";
+    else if (/(마포|홍대|연남|합정|망원|상수)/.test(txt)) district = "마포·홍대";
+    else if (/(용산|이태원|한남|녹사평|삼각지|효창|성수|서울숲|뚝섬|성동)/.test(txt)) district = "용산·성수";
+    else if (/(중구|종로|명동|남대문|회현|을지로|충무로|동대문|광화문|안국|북촌|서촌|익선|혜화|대학로|덕수궁|청계천|시청)/.test(txt)) district = "중구·종로";
+    else if (/(영등포|여의도|더현대|문래|타임스퀘어|신도림)/.test(txt)) district = "영등포·여의도";
+    else district = "기타 서울";
+  } else if (domesticProvRe.test(txt)) {
+    region = "경기·지방";
+  } else {
+    region = "기타";
+  }
+  const info = { region, district };
+  _regionCache.set(item.id, info);
+  return info;
+}
+
 function render() {
   const host = document.getElementById("grid");
   const editToggle = document.getElementById("edit-toggle");
@@ -14975,6 +15057,11 @@ function render() {
     const hasCheckedPlace = Array.isArray(item.places) && item.places.some((_, i) => isPlaceDone(item.id, i));
     if (activeCat === "방문완료" && !visited && !hasCheckedPlace) return false;
     if (activeCat !== "전체" && activeCat !== "방문완료" && cat !== activeCat) return false;
+    if (regionMode !== "전체") {
+      const rinfo = getRegionInfo(item);
+      if (rinfo.region !== regionMode) return false;
+      if (regionMode === "서울" && districtMode !== "전체" && rinfo.district !== districtMode) return false;
+    }
     if (!q) return true;
     const hay = [
       item.title, item.summary, cat, item.src || "",
@@ -15186,6 +15273,28 @@ document.getElementById("search-input").addEventListener("input", e => {
   }
 })();
 render();
+
+(function initRegionFilters() {
+  const rs = document.getElementById("region-select");
+  const ds = document.getElementById("district-select");
+  if (!rs || !ds) return;
+  rs.addEventListener("change", () => {
+    regionMode = rs.value;
+    if (regionMode === "서울") {
+      ds.style.display = "";
+    } else {
+      ds.style.display = "none";
+      districtMode = "전체";
+      ds.value = "전체";
+    }
+    render();
+  });
+  ds.addEventListener("change", () => {
+    districtMode = ds.value;
+    render();
+  });
+})();
+
 </script>
 </div><!-- /.cy-shell-bm -->
 </body>
