@@ -1919,6 +1919,102 @@
     }
   }
 
+
+  /* === WISH CLEAN BAR + POPUP MODAL (MATCHES books.html) === */
+  .wish-filters {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin-bottom: 12px !important;
+  }
+  .wish-open-modal-btn {
+    margin-left: auto !important;
+    height: 34px !important;
+    padding: 0 12px !important;
+    border-radius: 8px !important;
+    border: 1.5px solid #E682A9 !important;
+    background: #E682A9 !important;
+    color: #FFFFFF !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    white-space: nowrap !important;
+  }
+  .wish-edit-btn {
+    height: 34px !important;
+    padding: 0 12px !important;
+    border-radius: 8px !important;
+    border: 1.5px solid #E8B5C9 !important;
+    background: #FFF7FA !important;
+    color: #BA4A77 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    white-space: nowrap !important;
+  }
+  .wm-bg {
+    position: fixed; inset: 0; z-index: 120;
+    background: rgba(45, 27, 36, 0.45);
+    display: none; align-items: center; justify-content: center;
+    padding: 14px; box-sizing: border-box;
+  }
+  .wm-bg.open { display: flex; }
+  .wm-box {
+    width: 100%; max-width: 500px; max-height: 92vh; overflow-y: auto;
+    background: #FFFFFF; border: 2px solid #E09BB8; border-radius: 16px;
+    padding: 18px 20px 20px; box-sizing: border-box;
+    box-shadow: 0 8px 28px rgba(186, 74, 119, 0.22);
+  }
+  .wm-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .wm-head h3 { margin: 0; font-size: 16px; color: #BA4A77; font-weight: 700; }
+  .wm-close {
+    width: 32px; height: 32px; border-radius: 8px;
+    border: 1px solid #E8B5C9; background: #FFF7FA; color: #BA4A77;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+  }
+  .wm-row { display: flex; gap: 8px; margin-bottom: 10px; align-items: center; }
+  .wm-label { display: block; font-size: 12px; font-weight: 700; color: #7C5165; margin: 0 0 4px; }
+  .wm-input, .wm-select {
+    width: 100%; height: 38px; padding: 0 10px; box-sizing: border-box;
+    border: 1.5px solid #E8B5C9; border-radius: 8px; background: #FFFFFF;
+    color: #422533; font-size: 14px; font-family: inherit;
+  }
+  .wm-fetch-btn {
+    flex-shrink: 0; height: 38px; padding: 0 14px; border-radius: 8px;
+    border: 1.5px solid #E682A9; background: #FFF0F6; color: #BA4A77;
+    font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .wm-preview {
+    width: 72px; height: 72px; border-radius: 10px; object-fit: cover;
+    border: 1px solid #E8B5C9; background: #FFF7FA; display: none; flex-shrink: 0;
+  }
+  .wm-grid-2 {
+    display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 10px;
+    margin-bottom: 10px;
+  }
+  .wm-status { font-size: 12px; color: #BA4A77; min-height: 16px; margin: -4px 0 8px; }
+  .wm-actions {
+    display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px;
+  }
+  .wm-btn-save {
+    height: 38px; padding: 0 18px; border-radius: 8px; border: none;
+    background: #E682A9; color: #FFFFFF; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .wm-btn-cancel {
+    height: 38px; padding: 0 14px; border-radius: 8px;
+    border: 1.5px solid #E8B5C9; background: #FFF7FA; color: #7C5165;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .wm-btn-del {
+    margin-right: auto; height: 38px; padding: 0 14px; border-radius: 8px;
+    border: 1.5px solid #F0B4C5; background: #FFF5F8; color: #C23B61;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 <script src="./sync.js?v=20261228v3"></script>
@@ -2008,27 +2104,7 @@
               <span class="sec-note" id="wish-count">0개</span>
             </div>
             
-            <form class="wish-form" id="wish-form">
-              <div class="wish-row">
-                <input class="wish-input wish-flex" id="wish-url" type="url" placeholder="상품 링크 (https://...)" aria-label="상품 링크" autocomplete="off" />
-                <select class="wish-select" id="wish-cat" aria-label="카테고리">
-                  <option value="패션">패션</option>
-                  <option value="뷰티">뷰티</option>
-                  <option value="리빙">리빙</option>
-                  <option value="기타">기타</option>
-                </select>
-              </div>
-              <div class="wish-row">
-                <input class="wish-input wish-flex" id="wish-title" type="text" placeholder="상품명" aria-label="상품명" autocomplete="off" />
-                <input class="wish-input" id="wish-price" type="text" style="width:170px;flex:0 0 170px;" placeholder="가격 (원)" aria-label="가격" autocomplete="off" />
-              </div>
-              <div class="wish-row">
-                <input class="wish-input wish-flex" id="wish-img" type="url" placeholder="사진 주소 (선택)" aria-label="사진 URL" autocomplete="off" />
-                
-                <button class="wish-add-btn" type="submit">담기</button>
-              </div>
-              <div id="wish-img-picked" style="font-size:11.5px;color:#BA4A77;display:none;"></div>
-            </form>
+            
             <div class="wish-filters" id="wish-filters">
               <button class="wish-chip active" data-cat="전체" type="button">전체</button>
               <button class="wish-chip" data-cat="패션" type="button">패션</button>
@@ -2036,6 +2112,7 @@
               <button class="wish-chip" data-cat="리빙" type="button">리빙</button>
               <button class="wish-chip" data-cat="기타" type="button">기타</button>
               <button class="wish-chip" data-cat="구매완료" type="button">구매완료</button>
+              <button class="wish-open-modal-btn" id="wish-open-add" type="button">+ 상품 추가</button>
             </div>
             <div class="wish-grid" id="wish-list"></div>
           </section>
@@ -2468,39 +2545,197 @@
 })();
 </script>
 
-<!-- AUTO_WISH_META_ON_ADD -->
+
+
+
+<!-- WISH POPUP MODAL (ADD / EDIT) -->
+<div class="wm-bg" id="wm-bg" role="dialog" aria-modal="true" aria-labelledby="wm-title-head">
+  <div class="wm-box">
+    <div class="wm-head">
+      <h3 id="wm-title-head">상품 추가</h3>
+      <button class="wm-close" id="wm-close" type="button" aria-label="닫기">×</button>
+    </div>
+
+    <label class="wm-label" for="wm-url">상품 링크</label>
+    <div class="wm-row">
+      <input class="wm-input" id="wm-url" type="url" placeholder="https://..." autocomplete="off" />
+      <button class="wm-fetch-btn" id="wm-fetch" type="button">불러오기</button>
+    </div>
+    <div class="wm-status" id="wm-status"></div>
+
+    <div class="wm-row" style="align-items:flex-start;">
+      <img class="wm-preview" id="wm-preview" alt="상품 사진 미리보기" />
+      <div style="flex:1;min-width:0;">
+        <label class="wm-label" for="wm-title">상품명</label>
+        <input class="wm-input" id="wm-title" type="text" placeholder="상품명" autocomplete="off" style="margin-bottom:8px;" />
+        <div class="wm-grid-2" style="margin-bottom:0;">
+          <div>
+            <label class="wm-label" for="wm-price">가격</label>
+            <input class="wm-input" id="wm-price" type="text" placeholder="예: 26,000원" autocomplete="off" />
+          </div>
+          <div>
+            <label class="wm-label" for="wm-cat">카테고리</label>
+            <select class="wm-select" id="wm-cat">
+              <option value="패션">패션</option>
+              <option value="뷰티">뷰티</option>
+              <option value="리빙">리빙</option>
+              <option value="기타">기타</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <label class="wm-label" for="wm-img" style="margin-top:8px;">사진 주소 (선택)</label>
+    <input class="wm-input" id="wm-img" type="url" placeholder="자동으로 채워져요" autocomplete="off" />
+
+    <div class="wm-actions">
+      <button class="wm-btn-del" id="wm-del" type="button" style="display:none;">삭제</button>
+      <button class="wm-btn-cancel" id="wm-cancel" type="button">취소</button>
+      <button class="wm-btn-save" id="wm-save" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   const META_API = "https://script.google.com/macros/s/AKfycbwSEVD3i0d5p9AGCz6ZowpfKOsOOCgahvdJyKFd4eKXT9a8Mdop2PWIdC1oG8QC6C3Q8Q/exec";
+  const KEY = "sohee_wishlist_v1";
+  let editId = null;
+
+  function loadItems() {
+    try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; }
+  }
+  function saveItems(arr) {
+    localStorage.setItem(KEY, JSON.stringify(arr));
+  }
+  function setPreview(url) {
+    const pv = document.getElementById("wm-preview");
+    if (!pv) return;
+    if (url && /^https?:\/\//i.test(url)) {
+      pv.src = url;
+      pv.style.display = "block";
+    } else {
+      pv.style.display = "none";
+      pv.removeAttribute("src");
+    }
+  }
+  function openWishModal(item) {
+    editId = item ? item.id : null;
+    document.getElementById("wm-title-head").textContent = item ? "상품 편집" : "상품 추가";
+    document.getElementById("wm-del").style.display = item ? "inline-flex" : "none";
+    document.getElementById("wm-status").textContent = "";
+    document.getElementById("wm-url").value = item ? (item.url || "") : "";
+    document.getElementById("wm-title").value = item ? (item.title || "") : "";
+    document.getElementById("wm-price").value = item ? (item.price || "") : "";
+    document.getElementById("wm-cat").value = item ? (item.cat || "패션") : "패션";
+    const imgUrl = item ? (item.img || item.image || "") : "";
+    document.getElementById("wm-img").value = imgUrl;
+    setPreview(imgUrl);
+    document.getElementById("wm-bg").classList.add("open");
+  }
+  function closeWishModal() {
+    document.getElementById("wm-bg").classList.remove("open");
+    editId = null;
+  }
+  async function fetchMeta() {
+    const u = document.getElementById("wm-url").value.trim();
+    const st = document.getElementById("wm-status");
+    if (!u || !/^https?:\/\//i.test(u)) {
+      st.textContent = "올바른 상품 링크(https://...)를 입력해 주세요.";
+      return;
+    }
+    st.textContent = "불러오는 중...";
+    try {
+      const r = await fetch(META_API + "?action=meta&url=" + encodeURIComponent(u));
+      const j = await r.json();
+      if (j && j.ok) {
+        if (j.title) document.getElementById("wm-title").value = j.title;
+        if (j.price) {
+          const num = Number(String(j.price).replace(/[^0-9]/g, ""));
+          document.getElementById("wm-price").value = num ? num.toLocaleString("ko-KR") + "원" : String(j.price);
+        }
+        if (j.image) {
+          document.getElementById("wm-img").value = j.image;
+          setPreview(j.image);
+        }
+        st.textContent = "정보를 불러왔어요 ♡";
+      } else {
+        st.textContent = "자동으로 못 가져왔어요. 직접 입력해 주세요.";
+      }
+    } catch {
+      st.textContent = "불러오기에 실패했어요. 직접 입력해 주세요.";
+    }
+  }
+  function saveModalItem() {
+    const url = document.getElementById("wm-url").value.trim();
+    let title = document.getElementById("wm-title").value.trim();
+    const price = document.getElementById("wm-price").value.trim();
+    const cat = document.getElementById("wm-cat").value;
+    const img = document.getElementById("wm-img").value.trim();
+    if (!title && !url) {
+      document.getElementById("wm-status").textContent = "상품명 또는 링크를 입력해 주세요.";
+      return;
+    }
+    if (!title) title = url;
+    const arr = loadItems();
+    if (editId !== null) {
+      const idx = arr.findIndex(x => String(x.id) === String(editId));
+      if (idx !== -1) {
+        arr[idx] = Object.assign({}, arr[idx], { url, title, price, cat, img, image: img });
+      }
+    } else {
+      arr.unshift({ id: Date.now(), url, title, price, cat, img, image: img, bought: false });
+    }
+    saveItems(arr);
+    closeWishModal();
+    setTimeout(() => location.reload(), 200);
+  }
+
+  function injectEditButtons() {
+    const arr = loadItems();
+    const cards = document.querySelectorAll(".wish-card");
+    cards.forEach((card, i) => {
+      const acts = card.querySelector(".wish-actions");
+      if (!acts || acts.querySelector(".wish-edit-btn")) return;
+      const titleEl = card.querySelector(".wish-title");
+      const linkEl = titleEl ? titleEl.querySelector("a") : null;
+      const href = linkEl ? linkEl.getAttribute("href") : "";
+      const txt = titleEl ? titleEl.textContent.replace("↗", "").trim() : "";
+      const item = arr.find(it => (href && it.url === href) || (txt && it.title === txt)) || arr[i];
+      if (!item) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "wish-edit-btn";
+      btn.textContent = "편집";
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openWishModal(item);
+      });
+      acts.insertBefore(btn, acts.firstChild);
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
-    const form = document.getElementById("wish-form");
-    const urlEl = document.getElementById("wish-url");
-    if (!form || !urlEl) return;
-    form.addEventListener("submit", () => {
-      const u = (urlEl.value || "").trim();
-      if (!u || !/^https?:\/\//i.test(u)) return;
-      setTimeout(async () => {
-        try {
-          const r = await fetch(META_API + "?action=meta&url=" + encodeURIComponent(u));
-          const j = await r.json();
-          if (!j || !j.ok) return;
-          const raw = localStorage.getItem("sohee_wishlist_v1");
-          const arr = raw ? JSON.parse(raw) : [];
-          let changed = false;
-          for (const it of arr) {
-            if (it.url === u) {
-              if (j.title && (!it.title || /^https?:\/\//i.test(it.title))) { it.title = j.title; changed = true; }
-              if (j.price && !it.price) { it.price = Number(j.price).toLocaleString("ko-KR") + "원"; changed = true; }
-              if (j.image && !it.img) { it.img = j.image; changed = true; }
-            }
-          }
-          if (changed) {
-            localStorage.setItem("sohee_wishlist_v1", JSON.stringify(arr));
-            setTimeout(() => location.reload(), 400);
-          }
-        } catch {}
-      }, 300);
-    }, true);
+    const openBtn = document.getElementById("wish-open-add");
+    if (openBtn) openBtn.addEventListener("click", () => openWishModal(null));
+    document.getElementById("wm-close").addEventListener("click", closeWishModal);
+    document.getElementById("wm-cancel").addEventListener("click", closeWishModal);
+    document.getElementById("wm-fetch").addEventListener("click", fetchMeta);
+    document.getElementById("wm-save").addEventListener("click", saveModalItem);
+    document.getElementById("wm-img").addEventListener("input", (e) => setPreview(e.target.value.trim()));
+    document.getElementById("wm-del").addEventListener("click", () => {
+      if (editId === null) return;
+      saveItems(loadItems().filter(x => String(x.id) !== String(editId)));
+      closeWishModal();
+      setTimeout(() => location.reload(), 200);
+    });
+    document.getElementById("wm-bg").addEventListener("click", (e) => {
+      if (e.target.id === "wm-bg") closeWishModal();
+    });
+    setTimeout(injectEditButtons, 150);
+    const list = document.getElementById("wish-list");
+    if (list) new MutationObserver(injectEditButtons).observe(list, { childList: true });
   });
 })();
 </script>
