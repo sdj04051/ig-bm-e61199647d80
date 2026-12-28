@@ -144,6 +144,29 @@
     outline-offset: 1px;
   }
 
+  .search-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .search-row .search {
+    flex: 1;
+    min-width: 0;
+  }
+  .sort-select {
+    min-height: 44px;
+    padding: 0 11px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
   .tabs {
     display: flex;
     gap: 7px;
@@ -667,7 +690,13 @@
         <div class="count-pill" id="count-pill">10건</div>
       </div>
     </div>
-    <input class="search" id="search-input" type="search" placeholder="가게 이름, 동네, 메뉴, 카테고리로 검색..." />
+    <div class="search-row">
+      <input class="search" id="search-input" type="search" placeholder="가게 이름, 동네, 메뉴, 카테고리로 검색..." />
+      <select class="sort-select" id="sort-select" aria-label="정렬 순서">
+        <option value="recent">최신순</option>
+        <option value="alpha">가나다순</option>
+      </select>
+    </div>
     <div class="tabs" id="cat-tabs">
       <button class="tab active" data-cat="전체" type="button">전체</button>
       <button class="tab" data-cat="코스" type="button">코스</button>
@@ -11739,6 +11768,7 @@ const ITEMS = [
 
 let activeCat = "전체";
 let query = "";
+let sortMode = "recent";
 let editMode = false;
 let pendingDeleteId = null;
 const openGroupByCard = {};
@@ -11856,6 +11886,9 @@ function render() {
     return hay.includes(q);
   });
 
+  if (sortMode === "alpha") {
+    filtered.sort((a, b) => (a.title || "").localeCompare(b.title || "", "ko"));
+  }
   document.getElementById("count-pill").textContent = `${filtered.length}건`;
   host.innerHTML = "";
 
@@ -12028,6 +12061,11 @@ document.querySelectorAll(".tab").forEach(btn => {
     activeCat = btn.dataset.cat;
     render();
   });
+});
+
+document.getElementById("sort-select").addEventListener("change", e => {
+  sortMode = e.target.value;
+  render();
 });
 
 document.getElementById("search-input").addEventListener("input", e => {
