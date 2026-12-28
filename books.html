@@ -2215,6 +2215,23 @@
     pointer-events: none !important;
   }
 
+
+  /* === BIGGER BOOK COVERS IN PC CALENDAR VIEW === */
+  @media (min-width: 720px) {
+    .bk-cal-cell {
+      min-height: 122px !important;
+      padding: 6px 4px 8px !important;
+    }
+    .bk-cal-cover, .bk-cal-cover img, .bk-cal-stack .bk-cal-cover {
+      width: 64px !important;
+      height: 92px !important;
+      border-radius: 5px !important;
+    }
+    .bk-cal-stack {
+      min-height: 96px !important;
+    }
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 <script src="./sync.js?v=20261228v3"></script>
