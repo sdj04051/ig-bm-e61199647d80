@@ -301,6 +301,24 @@
       .hero { padding: 48px 0 56px; }
       .sec { padding: 60px 0; }
     }
+  
+    .eb-timer {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border-radius: 10px;
+      background: #0F172A; color: #FFFFFF;
+      font-size: 13.5px; font-weight: 700; margin-bottom: 16px;
+      font-variant-numeric: tabular-nums;
+    }
+    .eb-timer b { color: #60A5FA; font-weight: 800; }
+    .eb-price-bar {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 14px; border-radius: 999px;
+      background: #EFF6FF; border: 1px solid #BFDBFE;
+      color: #1D4ED8; font-size: 14px; font-weight: 800;
+      margin: -22px 0 28px;
+      font-variant-numeric: tabular-nums;
+    }
+
   </style>
 </head>
 <body>
@@ -326,6 +344,7 @@
   <div class="container hero-grid">
     <div>
       <div class="badge"><span class="pulse"></span>2027 예창패(모두의 창업) · 초창패 대비</div>
+      <div><span class="eb-timer">오픈 얼리버드 마감까지 <b id="eb-cd-hero">계산 중...</b></span></div>
       <h1>AI가 못 쓰는 대표님만의<br /><em>사업 스토리</em>,<br />7년 현업 실무자가 잡습니다</h1>
       <p class="hero-sub">
         이론만 아는 컨설턴트가 아니라 스타트업에서 <strong>7년간 다양한 정부지원사업을 기획·수주·운영</strong>하고,
@@ -430,6 +449,7 @@
     <div class="sec-eyebrow">PRICING</div>
     <h2 class="sec-title">상황에 맞는 컨설팅을 선택하세요</h2>
     <p class="sec-desc">오픈 기념 얼리버드 혜택을 운영 중입니다. 크몽 평균 시세 대비 합리적으로 구성했습니다.</p>
+    <div><span class="eb-price-bar">⏰ 1월 31일 마감 · <span id="eb-cd-price">계산 중...</span></span></div>
     <div class="grid-2">
       <div class="price-card">
         <div class="price-label">PLAN 01 · 방향성 집중</div>
@@ -612,6 +632,32 @@
       });
     }
   });
+
+  // 실시간 얼리버드 마감 카운트다운 (2027-01-31 23:59:59 KST)
+  (function() {
+    const DEADLINE = new Date("2027-01-31T23:59:59+09:00").getTime();
+    const heroEl = document.getElementById("eb-cd-hero");
+    const priceEl = document.getElementById("eb-cd-price");
+    function pad(n) { return String(n).padStart(2, "0"); }
+    function tick() {
+      const diff = DEADLINE - Date.now();
+      if (diff <= 0) {
+        if (heroEl) heroEl.textContent = "마감 (정가 운영 중)";
+        if (priceEl) priceEl.textContent = "얼리버드 마감";
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const sec = Math.floor((diff % 60000) / 1000);
+      const txt = `D-${d} · ${pad(h)}:${pad(m)}:${pad(sec)}`;
+      if (heroEl) heroEl.textContent = txt;
+      if (priceEl) priceEl.textContent = `${d}일 ${pad(h)}시간 ${pad(m)}분 ${pad(sec)}초 남음`;
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+
 </script>
 </body>
 </html>
