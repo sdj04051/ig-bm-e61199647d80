@@ -18,7 +18,7 @@
   src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2') format('woff2');
   font-weight: normal;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
   :root {
     --bg: #F6DCE7;
@@ -710,7 +710,14 @@
     line-height: 1 !important;
   }
 
+
+  /* === FONT LOCK: prevent reverting to system font on any tab/control === */
+  html, body, button, input, select, textarea, a, h1, h2, h3, p, span, div, b, li {
+    font-family: "Ownglyph_ParkDaHyun", -apple-system, BlinkMacSystemFont, sans-serif !important;
+  }
+
 </style>
+<link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
 <body>
 <div class="cy-shell">
@@ -808,19 +815,6 @@
                 <div class="nc-cell"><span>오늘루틴</span><b id="stat-done">0/3</b></div>
                 <div class="nc-cell"><span>도서관</span><b id="stat-dday">D-2</b></div>
               </div>
-            </div>
-          </section>
-
-          <section>
-            <div class="sec-head">
-              <h2>바로가기</h2>
-              <span class="sec-note">위 탭에서도 바로 열려요</span>
-            </div>
-            <div class="cy-shortcut-grid">
-              <a class="cy-mini-btn solid sc-btn" href="./bookmarks.html?v=14"><span class="sc-ico">🔖</span><span>인스타 북마크</span></a>
-              <a class="cy-mini-btn sc-btn" href="./todo.html"><span class="sc-ico">📝</span><span>투두리스트</span></a>
-              <a class="cy-mini-btn sc-btn" href="./jobs.html"><span class="sc-ico">💼</span><span>추천 이직 공고</span></a>
-              <a class="cy-mini-btn sc-btn" href="./schedule.html"><span class="sc-ico">📅</span><span>당첨발표일정</span></a>
             </div>
           </section>
         </main>

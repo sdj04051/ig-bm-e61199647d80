@@ -18,7 +18,7 @@
   src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2') format('woff2');
   font-weight: normal;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
   /*
    * 3가지 후보:
@@ -1094,7 +1094,22 @@
     border-bottom: 0 !important;
   }
 
+
+  /* === FONT LOCK: prevent reverting to system font on any tab/control === */
+  html, body, button, input, select, textarea, a, h1, h2, h3, p, span, div, b, li {
+    font-family: "Ownglyph_ParkDaHyun", -apple-system, BlinkMacSystemFont, sans-serif !important;
+  }
+
+  /* === ACTIVE TAB BOTTOM LINE (match Home crisp outline) === */
+  .tab.active {
+    background: #FFFFFF !important;
+    border: 1.5px solid #E09BB8 !important;
+    border-bottom: 2px solid #E09BB8 !important;
+    color: #BA4A77 !important;
+  }
+
 </style>
+<link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
 <body>
 <div class="wrap">
