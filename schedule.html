@@ -877,6 +877,43 @@
     cursor: pointer;
   }
 
+
+  /* === UNIFIED TODO INSIDE CALENDAR PAGE === */
+  .todo-form { display: flex; gap: 6px; margin-bottom: 8px; align-items: center; }
+  .todo-input {
+    flex: 1; min-width: 0; height: 36px; border: 1.5px solid #E3A7C1;
+    border-radius: 8px; background: #FFFFFF; padding: 0 10px; font-size: 13px; color: var(--ink); outline: none;
+  }
+  .todo-input:focus { border-color: #C95E89; }
+  .todo-add-btn {
+    height: 36px; padding: 0 12px; border: 1.5px solid #C95E89; border-radius: 8px;
+    background: #E682A9; color: #FFFFFF; font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+  }
+  .check-list { display: flex; flex-direction: column; gap: 6px; }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 8px; background: #FFFFFF;
+    border: 1.5px solid #E3A7C1; border-radius: 9px; padding: 8px 10px; cursor: pointer;
+  }
+  .check-item.done { opacity: 0.58; }
+  .check-item.done .ci-title { text-decoration: line-through; }
+  .ci-box {
+    width: 18px; height: 18px; border: 1.5px solid #C95E89; border-radius: 5px;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 12px; color: #C95E89;
+    flex-shrink: 0; margin-top: 1px; background: #FDF1F6;
+  }
+  .ci-body { flex: 1; min-width: 0; }
+  .ci-title { font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .ci-sub { font-size: 11.5px; color: #8F5A72; line-height: 1.35; margin-top: 1px; }
+  .ci-del { border: 0; background: transparent; color: #B48A9D; font-size: 11px; cursor: pointer; padding: 2px 4px; flex-shrink: 0; }
+  .cal-edit-btn {
+    border: 1px solid #E3A7C1; background: #FFFFFF; color: #BA4A77;
+    border-radius: 6px; padding: 2px 8px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+  }
+  .cal-edit-btn.on { background: #E682A9; border-color: #C95E89; color: #FFFFFF; }
+  .cal-ev-acts { display: inline-flex; gap: 6px; flex-shrink: 0; }
+  .cal-ev-act { border: 0; background: transparent; color: #BA4A77; font-size: 11px; font-weight: 700; cursor: pointer; padding: 0 2px; }
+  .cal-ev-act.del { color: #C4526D; }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
@@ -885,10 +922,9 @@
   <!-- Mobile top folder tabs -->
   <nav class="cy-tabs-mobile" aria-label="미니홈피 메뉴">
     <a class="cy-tab" href="./index.html">홈</a>
-    <a class="cy-tab" href="./bookmarks.html?v=11">북마크</a>
-    <a class="cy-tab" href="./todo.html">투두</a>
-    <a class="cy-tab" href="./jobs.html">공고</a>
-    <a class="cy-tab active" href="./schedule.html">일정</a>
+    <a class="cy-tab active" href="./schedule.html">캘린더</a>
+    <a class="cy-tab" href="./bookmarks.html?v=17">북마크</a>
+    <a class="cy-tab" href="./jobs.html">채용</a>
     <a class="cy-tab" href="./wish.html">위시</a>
     <a class="cy-tab" href="./profile.html">프로필</a>
   </nav>
@@ -896,10 +932,9 @@
   <!-- Desktop right vertical folder tabs -->
   <nav class="cy-tabs-desktop" aria-label="미니홈피 메뉴">
     <a class="cy-tab" href="./index.html">홈</a>
-    <a class="cy-tab" href="./bookmarks.html?v=11">북마크</a>
-    <a class="cy-tab" href="./todo.html">투두</a>
-    <a class="cy-tab" href="./jobs.html">공고</a>
-    <a class="cy-tab active" href="./schedule.html">일정</a>
+    <a class="cy-tab active" href="./schedule.html">캘린더</a>
+    <a class="cy-tab" href="./bookmarks.html?v=17">북마크</a>
+    <a class="cy-tab" href="./jobs.html">채용</a>
     <a class="cy-tab" href="./wish.html">위시</a>
     <a class="cy-tab" href="./profile.html">프로필</a>
   </nav>
@@ -954,10 +989,25 @@
 
         <!-- Right Main Content Sheet -->
         <main class="cy-right">
-          <section id="cal-sec" style="margin-bottom:14px;">
+          <!-- TO-DO LIST on top of 캘린더 -->
+          <section id="todo-sec" style="margin-bottom:14px;">
+            <div class="sec-head">
+              <h2>TO-DO LIST</h2>
+              <span class="sec-note" id="todo-count">0/4</span>
+            </div>
+            <form class="todo-form" id="todo-form">
+              <input class="todo-input" id="todo-input" type="text" placeholder="" aria-label="할 일 입력" autocomplete="off" />
+              <button class="todo-add-btn" type="submit">추가</button>
+            </form>
+            <div class="check-list" id="daily-list"></div>
+            <div class="check-list" id="todo-list" style="margin-top:6px;"></div>
+          </section>
+
+          <!-- Interactive Monthly Calendar (all prize dates & personal schedules merged inside) -->
+          <section id="cal-sec">
             <div class="sec-head">
               <h2>캘린더</h2>
-              <span class="sec-note">날짜 눌러서 일정 추가</span>
+              <span class="sec-note">날짜 눌러서 일정 확인·추가</span>
             </div>
             <div class="cal-box">
               <div class="cal-head">
@@ -967,7 +1017,10 @@
               </div>
               <div class="cal-grid" id="cal-grid"></div>
               <div class="cal-day-panel">
-                <div class="cal-day-head" id="cal-day-head">12월 28일 일정</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                  <div class="cal-day-head" id="cal-day-head" style="margin:0;">12월 28일 일정</div>
+                  <button class="cal-edit-btn" id="cal-edit-btn" type="button">편집</button>
+                </div>
                 <form class="cal-add-form" id="cal-add-form">
                   <input class="cal-add-input" id="cal-add-input" type="text" placeholder="이 날짜에 일정 추가..." aria-label="일정 입력" autocomplete="off" />
                   <button class="cal-add-btn" type="submit">추가</button>
@@ -975,20 +1028,6 @@
                 <div id="cal-day-list"></div>
               </div>
             </div>
-          </section>
-
-          <!-- Schedule & Prize Dates -->
-          <section id="schedule">
-            <div class="sec-head">
-              <h2>당첨발표일정</h2>
-              <span class="sec-note">유력·전원발송만 표시 · 눌러서 체크</span>
-            </div>
-            <div class="filter-row">
-              <button class="filter-btn active" data-filter="all" type="button">전체</button>
-              <button class="filter-btn" data-filter="prize" type="button">당첨 발표</button>
-              <button class="filter-btn" data-filter="life" type="button">일정·할 일</button>
-            </div>
-            <div class="date-list" id="timeline-list"></div>
           </section>
         </main>
       </div>
@@ -1186,28 +1225,162 @@
   renderTimeline();
   updateStats();
 
-  // === INTERACTIVE MONTHLY CALENDAR (localStorage: sohee_calendar_v1) ===
-  const CAL_KEY = "sohee_calendar_v1";
-  const AUTO_CAL_EVENTS = {
-    "2026-12-29": ["대한어머니회 · 문체부 · 성남시 발표 (유력)"],
-    "2026-12-30": ["지샘터 도서관 책 3권 반납 마감", "㈜넥스트빌더 1차 면접 결과 예정", "신용보증재단 · 서울교통공사 발표 (유력)"],
-    "2026-12-31": ["경기문화재단 소통채널 발표 (유력)"],
-    "2027-01-04": ["인천 도시재생 · 통일플러스 · 국립박물관문화재단 발표"]
+  // === UNIFIED TODO LIST (same localStorage keys as old todo.html) ===
+  const CUSTOM_TODO_KEY = "sohee_todos_v1";
+  function loadCustomTodos() {
+    try {
+      const raw = localStorage.getItem(CUSTOM_TODO_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch { return []; }
+  }
+  function saveCustomTodos(arr) {
+    try { localStorage.setItem(CUSTOM_TODO_KEY, JSON.stringify(arr)); } catch {}
+  }
+  function updateTodoCount() {
+    const cEl = document.getElementById("todo-count");
+    if (!cEl) return;
+    const dDone = DAILY_ITEMS.filter(i => getSaved(i.key)).length;
+    const customs = loadCustomTodos();
+    const cDone = customs.filter(t => t.done).length;
+    cEl.textContent = `${dDone + cDone}/${DAILY_ITEMS.length + customs.length}`;
+    const sEl = document.getElementById("stat-done");
+    if (sEl) sEl.textContent = `${dDone}/${DAILY_ITEMS.length}`;
+  }
+  function renderUnifiedDaily() {
+    const host = document.getElementById("daily-list");
+    if (!host) return;
+    host.innerHTML = "";
+    DAILY_ITEMS.forEach(item => {
+      const done = getSaved(item.key);
+      const row = document.createElement("div");
+      row.className = "check-item" + (done ? " done" : "");
+      const box = document.createElement("span");
+      box.className = "ci-box";
+      box.textContent = done ? "✓" : "";
+      const body = document.createElement("div");
+      body.className = "ci-body";
+      const tt = document.createElement("div");
+      tt.className = "ci-title";
+      tt.textContent = item.title;
+      const sb = document.createElement("div");
+      sb.className = "ci-sub";
+      sb.textContent = item.sub;
+      body.appendChild(tt);
+      body.appendChild(sb);
+      row.appendChild(box);
+      row.appendChild(body);
+      row.addEventListener("click", () => {
+        setSaved(item.key, !done);
+        renderUnifiedDaily();
+        updateTodoCount();
+      });
+      host.appendChild(row);
+    });
+  }
+  function renderCustomTodos() {
+    const host = document.getElementById("todo-list");
+    if (!host) return;
+    const todos = loadCustomTodos();
+    host.innerHTML = "";
+    todos.forEach((t, idx) => {
+      const row = document.createElement("div");
+      row.className = "check-item" + (t.done ? " done" : "");
+      const box = document.createElement("span");
+      box.className = "ci-box";
+      box.textContent = t.done ? "✓" : "";
+      const body = document.createElement("div");
+      body.className = "ci-body";
+      const tt = document.createElement("div");
+      tt.className = "ci-title";
+      tt.textContent = t.text || "";
+      body.appendChild(tt);
+      const del = document.createElement("button");
+      del.className = "ci-del";
+      del.type = "button";
+      del.textContent = "삭제";
+      del.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const arr = loadCustomTodos();
+        arr.splice(idx, 1);
+        saveCustomTodos(arr);
+        renderCustomTodos();
+        updateTodoCount();
+      });
+      row.appendChild(box);
+      row.appendChild(body);
+      row.appendChild(del);
+      row.addEventListener("click", () => {
+        const arr = loadCustomTodos();
+        if (arr[idx]) { arr[idx].done = !arr[idx].done; saveCustomTodos(arr); renderCustomTodos(); updateTodoCount(); }
+      });
+      host.appendChild(row);
+    });
+  }
+  (function initUnifiedTodo() {
+    const form = document.getElementById("todo-form");
+    const inp = document.getElementById("todo-input");
+    if (form && inp) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const txt = inp.value.trim();
+        if (!txt) return;
+        const arr = loadCustomTodos();
+        arr.unshift({ id: Date.now(), text: txt, done: false });
+        saveCustomTodos(arr);
+        inp.value = "";
+        renderCustomTodos();
+        updateTodoCount();
+      });
+    }
+    renderUnifiedDaily();
+    renderCustomTodos();
+    updateTodoCount();
+  })();
+
+  // === EDITABLE MONTHLY CALENDAR (sohee_calendar_v2 — prize + life + custom editable/deletable) ===
+  const CAL_KEY_V2 = "sohee_calendar_v2";
+  const CAL_KEY_V1 = "sohee_calendar_v1";
+  const SEED_CAL_EVENTS = {
+    "2026-12-28": ["[마감] 오늘클립 챌린지 4주차 (23:59)"],
+    "2026-12-29": ["[당첨발표] 대한어머니회 · 문체부 · 성남시 · 만화영상진흥원 (유력)"],
+    "2026-12-30": ["[반납] 지샘터 도서관 책 3권 마감", "[면접] ㈜넥스트빌더 1차 결과 예정", "[당첨발표] 신용보증재단 · 서울교통공사 · 씨울프 · 건설근로자"],
+    "2026-12-31": ["[당첨발표] 경기문화재단 소통채널 (GS25 2,000원 300명)"],
+    "2027-01-04": ["[당첨발표] 인천 도시재생 · 통일플러스 · 국립박물관문화재단 (전원 발송)"]
   };
-  let calYear = 2026, calMonth = 11; // 0-indexed: 11 = Dec
+  let calYear = 2026, calMonth = 11;
   let calSelected = "2026-12-28";
+  let calEditMode = false;
+
   function fmtDateKey(y, m, d) {
     return `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
   }
   function loadCalMap() {
     try {
-      const raw = localStorage.getItem(CAL_KEY);
-      const obj = raw ? JSON.parse(raw) : {};
-      return obj && typeof obj === "object" ? obj : {};
+      const raw = localStorage.getItem(CAL_KEY_V2);
+      if (raw) {
+        const obj = JSON.parse(raw);
+        if (obj && typeof obj === "object") return obj;
+      }
+      // First-time migration: merge SEED + any v1 custom events
+      const merged = {};
+      Object.keys(SEED_CAL_EVENTS).forEach(k => { merged[k] = SEED_CAL_EVENTS[k].slice(); });
+      const raw1 = localStorage.getItem(CAL_KEY_V1);
+      if (raw1) {
+        const v1 = JSON.parse(raw1);
+        if (v1 && typeof v1 === "object") {
+          Object.keys(v1).forEach(k => {
+            if (!Array.isArray(v1[k])) return;
+            merged[k] = (merged[k] || []).concat(v1[k]);
+          });
+        }
+      }
+      localStorage.setItem(CAL_KEY_V2, JSON.stringify(merged));
+      return merged;
     } catch { return {}; }
   }
   function saveCalMap(obj) {
-    try { localStorage.setItem(CAL_KEY, JSON.stringify(obj)); } catch {}
+    try { localStorage.setItem(CAL_KEY_V2, JSON.stringify(obj)); } catch {}
   }
   function renderCalDay() {
     const head = document.getElementById("cal-day-head");
@@ -1216,41 +1389,58 @@
     const [yy, mm, dd] = calSelected.split("-");
     head.textContent = `${Number(mm)}월 ${Number(dd)}일 일정`;
     const map = loadCalMap();
-    const mine = Array.isArray(map[calSelected]) ? map[calSelected] : [];
-    const autos = AUTO_CAL_EVENTS[calSelected] || [];
+    const list = Array.isArray(map[calSelected]) ? map[calSelected] : [];
     host.innerHTML = "";
-    if (!autos.length && !mine.length) {
+    if (!list.length) {
       const emp = document.createElement("div");
       emp.style.cssText = "font-size:12px;color:#8F5A72;padding:4px 2px;";
       emp.textContent = "등록된 일정이 없어요.";
       host.appendChild(emp);
       return;
     }
-    autos.forEach(txt => {
-      const r = document.createElement("div");
-      r.className = "cal-ev-row";
-      r.innerHTML = "<span>🩷 " + txt + "</span>";
-      host.appendChild(r);
-    });
-    mine.forEach((txt, idx) => {
+    list.forEach((txt, idx) => {
       const r = document.createElement("div");
       r.className = "cal-ev-row";
       const sp = document.createElement("span");
-      sp.textContent = "📌 " + txt;
-      const del = document.createElement("button");
-      del.className = "cal-ev-del";
-      del.type = "button";
-      del.textContent = "삭제";
-      del.addEventListener("click", () => {
-        const m = loadCalMap();
-        const a = Array.isArray(m[calSelected]) ? m[calSelected] : [];
-        a.splice(idx, 1);
-        m[calSelected] = a;
-        saveCalMap(m);
-        renderCalendar();
-      });
+      sp.style.flex = "1";
+      sp.style.minWidth = "0";
+      sp.textContent = txt.startsWith("[") ? "🩷 " + txt : "📌 " + txt;
       r.appendChild(sp);
-      r.appendChild(del);
+      if (calEditMode) {
+        const acts = document.createElement("span");
+        acts.className = "cal-ev-acts";
+        const ed = document.createElement("button");
+        ed.className = "cal-ev-act";
+        ed.type = "button";
+        ed.textContent = "수정";
+        ed.addEventListener("click", () => {
+          const nextTxt = prompt("일정 내용 수정", txt);
+          if (nextTxt === null) return;
+          const clean = nextTxt.trim();
+          if (!clean) return;
+          const m = loadCalMap();
+          const a = Array.isArray(m[calSelected]) ? m[calSelected] : [];
+          a[idx] = clean;
+          m[calSelected] = a;
+          saveCalMap(m);
+          renderCalendar();
+        });
+        const del = document.createElement("button");
+        del.className = "cal-ev-act del";
+        del.type = "button";
+        del.textContent = "삭제";
+        del.addEventListener("click", () => {
+          const m = loadCalMap();
+          const a = Array.isArray(m[calSelected]) ? m[calSelected] : [];
+          a.splice(idx, 1);
+          m[calSelected] = a;
+          saveCalMap(m);
+          renderCalendar();
+        });
+        acts.appendChild(ed);
+        acts.appendChild(del);
+        r.appendChild(acts);
+      }
       host.appendChild(r);
     });
   }
@@ -1287,11 +1477,11 @@
       cell.appendChild(num);
       const dots = document.createElement("div");
       dots.className = "cal-dots";
-      if ((AUTO_CAL_EVENTS[key]||[]).length) {
-        const dt = document.createElement("span"); dt.className = "cal-dot"; dots.appendChild(dt);
-      }
-      if ((map[key]||[]).length) {
-        const dt = document.createElement("span"); dt.className = "cal-dot mine"; dots.appendChild(dt);
+      const arr = Array.isArray(map[key]) ? map[key] : [];
+      if (arr.length) {
+        const dt = document.createElement("span");
+        dt.className = "cal-dot";
+        dots.appendChild(dt);
       }
       cell.appendChild(dots);
       cell.addEventListener("click", () => { calSelected = key; renderCalendar(); });
@@ -1304,8 +1494,15 @@
     const next = document.getElementById("cal-next");
     const form = document.getElementById("cal-add-form");
     const inp = document.getElementById("cal-add-input");
+    const editBtn = document.getElementById("cal-edit-btn");
     if (prev) prev.addEventListener("click", () => { calMonth--; if (calMonth<0){calMonth=11;calYear--;} renderCalendar(); });
     if (next) next.addEventListener("click", () => { calMonth++; if (calMonth>11){calMonth=0;calYear++;} renderCalendar(); });
+    if (editBtn) editBtn.addEventListener("click", () => {
+      calEditMode = !calEditMode;
+      editBtn.textContent = calEditMode ? "완료" : "편집";
+      editBtn.classList.toggle("on", calEditMode);
+      renderCalDay();
+    });
     if (form && inp) {
       form.addEventListener("submit", (e) => {
         e.preventDefault();
@@ -1320,25 +1517,6 @@
       });
     }
     renderCalendar();
-  })();
-
-
-  // === AUTO-APPLY CUSTOM PROFILE (sohee_profile_v1) ===
-  (function applyCustomProfile() {
-    try {
-      const raw = localStorage.getItem("sohee_profile_v1");
-      if (!raw) return;
-      const p = JSON.parse(raw);
-      if (p.photo) {
-        document.querySelectorAll(".cy-photo").forEach(el => { el.src = p.photo; });
-      }
-      if (p.miniroom) {
-        document.querySelectorAll(".cy-miniroom-img").forEach(el => { el.src = p.miniroom; });
-      }
-      if (p.bio && String(p.bio).trim()) {
-        document.querySelectorAll(".cy-bio strong").forEach(el => { el.textContent = p.bio; });
-      }
-    } catch {}
   })();
 
 </script>
