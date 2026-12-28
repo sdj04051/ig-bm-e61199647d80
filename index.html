@@ -596,6 +596,9 @@
     border-radius: 12px;
   }
 
+  .card-fold-bar.open {
+    border-bottom: 1px solid var(--line);
+  }
   .edit-bar {
     display: flex;
     flex-wrap: wrap;
@@ -11917,7 +11920,7 @@ function render() {
     const card = document.createElement("article");
     card.className = "card" + (noteKind ? " cat-" + noteKind : "");
     const hasCheckedPlace = places.some((_, i) => isPlaceDone(item.id, i));
-    const isExpanded = !!q || !!openCardById[item.id] || (activeCat === "방문완료" && hasCheckedPlace);
+    const isExpanded = !editMode && (!!q || !!openCardById[item.id] || (activeCat === "방문완료" && hasCheckedPlace));
     const isGroupedCourse = places.length >= 4 && places.some(p => p.group);
 
     let bodyHtml = "";
@@ -12005,12 +12008,12 @@ function render() {
           <p class="summary${isExpanded ? "" : " clamped"}">${item.summary}</p>
         </div>
       </div>
-      ${isExpanded ? bodyHtml : ""}
-      <button class="card-fold-bar${isExpanded ? " open" : ""}" type="button" data-fold="${item.id}" aria-expanded="${isExpanded}">
+      ${editBarHtml}
+      ${editMode ? "" : `<button class="card-fold-bar${isExpanded ? " open" : ""}" type="button" data-fold="${item.id}" aria-expanded="${isExpanded}">
         <span>${foldLabel}</span>
         <span class="card-fold-icon" aria-hidden="true">▾</span>
-      </button>
-      ${editBarHtml}
+      </button>`}
+      ${isExpanded ? bodyHtml : ""}
     `;
 
     const foldBtn = card.querySelector(".card-fold-bar");
