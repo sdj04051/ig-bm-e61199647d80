@@ -796,6 +796,11 @@
     text-decoration: none; cursor: pointer;
   }
   .job-btn.pinned { background: #E682A9; border-color: #C95E89; color: #FFFFFF; }
+  .job-btn.st-planned { background: #E682A9; border-color: #C95E89; color: #FFFFFF; }
+  .job-btn.st-applied { background: #2D6CB4; border-color: #245791; color: #FFFFFF; }
+  .job-btn.st-review { background: #F5C26B; border-color: #D49A3A; color: #4A3210; }
+  .job-btn.st-skip { background: #CFC7CB; border-color: #B0A5AA; color: #4A3D43; }
+  .job-card.is-skip { opacity: 0.6; }
   .job-note {
     font-size: 11.5px; color: #8F5A72; background: #FDF1F6;
     border: 1px dashed #E3A7C1; border-radius: 8px; padding: 7px 9px; margin-bottom: 10px; line-height: 1.4;
@@ -1577,33 +1582,40 @@
       defaultSaved: false
     }
   ];
-  const PIN_KEY = "sohee_job_pins_v1";
-  function loadPins() {
+  const STATUS_KEY = "sohee_job_status_v1";
+  function loadStatuses() {
     try {
-      const raw = localStorage.getItem(PIN_KEY);
+      const raw = localStorage.getItem(STATUS_KEY);
       if (raw) {
         const obj = JSON.parse(raw);
         if (obj && typeof obj === "object") return obj;
       }
     } catch {}
-    const init = {};
-    ALL_JOBS.forEach(j => { init[j.id] = !!j.defaultSaved; });
-    return init;
+    return {};
   }
-  function savePins(obj) {
-    try { localStorage.setItem(PIN_KEY, JSON.stringify(obj)); } catch {}
+  function saveStatuses(obj) {
+    try { localStorage.setItem(STATUS_KEY, JSON.stringify(obj)); } catch {}
   }
-  function makeJobCard(j, isPinned, pins) {
+  function makeJobCard(j, isSavedSection) {
+    const statuses = loadStatuses();
+    const st = statuses[j.id] || "";
     const c = document.createElement("div");
-    c.className = "job-card";
+    c.className = "job-card" + (st === "skip" ? " is-skip" : "");
     const top = document.createElement("div");
     top.className = "job-top";
     const co = document.createElement("span");
     co.className = "job-co";
     co.textContent = j.co;
     const bd = document.createElement("span");
-    bd.className = "job-badge" + (j.status === "면접완료" || j.status === "지원완료" ? " applied" : (!isPinned ? " rec" : ""));
-    bd.textContent = isPinned ? (j.status === "추천" ? "북마크" : j.status) : j.src;
+    const statusLabelMap = {
+      planned: "지원예정",
+      applied: "지원완료",
+      review: "검토",
+      skip: "미지원"
+    };
+    const showLabel = statusLabelMap[st] || (isSavedSection ? (j.status === "추천" ? "북마크" : j.status) : j.src);
+    bd.className = "job-badge" + (st === "applied" || j.status === "면접완료" || j.status === "지원완료" ? " applied" : (!isSavedSection && !st ? " rec" : ""));
+    bd.textContent = showLabel;
     top.appendChild(co);
     top.appendChild(bd);
     c.appendChild(top);
@@ -1613,10 +1625,12 @@
     role.textContent = j.role;
     c.appendChild(role);
 
-    const meta = document.createElement("div");
-    meta.className = "job-meta";
-    meta.textContent = j.meta;
-    c.appendChild(meta);
+    if (j.meta) {
+      const meta = document.createElement("div");
+      meta.className = "job-meta";
+      meta.textContent = j.meta;
+      c.appendChild(meta);
+    }
 
     const acts = document.createElement("div");
     acts.className = "job-acts";
@@ -1629,17 +1643,47 @@
       a.textContent = "공고 보기";
       acts.appendChild(a);
     }
-    const pin = document.createElement("button");
-    pin.className = "job-btn" + (isPinned ? " pinned" : "");
-    pin.type = "button";
-    pin.textContent = isPinned ? "북마크됨 ★" : "북마크 ☆";
-    pin.addEventListener("click", () => {
-      const p = loadPins();
-      p[j.id] = !p[j.id];
-      savePins(p);
-      renderJobs();
-    });
-    acts.appendChild(pin);
+
+    if (!isSavedSection) {
+      const bPlan = document.createElement("button");
+      bPlan.type = "button";
+      bPlan.className = "job-btn" + (st === "planned" ? " st-planned" : (st === "applied" ? " st-applied" : ""));
+      bPlan.textContent = st === "applied" ? "지원완료 ✓" : (st === "planned" ? "지원예정 ✓" : "지원예정");
+      bPlan.title = "지원예정 상태에서 다시 누르면 지원완료로 바뀌어요";
+      bPlan.addEventListener("click", () => {
+        const s = loadStatuses();
+        const cur = s[j.id] || "";
+        s[j.id] = (cur === "planned") ? "applied" : (cur === "applied" ? "planned" : "planned");
+        saveStatuses(s);
+        renderJobs();
+      });
+      acts.appendChild(bPlan);
+
+      const bRev = document.createElement("button");
+      bRev.type = "button";
+      bRev.className = "job-btn" + (st === "review" ? " st-review" : "");
+      bRev.textContent = st === "review" ? "검토 ✓" : "검토";
+      bRev.addEventListener("click", () => {
+        const s = loadStatuses();
+        s[j.id] = (s[j.id] === "review") ? "" : "review";
+        saveStatuses(s);
+        renderJobs();
+      });
+      acts.appendChild(bRev);
+
+      const bSkip = document.createElement("button");
+      bSkip.type = "button";
+      bSkip.className = "job-btn" + (st === "skip" ? " st-skip" : "");
+      bSkip.textContent = st === "skip" ? "미지원 ✓" : "미지원";
+      bSkip.addEventListener("click", () => {
+        const s = loadStatuses();
+        s[j.id] = (s[j.id] === "skip") ? "" : "skip";
+        saveStatuses(s);
+        renderJobs();
+      });
+      acts.appendChild(bSkip);
+    }
+
     c.appendChild(acts);
     return c;
   }
@@ -1649,14 +1693,12 @@
     const sCnt = document.getElementById("job-saved-cnt");
     const rCnt = document.getElementById("job-rec-cnt");
     if (!savedHost || !recHost) return;
-    const pins = loadPins();
     savedHost.innerHTML = "";
     recHost.innerHTML = "";
     let sc = 0, rc = 0;
     ALL_JOBS.forEach(j => {
-      const pinned = !!pins[j.id];
-      if (pinned) { savedHost.appendChild(makeJobCard(j, true, pins)); sc++; }
-      else { recHost.appendChild(makeJobCard(j, false, pins)); rc++; }
+      if (j.defaultSaved) { savedHost.appendChild(makeJobCard(j, true)); sc++; }
+      else { recHost.appendChild(makeJobCard(j, false)); rc++; }
     });
     if (sCnt) sCnt.textContent = `${sc}건`;
     if (rCnt) rCnt.textContent = `${rc}건`;
