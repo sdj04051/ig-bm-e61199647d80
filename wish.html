@@ -2453,6 +2453,17 @@
     }
   }
 
+
+  /* === SWAP wish.html: 편집 · + 상품 추가 ABOVE 카테고리 === */
+  .wish-top-btns {
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 0 10px 0 !important;
+    width: 100% !important;
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 <script src="./sync.js?v=20261228v3"></script>
@@ -2543,6 +2554,7 @@
             </div>
             
             
+            <div class="wish-top-btns"><button class="wish-mode-btn" id="wish-edit-toggle" type="button">편집</button><button class="wish-open-modal-btn" id="wish-open-add" type="button">+ 상품 추가</button></div>
             <div class="wish-filters" id="wish-filters">
               <button class="wish-chip active" data-cat="전체" type="button">전체</button>
               <button class="wish-chip" data-cat="패션" type="button">패션</button>
@@ -2550,7 +2562,7 @@
               <button class="wish-chip" data-cat="리빙" type="button">리빙</button>
               <button class="wish-chip" data-cat="기타" type="button">기타</button>
               <button class="wish-chip" data-cat="구매완료" type="button">구매완료</button>
-              <div class="wish-top-btns"><button class="wish-mode-btn" id="wish-edit-toggle" type="button">편집</button><button class="wish-open-modal-btn" id="wish-open-add" type="button">+ 상품 추가</button></div>
+              
             </div>
             <div class="wish-grid" id="wish-list"></div>
           </section>
