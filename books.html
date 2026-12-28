@@ -3083,7 +3083,7 @@
     document.getElementById("bk-status").value = book ? (book.status || "reading") : "reading";
     document.getElementById("bk-date").value = book ? (book.date || fmtToday()) : (presetDate || fmtToday());
     document.getElementById("bk-rating").value = book && book.rating ? String(book.rating) : "0";
-    const _rawSrc = b.source || (b.color && !String(b.color).startsWith("#") ? b.color : "도서관"); document.getElementById("bk-color").value = /도서관/.test(_rawSrc) ? "도서관" : /온라인|알라딘|교보|예스|밀리/.test(_rawSrc) ? "온라인 서점" : /오프라인/.test(_rawSrc) ? "오프라인 서점" : "기타";
+    const _rawSrc = (book && (book.source || (book.color && !String(book.color).startsWith("#") ? book.color : ""))) || "도서관"; document.getElementById("bk-color").value = /도서관/.test(_rawSrc) ? "도서관" : /온라인|알라딘|교보|예스|밀리/.test(_rawSrc) ? "온라인 서점" : /오프라인/.test(_rawSrc) ? "오프라인 서점" : "기타";
     document.getElementById("bk-memo").value = book ? (book.memo || "") : "";
     modalCover = book ? (book.cover || "") : "";
     updateModalPreview(document.getElementById("bk-title").value, document.getElementById("bk-color").value);
