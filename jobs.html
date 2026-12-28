@@ -1085,6 +1085,8 @@
     margin-bottom: 4px;
   }
   .job-co { font-weight: 700; font-size: 13.5px; color: #2D1B24; }
+  .job-title-link { color: inherit; text-decoration: none; border-bottom: 1px dotted #C98AA4; }
+  .job-title-link:hover { color: #BA4A77; border-bottom-color: #BA4A77; }
   .job-badge {
     font-size: 11px;
     font-weight: 700;
@@ -1524,30 +1526,30 @@
     {
       id: "bxplant",
       co: "㈜비엑스플랜트",
-      src: "추천",
+      src: "잡코리아",
       role: "[AC 사업팀] 액셀러레이팅 연구원",
       meta: "",
-      url: "",
+      url: "https://www.jobkorea.co.kr/Recruit/GI_Read/50541678",
       status: "추천",
       defaultSaved: false
     },
     {
       id: "eostudio",
       co: "㈜이오스튜디오(EO)",
-      src: "추천",
+      src: "잡코리아",
       role: "[EO] 액셀러레이팅 매니저",
       meta: "",
-      url: "",
+      url: "https://www.jobkorea.co.kr/Recruit/GI_Read/50330134",
       status: "추천",
       defaultSaved: false
     },
     {
       id: "opennoll",
       co: "㈜오픈놀",
-      src: "추천",
+      src: "잡코리아",
       role: "엑셀러레이팅 프로그램 매니저",
       meta: "",
-      url: "",
+      url: "https://www.jobkorea.co.kr/Recruit/GI_Read/50431010",
       status: "추천",
       defaultSaved: false
     },
@@ -1564,20 +1566,20 @@
     {
       id: "prompttown",
       co: "㈜프롬프트타운",
-      src: "추천",
+      src: "잡코리아",
       role: "사업기획",
       meta: "",
-      url: "",
+      url: "https://www.jobkorea.co.kr/Recruit/GI_Read/50431309",
       status: "추천",
       defaultSaved: false
     },
     {
       id: "paytalab",
       co: "페이타랩(패스오더)",
-      src: "추천",
+      src: "원티드",
       role: "사업기획·운영",
       meta: "",
-      url: "",
+      url: "https://www.wanted.co.kr/wd/45634",
       status: "추천",
       defaultSaved: false
     }
@@ -1605,7 +1607,17 @@
     top.className = "job-top";
     const co = document.createElement("span");
     co.className = "job-co";
-    co.textContent = j.co;
+    if (j.url && !isSavedSection) {
+      const ca = document.createElement("a");
+      ca.className = "job-title-link";
+      ca.href = j.url;
+      ca.target = "_blank";
+      ca.rel = "noopener";
+      ca.textContent = j.co + " ↗";
+      co.appendChild(ca);
+    } else {
+      co.textContent = j.co;
+    }
     const bd = document.createElement("span");
     const statusLabelMap = {
       planned: "지원예정",
@@ -1622,7 +1634,17 @@
 
     const role = document.createElement("div");
     role.className = "job-role";
-    role.textContent = j.role;
+    if (j.url && !isSavedSection) {
+      const ra = document.createElement("a");
+      ra.className = "job-title-link";
+      ra.href = j.url;
+      ra.target = "_blank";
+      ra.rel = "noopener";
+      ra.textContent = j.role;
+      role.appendChild(ra);
+    } else {
+      role.textContent = j.role;
+    }
     c.appendChild(role);
 
     if (j.meta) {
@@ -1634,7 +1656,7 @@
 
     const acts = document.createElement("div");
     acts.className = "job-acts";
-    if (j.url) {
+    if (j.url && isSavedSection) {
       const a = document.createElement("a");
       a.className = "job-btn";
       a.href = j.url;
