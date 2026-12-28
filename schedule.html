@@ -753,6 +753,130 @@
   }
   @keyframes cySpin { to { transform: rotate(360deg); } }
 
+
+  /* === INTERACTIVE MONTHLY CALENDAR === */
+  .cal-box {
+    background: #FFFFFF;
+    border: 1.5px solid #E3A7C1;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 12px;
+  }
+  .cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .cal-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #BA4A77;
+  }
+  .cal-nav {
+    border: 1px solid #E3A7C1;
+    background: #FDF1F6;
+    color: #BA4A77;
+    border-radius: 6px;
+    width: 28px;
+    height: 26px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    text-align: center;
+  }
+  .cal-dow {
+    font-size: 11px;
+    color: #8F5A72;
+    font-weight: 700;
+    padding: 3px 0;
+  }
+  .cal-dow.sun { color: #D4587A; }
+  .cal-dow.sat { color: #5E89C9; }
+  .cal-cell {
+    min-height: 36px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    font-size: 12.5px;
+    color: var(--ink);
+    padding: 2px 0;
+  }
+  .cal-cell.empty { cursor: default; }
+  .cal-cell.today { background: #FDF1F6; font-weight: 700; color: #BA4A77; }
+  .cal-cell.selected { border-color: #C95E89; background: #FCEAF1; font-weight: 700; }
+  .cal-dots { display: flex; gap: 2px; height: 5px; }
+  .cal-dot { width: 5px; height: 5px; border-radius: 50%; background: #E682A9; }
+  .cal-dot.mine { background: #5E9AC9; }
+  .cal-day-panel {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #E3A7C1;
+  }
+  .cal-day-head {
+    font-size: 13px;
+    font-weight: 700;
+    color: #BA4A77;
+    margin-bottom: 6px;
+  }
+  .cal-add-form {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .cal-add-input {
+    flex: 1;
+    min-width: 0;
+    height: 34px;
+    border: 1.5px solid #E3A7C1;
+    border-radius: 8px;
+    padding: 0 9px;
+    font-size: 12.5px;
+    color: var(--ink);
+    outline: none;
+  }
+  .cal-add-btn {
+    height: 34px;
+    padding: 0 11px;
+    border: 1.5px solid #C95E89;
+    border-radius: 8px;
+    background: #E682A9;
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .cal-ev-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 6px;
+    border-radius: 6px;
+    background: #FDF7FA;
+    font-size: 12.5px;
+    margin-bottom: 4px;
+  }
+  .cal-ev-del {
+    border: 0;
+    background: transparent;
+    color: #B48A9D;
+    font-size: 11px;
+    cursor: pointer;
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
@@ -765,6 +889,7 @@
     <a class="cy-tab" href="./todo.html">투두</a>
     <a class="cy-tab" href="./jobs.html">공고</a>
     <a class="cy-tab active" href="./schedule.html">일정</a>
+    <a class="cy-tab" href="./wish.html">위시</a>
   </nav>
 
   <!-- Desktop right vertical folder tabs -->
@@ -774,6 +899,7 @@
     <a class="cy-tab" href="./todo.html">투두</a>
     <a class="cy-tab" href="./jobs.html">공고</a>
     <a class="cy-tab active" href="./schedule.html">일정</a>
+    <a class="cy-tab" href="./wish.html">위시</a>
   </nav>
 
   <div class="cy-outer">
@@ -826,6 +952,29 @@
 
         <!-- Right Main Content Sheet -->
         <main class="cy-right">
+          <section id="cal-sec" style="margin-bottom:14px;">
+            <div class="sec-head">
+              <h2>캘린더</h2>
+              <span class="sec-note">날짜 눌러서 일정 추가</span>
+            </div>
+            <div class="cal-box">
+              <div class="cal-head">
+                <button class="cal-nav" id="cal-prev" type="button" aria-label="이전 달">‹</button>
+                <span class="cal-title" id="cal-title">2026.12</span>
+                <button class="cal-nav" id="cal-next" type="button" aria-label="다음 달">›</button>
+              </div>
+              <div class="cal-grid" id="cal-grid"></div>
+              <div class="cal-day-panel">
+                <div class="cal-day-head" id="cal-day-head">12월 28일 일정</div>
+                <form class="cal-add-form" id="cal-add-form">
+                  <input class="cal-add-input" id="cal-add-input" type="text" placeholder="이 날짜에 일정 추가..." aria-label="일정 입력" autocomplete="off" />
+                  <button class="cal-add-btn" type="submit">추가</button>
+                </form>
+                <div id="cal-day-list"></div>
+              </div>
+            </div>
+          </section>
+
           <!-- Schedule & Prize Dates -->
           <section id="schedule">
             <div class="sec-head">
@@ -1033,6 +1182,143 @@
   renderTodos();
   renderTimeline();
   updateStats();
+
+  // === INTERACTIVE MONTHLY CALENDAR (localStorage: sohee_calendar_v1) ===
+  const CAL_KEY = "sohee_calendar_v1";
+  const AUTO_CAL_EVENTS = {
+    "2026-12-29": ["대한어머니회 · 문체부 · 성남시 발표 (유력)"],
+    "2026-12-30": ["지샘터 도서관 책 3권 반납 마감", "㈜넥스트빌더 1차 면접 결과 예정", "신용보증재단 · 서울교통공사 발표 (유력)"],
+    "2026-12-31": ["경기문화재단 소통채널 발표 (유력)"],
+    "2027-01-04": ["인천 도시재생 · 통일플러스 · 국립박물관문화재단 발표"]
+  };
+  let calYear = 2026, calMonth = 11; // 0-indexed: 11 = Dec
+  let calSelected = "2026-12-28";
+  function fmtDateKey(y, m, d) {
+    return `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+  }
+  function loadCalMap() {
+    try {
+      const raw = localStorage.getItem(CAL_KEY);
+      const obj = raw ? JSON.parse(raw) : {};
+      return obj && typeof obj === "object" ? obj : {};
+    } catch { return {}; }
+  }
+  function saveCalMap(obj) {
+    try { localStorage.setItem(CAL_KEY, JSON.stringify(obj)); } catch {}
+  }
+  function renderCalDay() {
+    const head = document.getElementById("cal-day-head");
+    const host = document.getElementById("cal-day-list");
+    if (!head || !host) return;
+    const [yy, mm, dd] = calSelected.split("-");
+    head.textContent = `${Number(mm)}월 ${Number(dd)}일 일정`;
+    const map = loadCalMap();
+    const mine = Array.isArray(map[calSelected]) ? map[calSelected] : [];
+    const autos = AUTO_CAL_EVENTS[calSelected] || [];
+    host.innerHTML = "";
+    if (!autos.length && !mine.length) {
+      const emp = document.createElement("div");
+      emp.style.cssText = "font-size:12px;color:#8F5A72;padding:4px 2px;";
+      emp.textContent = "등록된 일정이 없어요.";
+      host.appendChild(emp);
+      return;
+    }
+    autos.forEach(txt => {
+      const r = document.createElement("div");
+      r.className = "cal-ev-row";
+      r.innerHTML = "<span>🩷 " + txt + "</span>";
+      host.appendChild(r);
+    });
+    mine.forEach((txt, idx) => {
+      const r = document.createElement("div");
+      r.className = "cal-ev-row";
+      const sp = document.createElement("span");
+      sp.textContent = "📌 " + txt;
+      const del = document.createElement("button");
+      del.className = "cal-ev-del";
+      del.type = "button";
+      del.textContent = "삭제";
+      del.addEventListener("click", () => {
+        const m = loadCalMap();
+        const a = Array.isArray(m[calSelected]) ? m[calSelected] : [];
+        a.splice(idx, 1);
+        m[calSelected] = a;
+        saveCalMap(m);
+        renderCalendar();
+      });
+      r.appendChild(sp);
+      r.appendChild(del);
+      host.appendChild(r);
+    });
+  }
+  function renderCalendar() {
+    const title = document.getElementById("cal-title");
+    const grid = document.getElementById("cal-grid");
+    if (!title || !grid) return;
+    title.textContent = `${calYear}.${String(calMonth+1).padStart(2,"0")}`;
+    grid.innerHTML = "";
+    const dows = ["일","월","화","수","목","금","토"];
+    dows.forEach((w, i) => {
+      const el = document.createElement("div");
+      el.className = "cal-dow" + (i===0?" sun":i===6?" sat":"");
+      el.textContent = w;
+      grid.appendChild(el);
+    });
+    const firstDow = new Date(calYear, calMonth, 1).getDay();
+    const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+    const now = new Date();
+    const todayKey = fmtDateKey(now.getFullYear(), now.getMonth(), now.getDate());
+    const map = loadCalMap();
+    for (let i = 0; i < firstDow; i++) {
+      const e = document.createElement("div");
+      e.className = "cal-cell empty";
+      grid.appendChild(e);
+    }
+    for (let d = 1; d <= daysInMonth; d++) {
+      const key = fmtDateKey(calYear, calMonth, d);
+      const cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "cal-cell" + (key===todayKey?" today":"") + (key===calSelected?" selected":"");
+      const num = document.createElement("span");
+      num.textContent = d;
+      cell.appendChild(num);
+      const dots = document.createElement("div");
+      dots.className = "cal-dots";
+      if ((AUTO_CAL_EVENTS[key]||[]).length) {
+        const dt = document.createElement("span"); dt.className = "cal-dot"; dots.appendChild(dt);
+      }
+      if ((map[key]||[]).length) {
+        const dt = document.createElement("span"); dt.className = "cal-dot mine"; dots.appendChild(dt);
+      }
+      cell.appendChild(dots);
+      cell.addEventListener("click", () => { calSelected = key; renderCalendar(); });
+      grid.appendChild(cell);
+    }
+    renderCalDay();
+  }
+  (function initCal() {
+    const prev = document.getElementById("cal-prev");
+    const next = document.getElementById("cal-next");
+    const form = document.getElementById("cal-add-form");
+    const inp = document.getElementById("cal-add-input");
+    if (prev) prev.addEventListener("click", () => { calMonth--; if (calMonth<0){calMonth=11;calYear--;} renderCalendar(); });
+    if (next) next.addEventListener("click", () => { calMonth++; if (calMonth>11){calMonth=0;calYear++;} renderCalendar(); });
+    if (form && inp) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const txt = inp.value.trim();
+        if (!txt) return;
+        const m = loadCalMap();
+        if (!Array.isArray(m[calSelected])) m[calSelected] = [];
+        m[calSelected].push(txt);
+        saveCalMap(m);
+        inp.value = "";
+        renderCalendar();
+      });
+    }
+    renderCalendar();
+  })();
+
 </script>
 </body>
 </html>
