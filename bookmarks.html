@@ -696,7 +696,7 @@
 
   .hero h1 { font-size: clamp(18px, 5vw, 24px); white-space: nowrap; }
 
-  /* --- Cyworld cool-pink unified skin (single white sheet + thin dividers) --- */
+  /* --- Cyworld cool-pink unified skin (REAL #grid white sheet + seamless tabs + single thin divider) --- */
   :root {
     --ground: #F6DCE7;
     --ground-deep: #F0CBD9;
@@ -717,10 +717,11 @@
     background-size: 16px 16px !important;
   }
   .wrap {
+    max-width: 920px !important;
     background: #FBEBF1;
     border: 2px solid #E09BB8;
     border-radius: 14px;
-    padding: 10px;
+    padding: 12px;
     box-shadow: 0 4px 16px rgba(186, 74, 119, 0.14);
     gap: 0 !important;
   }
@@ -751,7 +752,7 @@
   .toolbar {
     background: transparent !important;
     border: 0 !important;
-    padding: 0 0 8px !important;
+    padding: 0 0 10px !important;
     margin: 0 !important;
     box-shadow: none !important;
   }
@@ -760,12 +761,12 @@
     border-radius: 8px !important;
     background: #FFFFFF !important;
   }
-  /* Folder tabs touching the single white sheet below */
+  /* Folder tabs seamlessly joined to top of the white #grid sheet */
   .tabs {
-    padding: 0 4px !important;
-    margin-bottom: -1px !important;
+    padding: 0 8px !important;
+    margin: 0 0 -1.5px 0 !important;
     position: relative;
-    z-index: 2;
+    z-index: 3;
     gap: 3px !important;
   }
   .tab {
@@ -774,6 +775,9 @@
     border-bottom: 1.5px solid #E09BB8 !important;
     background: #E682A9 !important;
     color: #FFFFFF !important;
+    padding: 0 12px !important;
+    min-height: 36px !important;
+    font-weight: 700 !important;
   }
   .tab.active {
     background: #FFFFFF !important;
@@ -781,14 +785,19 @@
     border-bottom-color: #FFFFFF !important;
     color: #BA4A77 !important;
   }
-  /* One clean white sheet holding all cards separated only by thin lines */
-  #list, .list {
+  /* ONE clean white sheet containing all cards, separated by crisp full-width thin dashed lines */
+  #grid, .grid {
+    display: flex !important;
+    flex-direction: column !important;
     background: #FFFFFF !important;
     border: 1.5px solid #E09BB8 !important;
     border-radius: 10px !important;
-    padding: 4px 12px !important;
+    padding: 6px 14px !important;
+    margin: 0 !important;
     gap: 0 !important;
     box-shadow: none !important;
+    position: relative;
+    z-index: 1;
   }
   .card {
     border: 0 !important;
@@ -796,14 +805,18 @@
     border-radius: 0 !important;
     background: transparent !important;
     box-shadow: none !important;
-    padding: 12px 0 !important;
+    padding: 12px 2px !important;
     margin: 0 !important;
+    gap: 6px !important;
   }
   .card:last-child {
     border-bottom: 0 !important;
   }
   .card-fold-bar {
     background: transparent !important;
+    border: 0 !important;
+    padding: 2px 0 0 !important;
+    margin: 0 !important;
   }
   .card-thumb {
     width: 72px !important;
