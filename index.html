@@ -689,6 +689,27 @@
   .filter-btn { min-height: 36px !important; padding: 0 12px !important; }
   .rec-job { padding: 14px 16px !important; border-radius: 12px !important; }
 
+
+  .cy-shortcut-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .sc-btn {
+    min-height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    padding: 0 14px !important;
+    text-align: left !important;
+  }
+  .sc-ico {
+    flex-shrink: 0 !important;
+    font-size: 16px !important;
+    line-height: 1 !important;
+  }
+
 </style>
 </head>
 <body>
@@ -748,11 +769,6 @@
 
             </div>
           </div>
-
-          <div class="cy-left-links">
-            <a class="cy-mini-btn solid" href="./bookmarks.html?v=14">🔖 북마크 (393)</a>
-            <a class="cy-mini-btn" href="./bookmarks.html?v=14#done">✅ 방문완료</a>
-          </div>
         </aside>
 
         <!-- Center spring rings (desktop) -->
@@ -800,11 +816,11 @@
               <h2>바로가기</h2>
               <span class="sec-note">위 탭에서도 바로 열려요</span>
             </div>
-            <div class="cy-left-links" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-              <a class="cy-mini-btn solid" href="./bookmarks.html?v=14" style="min-height:44px;">🔖 인스타 북마크</a>
-              <a class="cy-mini-btn" href="./todo.html" style="min-height:44px;">📝 투두리스트</a>
-              <a class="cy-mini-btn" href="./jobs.html" style="min-height:44px;">💼 추천 이직 공고</a>
-              <a class="cy-mini-btn" href="./schedule.html" style="min-height:44px;">📅 당첨발표일정</a>
+            <div class="cy-shortcut-grid">
+              <a class="cy-mini-btn solid sc-btn" href="./bookmarks.html?v=14"><span class="sc-ico">🔖</span><span>인스타 북마크</span></a>
+              <a class="cy-mini-btn sc-btn" href="./todo.html"><span class="sc-ico">📝</span><span>투두리스트</span></a>
+              <a class="cy-mini-btn sc-btn" href="./jobs.html"><span class="sc-ico">💼</span><span>추천 이직 공고</span></a>
+              <a class="cy-mini-btn sc-btn" href="./schedule.html"><span class="sc-ico">📅</span><span>당첨발표일정</span></a>
             </div>
           </section>
         </main>
