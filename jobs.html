@@ -1654,6 +1654,7 @@
       const st = statuses[j.id] || "";
       return !(st === "review" || st === "planned" || st === "applied");
     });
+    const undecidedRecCount = REC_JOBS.filter(j => !(statuses[j.id] || "")).length;
     const allBookmarks = promotedFromRec.concat(BOOKMARK_JOBS);
 
     if (appHost) {
@@ -1669,7 +1670,7 @@
     if (recHost) {
       recHost.innerHTML = "";
       remainingRec.forEach(j => recHost.appendChild(makeJobCard(j, "rec")));
-      if (rCnt) rCnt.textContent = `${remainingRec.length}건`;
+      if (rCnt) rCnt.textContent = `${undecidedRecCount}건`;
     }
   }
   renderJobs();

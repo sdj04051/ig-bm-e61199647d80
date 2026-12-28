@@ -1300,7 +1300,7 @@
                 </a>
                 <a class="news-item" href="./jobs.html">
                   <span class="cy-badge b-job">공고</span>
-                  <span>확인 안 한 공고 0건</span>
+                  <span id="news-job-txt">확인 안 한 공고 0건</span>
                 </a>
                 <a class="news-item" href="./jobs.html">
                   <span class="cy-badge b-contest">공모전</span>
@@ -1723,7 +1723,7 @@
     } catch {}
   })();
 
-  // === SYNC UPDATED NEWS COUNTS FROM sohee_review_cal_v1 ===
+  // === SYNC UPDATED NEWS COUNTS FROM sohee_review_cal_v1 & sohee_job_status_v1 ===
   (function syncNewsCounts() {
     try {
       const store = JSON.parse(localStorage.getItem("sohee_review_cal_v1") || "{}");
@@ -1736,6 +1736,12 @@
       const sEl = document.getElementById("news-survey-txt");
       if (cEl) cEl.textContent = `확인 안 한 공모전 ${contestLeft}건`;
       if (sEl) sEl.textContent = surveyLeft > 0 ? `직접(수기) 응모 ${surveyLeft}건 대기` : "직접(수기) 응모 0건";
+
+      const jobSt = JSON.parse(localStorage.getItem("sohee_job_status_v1") || "{}");
+      const REC_IDS = ["bxplant", "opennoll", "jk_50593595"];
+      const jobLeft = REC_IDS.filter(id => !(jobSt[id] || "")).length;
+      const jEl = document.getElementById("news-job-txt");
+      if (jEl) jEl.textContent = `확인 안 한 공고 ${jobLeft}건`;
     } catch {}
   })();
 
