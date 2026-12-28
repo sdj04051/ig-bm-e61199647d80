@@ -1300,11 +1300,11 @@
                 </a>
                 <a class="news-item" href="./jobs.html">
                   <span class="cy-badge b-contest">공모전</span>
-                  <span>확인 안 한 공모전 6건</span>
+                  <span id="news-contest-txt">확인 안 한 공모전 6건</span>
                 </a>
                 <a class="news-item" href="./jobs.html">
                   <span class="cy-badge b-survey">설문</span>
-                  <span>직접(수기) 응모 1건 대기</span>
+                  <span id="news-survey-txt">직접(수기) 응모 1건 대기</span>
                 </a>
                 <a class="news-item" href="./schedule.html">
                   <span class="cy-badge b-ev">캘린더</span>
@@ -1716,6 +1716,22 @@
       if (p.bio && String(p.bio).trim()) {
         document.querySelectorAll(".cy-bio strong").forEach(el => { el.textContent = p.bio; });
       }
+    } catch {}
+  })();
+
+  // === SYNC UPDATED NEWS COUNTS FROM sohee_review_cal_v1 ===
+  (function syncNewsCounts() {
+    try {
+      const store = JSON.parse(localStorage.getItem("sohee_review_cal_v1") || "{}");
+      const CONTEST_IDS = ["kamco_20261229", "moef_20261231", "kps_20261231", "chest_20270115", "dacon_20270104", "witty_20261231"];
+      const SURVEY_IDS = ["samchully_20261227"];
+      const getSt = (id) => (store[id] && store[id].status) || "new";
+      const contestLeft = CONTEST_IDS.filter(id => getSt(id) === "new").length;
+      const surveyLeft = SURVEY_IDS.filter(id => getSt(id) !== "deleted" && getSt(id) !== "done").length;
+      const cEl = document.getElementById("news-contest-txt");
+      const sEl = document.getElementById("news-survey-txt");
+      if (cEl) cEl.textContent = `확인 안 한 공모전 ${contestLeft}건`;
+      if (sEl) sEl.textContent = surveyLeft > 0 ? `직접(수기) 응모 ${surveyLeft}건 대기` : "직접(수기) 응모 0건";
     } catch {}
   })();
 
