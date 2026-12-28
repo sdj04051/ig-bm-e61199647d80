@@ -907,11 +907,16 @@
   .ci-del { border: 0; background: transparent; color: #B48A9D; font-size: 11px; cursor: pointer; padding: 2px 4px; flex-shrink: 0; }
   .cal-edit-btn {
     border: 1px solid #E3A7C1; background: #FFFFFF; color: #BA4A77;
-    border-radius: 6px; padding: 2px 8px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    border-radius: 8px; min-height: 34px; padding: 0 13px; font-size: 13px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; line-height: 1; cursor: pointer;
   }
   .cal-edit-btn.on { background: #E682A9; border-color: #C95E89; color: #FFFFFF; }
   .cal-ev-acts { display: inline-flex; gap: 6px; flex-shrink: 0; }
-  .cal-ev-act { border: 0; background: transparent; color: #BA4A77; font-size: 11px; font-weight: 700; cursor: pointer; padding: 0 2px; }
+  .cal-ev-act {
+    border: 1px solid #E3A7C1; background: #FFFFFF; color: #BA4A77;
+    border-radius: 8px; min-height: 34px; padding: 0 11px; font-size: 13px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; line-height: 1; cursor: pointer;
+  }
   .cal-ev-act.del { color: #C4526D; }
 
 
