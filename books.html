@@ -2066,6 +2066,39 @@
     }
   }
 
+
+  /* === FULL-COVER BOOKSHELF GRID (3/row mobile, 5/row PC, generous spacing) === */
+  .bk-shelf-row, .bk-shelf {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    align-items: end !important;
+    justify-items: stretch !important;
+    padding: 16px 14px 12px !important;
+  }
+  @media (min-width: 720px) {
+    .bk-shelf-row, .bk-shelf {
+      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+      gap: 20px !important;
+      padding: 20px 20px 14px !important;
+    }
+  }
+  .bk-spine {
+    width: 100% !important;
+    height: auto !important;
+    min-width: 0 !important;
+    aspect-ratio: 2 / 3 !important;
+    border-radius: 6px !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    box-shadow: 0 4px 10px rgba(84, 55, 70, 0.16) !important;
+  }
+  .bk-spine.has-cover {
+    background-size: cover !important;
+    background-position: center !important;
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 <script src="./sync.js?v=20261228v2"></script>
