@@ -2298,6 +2298,12 @@
     }
   }
 
+
+  /* === FIX EXPLICIT COLUMN ORDER: 1=THUMB | 2=BODY | 3=ACTIONS (ALL DEAD-CENTER) === */
+  .wish-card > .wish-thumb { grid-column: 1 !important; grid-row: 1 !important; }
+  .wish-card > .wish-body { grid-column: 2 !important; grid-row: 1 !important; }
+  .wish-card > .wish-actions { grid-column: 3 !important; grid-row: 1 !important; justify-self: end !important; }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 <script src="./sync.js?v=20261228v3"></script>
