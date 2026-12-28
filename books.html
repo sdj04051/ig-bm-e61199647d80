@@ -1438,6 +1438,30 @@
     box-shadow: 0 4px 10px rgba(186,74,119,0.16), inset 0 2px 3px rgba(255,255,255,0.55) !important;
   }
 
+
+  /* === PURE IMAGE SPINES (NO TEXT / NO DOT OVERLAY) === */
+  .bk-spine.has-cover .bk-spine-title,
+  .bk-spine.has-cover .bk-spine-dot {
+    display: none !important;
+  }
+  .bk-spine.has-cover {
+    padding: 0 !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    border-radius: 3px 3px 0 0 !important;
+    border-top: 2px solid rgba(255,255,255,0.85) !important;
+    box-shadow:
+      inset 5px 0 7px rgba(255,255,255,0.22),
+      inset -5px 0 8px rgba(0,0,0,0.28),
+      2px 0 5px rgba(45,27,36,0.16) !important;
+  }
+  .bk-spine.has-cover .bk-spine-ribbon {
+    top: 0 !important;
+    right: 6px !important;
+    width: 6px !important;
+    height: 15px !important;
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
