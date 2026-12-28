@@ -637,7 +637,7 @@
   <div class="cy-outer">
     <div class="cy-dashed">
       <div class="cy-head">
-        <div class="cy-counts">TODAY <b>134</b> &nbsp;|&nbsp; TOTAL <b>393</b></div>
+        <div class="cy-counts">TODAY <b id="cy-today">1</b> &nbsp;|&nbsp; TOTAL <b id="cy-total">1</b></div>
         <h1 class="cy-title">소희의 미니홈피</h1>
         <div class="cy-url">sdj04051.github.io/ig-bm-e61199647d80</div>
       </div>
@@ -647,7 +647,17 @@
         <aside class="cy-left">
           <div class="cy-today">
             <span class="cy-today-label">TODAY IS..</span>
-            <span class="cy-today-mood">🩷 설렘 · 정리중</span>
+            <select id="cy-mood-select" aria-label="오늘 기분 선택" style="border:0;background:transparent;color:var(--ink);font-size:11.5px;font-weight:700;font-family:var(--font);cursor:pointer;outline:none;">
+              <option value="🩷 행복">🩷 행복</option>
+              <option value="😊 설렘">😊 설렘</option>
+              <option value="🥰 기쁨">🥰 기쁨</option>
+              <option value="😌 평온">😌 평온</option>
+              <option value="🐱 딸기힐링">🐱 딸기힐링</option>
+              <option value="🔥 열일">🔥 열일</option>
+              <option value="🥱 피곤">🥱 피곤</option>
+              <option value="😢 우울">😢 우울</option>
+              <option value="😤 빡침">😤 빡침</option>
+            </select>
           </div>
 
           <div class="cy-profile-row">
@@ -907,6 +917,44 @@
       renderTimeline();
     });
   });
+
+
+  // --- TODAY IS.. 기분 저장 ---
+  const MOOD_KEY = "sohee_mood_v1";
+  const moodSel = document.getElementById("cy-mood-select");
+  if (moodSel) {
+    try {
+      const savedMood = localStorage.getItem(MOOD_KEY);
+      if (savedMood) moodSel.value = savedMood;
+    } catch {}
+    moodSel.addEventListener("change", () => {
+      try { localStorage.setItem(MOOD_KEY, moodSel.value); } catch {}
+    });
+  }
+
+  // --- TODAY / TOTAL 방문 카운트 (이 기기 기준 자동 집계) ---
+  (function updateVisitCounter() {
+    try {
+      const d = new Date();
+      const todayStr = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+      const lastDate = localStorage.getItem("sohee_visit_date") || "";
+      let todayCnt = parseInt(localStorage.getItem("sohee_visit_today") || "0", 10) || 0;
+      let totalCnt = parseInt(localStorage.getItem("sohee_visit_total") || "0", 10) || 0;
+      if (lastDate !== todayStr) {
+        todayCnt = 1;
+        localStorage.setItem("sohee_visit_date", todayStr);
+      } else {
+        todayCnt += 1;
+      }
+      totalCnt += 1;
+      localStorage.setItem("sohee_visit_today", String(todayCnt));
+      localStorage.setItem("sohee_visit_total", String(totalCnt));
+      const tEl = document.getElementById("cy-today");
+      const totEl = document.getElementById("cy-total");
+      if (tEl) tEl.textContent = String(todayCnt);
+      if (totEl) totEl.textContent = String(totalCnt);
+    } catch {}
+  })();
 
   renderDaily();
   renderTodos();
