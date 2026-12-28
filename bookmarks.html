@@ -2002,6 +2002,33 @@
     }
   }
 
+
+  /* === UNIFIED 방문완료 BUTTON DESIGN (MOBILE + PC) === */
+  .visit-btn, .bm-visit-btn, button.visited-toggle {
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 12px !important;
+    border-radius: 8px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    border: 1.5px solid #E8B5C9 !important;
+    background: #FFF7FA !important;
+    color: #BA4A77 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+  }
+  .visit-btn.visited, .visit-btn.active, .visit-btn.is-visited,
+  .bm-visit-btn.visited, button.visited-toggle.visited {
+    background: #E682A9 !important;
+    border-color: #E682A9 !important;
+    color: #FFFFFF !important;
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 <script src="./sync.js?v=20261228v3"></script>
@@ -18429,7 +18456,7 @@ function render() {
         <div class="meta">
           <div class="badges">
             <span class="cat${noteKind ? " cat-" + noteKind : ""}" data-cat="${cat}">${cat}</span>
-            ${noteKind ? "" : `<button class="save-btn${visited ? " done" : ""}" type="button" data-id="${item.id}">${visited ? "방문완료 ✓" : "방문 체크"}</button>`}
+            ${noteKind ? "" : `<button class="save-btn${visited ? " done" : ""}" type="button" data-id="${item.id}">${visited ? "방문완료 ✓" : "방문완료"}</button>`}
           </div>
           <h2 class="card-title">${item.title}</h2>
           <p class="summary${isExpanded ? "" : " clamped"}">${item.summary}</p>
