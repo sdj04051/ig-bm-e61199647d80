@@ -637,16 +637,13 @@
       <button class="tab" data-cat="레시피" type="button">레시피</button>
       <button class="tab" data-cat="밈" type="button">밈</button>
       <button class="tab" data-cat="유튜브 레퍼" type="button">유튜브 레퍼</button>
-      <button class="tab" data-cat="가봤음" type="button">가봤음</button>
+      <button class="tab" data-cat="방문완료" type="button">방문완료</button>
     </div>
   </section>
 
   <section class="grid" id="grid"></section>
 
-  <section class="more-bar">
-    <div style="font-size:13px;color:var(--ink-muted);">다음 저장 게시물도 사진·영업시간·지도 링크 달아서 계속 채울 수 있어요.</div>
-    <a class="more-btn" href="prompt:소희의 인스타 북마크에서 다음 저장 게시물 10~15개 더 정리해 주세요.">다음 묶음 더 정리해 줘</a>
-  </section>
+
 </div>
 
 <script>
@@ -11804,8 +11801,9 @@ function render() {
     if (isDeleted(item.id)) return false;
     const cat = getCat(item);
     const visited = isVisited(item.id);
-    if (activeCat === "가봤음" && !visited) return false;
-    if (activeCat !== "전체" && activeCat !== "가봤음" && cat !== activeCat) return false;
+    const hasCheckedPlace = Array.isArray(item.places) && item.places.some((_, i) => isPlaceDone(item.id, i));
+    if (activeCat === "방문완료" && !visited && !hasCheckedPlace) return false;
+    if (activeCat !== "전체" && activeCat !== "방문완료" && cat !== activeCat) return false;
     if (!q) return true;
     const hay = [
       item.title, item.summary, cat, item.src || "",
@@ -11857,6 +11855,7 @@ function render() {
       });
 
       const doneTotal = places.filter((_, i) => isPlaceDone(item.id, i)).length;
+      const onlyDoneMode = activeCat === "방문완료" && !q && !openGroupByCard[item.id] && doneTotal > 0;
       const selectedGroup = q ? "전체" : (openGroupByCard[item.id] || null);
 
       const chipsHtml = groupOrder.map(g =>
@@ -11864,7 +11863,12 @@ function render() {
       ).join("") + `<button class="gchip${selectedGroup === "전체" ? " active" : ""}" type="button" data-g="전체">전체 ${places.length}</button>`;
 
       let listHtml = "";
-      if (selectedGroup) {
+      if (onlyDoneMode) {
+        const matching = places
+          .map((p, idx) => ({ p, idx }))
+          .filter(({ idx }) => isPlaceDone(item.id, idx));
+        listHtml = `<div class="places">${matching.map(({ p, idx }) => makePlaceHtml(item, p, idx, true)).join("")}</div>`;
+      } else if (selectedGroup) {
         const matching = places
           .map((p, idx) => ({ p, idx }))
           .filter(({ p }) => {
@@ -11880,7 +11884,7 @@ function render() {
       bodyHtml = `
         <div class="course-bar">
           <div class="course-meta">
-            <span>총 ${places.length}곳 · 들름 ${doneTotal}/${places.length}</span>
+            <span>총 ${places.length}곳 · 방문완료 ${doneTotal}/${places.length}</span>
             ${selectedGroup && !q ? `<button class="gchip" type="button" data-g="__close__" style="min-height:30px;padding:0 9px;font-size:11.5px;">접기 ▴</button>` : ""}
           </div>
           <div class="group-chips">${chipsHtml}</div>
@@ -11915,7 +11919,7 @@ function render() {
         <div class="meta">
           <div class="badges">
             <span class="cat${noteKind ? " cat-" + noteKind : ""}">${cat}</span>
-            ${noteKind ? "" : `<button class="save-btn${visited ? " done" : ""}" type="button" data-id="${item.id}">${visited ? "가봤음 ✓" : "가볼 곳"}</button>`}
+            ${noteKind ? "" : `<button class="save-btn${visited ? " done" : ""}" type="button" data-id="${item.id}">${visited ? "방문완료 ✓" : "방문 체크"}</button>`}
           </div>
           <h2 class="card-title">${item.title}</h2>
           <p class="summary">${item.summary}</p>
