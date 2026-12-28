@@ -1039,6 +1039,78 @@
     }
   }
 
+
+  /* === FINAL POLISH: refresh placement, equal generous tabs (홈 min-width), smooth binder corners === */
+  .cy-url { padding-right: 30px !important; }
+  .cy-head .cy-refresh-btn {
+    position: absolute !important;
+    top: 50% !important;
+    right: 2px !important;
+    transform: translateY(-50%) !important;
+  }
+  .cy-outer {
+    border: 2px solid #E09BB8 !important;
+    box-sizing: border-box !important;
+  }
+  .cy-dashed {
+    border-radius: 8px !important;
+    border: 1.5px dashed #E3A7C1 !important;
+    box-sizing: border-box !important;
+  }
+  @media (max-width: 719px) {
+    .cy-tabs-mobile {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      align-items: flex-end !important;
+      gap: 3px !important;
+      padding: 0 10px 0 0 !important;
+      margin: 0 !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      -webkit-overflow-scrolling: touch !important;
+      scrollbar-width: none !important;
+      position: relative !important;
+      z-index: 2 !important;
+    }
+    .cy-tabs-mobile::-webkit-scrollbar { display: none !important; }
+    .cy-tabs-mobile .cy-tab,
+    .cy-tabs-mobile .cy-tab.active {
+      flex: 0 0 auto !important;
+      min-width: 54px !important;
+      height: 38px !important;
+      min-height: 38px !important;
+      padding: 0 12px !important;
+      margin: 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-sizing: border-box !important;
+      font-size: 13.5px !important;
+      font-weight: 700 !important;
+      line-height: 1 !important;
+      border-radius: 10px 10px 0 0 !important;
+      border-bottom: 0 !important;
+      white-space: nowrap !important;
+    }
+    .cy-tabs-mobile .cy-tab {
+      background: #E682A9 !important;
+      color: #FFFFFF !important;
+      border: 1.5px solid #C95E89 !important;
+      border-bottom: 0 !important;
+    }
+    .cy-tabs-mobile .cy-tab.active {
+      background: #FFFFFF !important;
+      color: #BA4A77 !important;
+      border: 1.5px solid #E09BB8 !important;
+      border-bottom: 0 !important;
+    }
+    .cy-outer {
+      border-radius: 0 10px 12px 12px !important;
+      border-top: 2px solid #E09BB8 !important;
+      margin-top: 0 !important;
+    }
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
