@@ -801,6 +801,10 @@
   .job-btn.st-review { background: #F5C26B; border-color: #D49A3A; color: #4A3210; }
   .job-btn.st-skip { background: #CFC7CB; border-color: #B0A5AA; color: #4A3D43; }
   .job-card.is-skip { opacity: 0.6; }
+  .src-tag { font-size: 10.5px; padding: 2px 6px; border-radius: 6px; font-weight: 700; white-space: nowrap; }
+  .src-tag.jk { background: #EBF3FF; color: #2661B5; border: 1px solid #C8DDFC; }
+  .src-tag.wt { background: #E8F7F2; color: #24785C; border: 1px solid #BCE5D6; }
+  .job-badges { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
   .job-note {
     font-size: 11.5px; color: #8F5A72; background: #FDF1F6;
     border: 1px dashed #E3A7C1; border-radius: 8px; padding: 7px 9px; margin-bottom: 10px; line-height: 1.4;
@@ -1229,16 +1233,25 @@
         <!-- Right Main Content Sheet -->
         <main class="cy-right">
           <section id="jobs-sec">
-            <div class="job-note">💡 잡코리아·원티드 실시간 스크랩은 로그인 영역이라 여기엔 지금까지 제가 기록한 <b>찜·지원 내역</b>과 <b>추천 공고</b>를 나눠 담아 뒀어요.</div>
+            <div class="job-note">💡 <b>2026-12-28 20:35 기준</b> 잡코리아·원티드 동기화 완료! 매일 저녁 8시 이직 루틴마다 자동 갱신돼요. (공개 페이지라 연봉·개인 결과 메모는 뺐어요.)</div>
 
-            <div class="sec-head" id="head-saved" style="cursor:pointer;">
-              <h2>북마크 · 지원한 채용</h2>
+            <div class="sec-head" id="head-applied" style="cursor:pointer;">
+              <h2>지원한 채용</h2>
               <div style="display:flex;align-items:center;gap:8px;">
-                <span class="sec-note" id="job-saved-cnt">0건</span>
-                <button class="job-fold-btn" id="fold-saved-btn" type="button">펼치기 ▾</button>
+                <span class="sec-note" id="job-applied-cnt">0건</span>
+                <button class="job-fold-btn" id="fold-applied-btn" type="button">펼치기 ▾</button>
               </div>
             </div>
-            <div id="jobs-saved-list" style="display:none;"></div>
+            <div id="jobs-applied-list" style="display:none;"></div>
+
+            <div class="sec-head" id="head-bm" style="margin-top:14px;cursor:pointer;">
+              <h2>북마크한 채용</h2>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="sec-note" id="job-bm-cnt">0건</span>
+                <button class="job-fold-btn" id="fold-bm-btn" type="button">펼치기 ▾</button>
+              </div>
+            </div>
+            <div id="jobs-bm-list" style="display:none;"></div>
 
             <div class="sec-head" id="head-rec" style="margin-top:14px;cursor:pointer;">
               <h2>추천 채용</h2>
@@ -1497,109 +1510,10 @@
   })();
 
 
-  // === JOBS DATA (verified from memory/topics/job-search/TOPIC.md) ===
-  const ALL_JOBS = [
-    {
-      id: "wanted_359562",
-      co: "알티엠",
-      src: "원티드",
-      role: "정부지원 사업 기획·운영",
-      meta: "",
-      url: "https://www.wanted.co.kr/wd/359562",
-      status: "찜완료",
-      defaultSaved: true
-    },
-    {
-      id: "nextbuilder",
-      co: "㈜넥스트빌더",
-      src: "잡코리아",
-      role: "예창패·초창패 컨설팅",
-      meta: "",
-      url: "",
-      status: "면접완료",
-      defaultSaved: true
-    },
-    {
-      id: "techfree",
-      co: "㈜테크프리",
-      src: "잡코리아",
-      role: "사업기획",
-      meta: "",
-      url: "",
-      status: "지원완료",
-      defaultSaved: true
-    },
-    {
-      id: "jk_50594441",
-      co: "브이젠㈜",
-      src: "잡코리아",
-      role: "[VPP/재생에너지] 사업개발·사업기획 경력직",
-      meta: "",
-      url: "https://www.jobkorea.co.kr/Recruit/GI_Read/50594441",
-      status: "추천",
-      defaultSaved: false
-    },
-    {
-      id: "bxplant",
-      co: "㈜비엑스플랜트",
-      src: "잡코리아",
-      role: "[AC 사업팀] 액셀러레이팅 연구원",
-      meta: "",
-      url: "https://www.jobkorea.co.kr/Recruit/GI_Read/50541678",
-      status: "추천",
-      defaultSaved: false
-    },
-    {
-      id: "eostudio",
-      co: "㈜이오스튜디오(EO)",
-      src: "잡코리아",
-      role: "[EO] 액셀러레이팅 매니저",
-      meta: "",
-      url: "https://www.jobkorea.co.kr/Recruit/GI_Read/50330134",
-      status: "추천",
-      defaultSaved: false
-    },
-    {
-      id: "opennoll",
-      co: "㈜오픈놀",
-      src: "잡코리아",
-      role: "엑셀러레이팅 프로그램 매니저",
-      meta: "",
-      url: "https://www.jobkorea.co.kr/Recruit/GI_Read/50431010",
-      status: "추천",
-      defaultSaved: false
-    },
-    {
-      id: "jk_50444395",
-      co: "패스트파이브",
-      src: "잡코리아",
-      role: "제휴·공간 운영",
-      meta: "",
-      url: "https://www.jobkorea.co.kr/Recruit/GI_Read/50444395",
-      status: "추천",
-      defaultSaved: false
-    },
-    {
-      id: "prompttown",
-      co: "㈜프롬프트타운",
-      src: "잡코리아",
-      role: "사업기획",
-      meta: "",
-      url: "https://www.jobkorea.co.kr/Recruit/GI_Read/50431309",
-      status: "추천",
-      defaultSaved: false
-    },
-    {
-      id: "paytalab",
-      co: "페이타랩(패스오더)",
-      src: "원티드",
-      role: "사업기획·운영",
-      meta: "",
-      url: "https://www.wanted.co.kr/wd/45634",
-      status: "추천",
-      defaultSaved: false
-    }
-  ];
+  // === JOBS DATA (synced 2026-12-28 20:35 from JobKorea & Wanted, read-only) ===
+  const APPLIED_JOBS = [{"id": "jk_50566490", "co": "㈜넥스트빌더", "src": "잡코리아", "role": "중소·스타트업 사업계획서·제안서 기획 담당자", "meta": "2026.12.20 지원 · 열람 · ~01/18", "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50566490", "status": "진행중"}, {"id": "jk_50512090", "co": "㈜테크프리", "src": "잡코리아", "role": "정부사업 및 일반사업 기획 담당자", "meta": "2026.12.20 지원 · 미열람 · ~01/09", "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50512090", "status": "진행중"}, {"id": "jk_50220497", "co": "㈜디피니트", "src": "잡코리아", "role": "정부지원사업 사업개발 매니저", "meta": "2026.10.26 지원 · 마감", "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50220497", "status": "마감"}, {"id": "jk_50093892", "co": "게임덱스", "src": "잡코리아", "role": "정부지원사업 & FGT 운영 담당자", "meta": "2026.10.15 지원 · 마감", "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50093892", "status": "마감"}, {"id": "jk_49921187", "co": "㈜진인프라", "src": "잡코리아", "role": "R&D 사업관리 및 사업기획", "meta": "2026.10.11 지원 · 마감", "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/49921187", "status": "마감"}, {"id": "jk_49673308", "co": "웨이센", "src": "잡코리아", "role": "AI MedTech 사업기획", "meta": "2026.07.31 지원 · 마감", "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/49673308", "status": "마감"}, {"id": "jk_49481834", "co": "빅웨이브로보틱스㈜", "src": "잡코리아", "role": "정부과제 Project Manager", "meta": "2026.07.08 지원 · 마감", "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/49481834", "status": "마감"}, {"id": "wt_391161", "co": "라이브데이터", "src": "원티드", "role": "AI 서비스 PMO(서비스 기획)", "meta": "2026.10.13 지원 · 종료", "url": "https://www.wanted.co.kr/wd/391161", "status": "종료"}, {"id": "wt_378729", "co": "에이아이트릭스(AITRICS)", "src": "원티드", "role": "정부과제매니저", "meta": "2026.08.25 지원 · 종료", "url": "https://www.wanted.co.kr/wd/378729", "status": "종료"}, {"id": "wt_169483", "co": "누비랩", "src": "원티드", "role": "주니어 정부지원사업 담당자", "meta": "2023.09.13 지원 · 종료", "url": "https://www.wanted.co.kr/wd/169483", "status": "종료"}];
+  const BOOKMARK_JOBS = [{"id": "bm_jk_50594441", "co": "브이젠㈜", "src": "잡코리아", "role": "[VPP/재생에너지] 사업개발·사업기획 경력직", "meta": "~01/24 · 즉시지원", "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50594441", "status": "북마크"}, {"id": "bm_jk_50330134", "co": "㈜이오스튜디오(EO)", "src": "잡코리아", "role": "[EO] 액셀러레이팅 매니저", "meta": "상시 · 홈페이지 지원", "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50330134", "status": "북마크"}, {"id": "bm_jk_50511902", "co": "㈜쓰리뷰", "src": "잡코리아", "role": "정부지원사업 운영 및 영업 지원", "meta": "상시 · 즉시지원", "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50511902", "status": "북마크"}, {"id": "bm_jk_50539170", "co": "윈게이트코리아", "src": "잡코리아", "role": "정부과제 기획·운영 PM", "meta": "~01/14 · 즉시지원", "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50539170", "status": "북마크"}, {"id": "bm_jk_50554460", "co": "고메드갤러리아㈜", "src": "잡코리아", "role": "제안서 기획 및 제작 경력사원", "meta": "~01/03 · 즉시지원", "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50554460", "status": "북마크"}, {"id": "bm_jk_50483068", "co": "㈜호남벤처스", "src": "잡코리아", "role": "벤처스튜디오 사업지원(사업기획·창업지원)", "meta": "~01/04 · 즉시지원", "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50483068", "status": "북마크"}, {"id": "bm_jk_50546578", "co": "㈜유피인터", "src": "잡코리아", "role": "B2G·정부지원사업 및 경영관리", "meta": "~01/31 · 즉시지원", "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50546578", "status": "북마크"}, {"id": "bm_jk_50458321", "co": "아이코닉무브먼트", "src": "잡코리아", "role": "사업기획 담당자", "meta": "상시 · 즉시지원", "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50458321", "status": "북마크"}, {"id": "bm_jk_50518504", "co": "㈜코그콤", "src": "잡코리아", "role": "정부지원사업 및 B2B 사업개발 매니저", "meta": "~01/10 · 즉시지원", "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50518504", "status": "북마크"}, {"id": "bm_jk_50322371", "co": "㈜하이스트컨설팅그룹 헤드헌팅", "src": "잡코리아", "role": "[중견 교육기업] B2G 정부지원사업 기획", "meta": "~01/05 · 즉시지원", "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50322371", "status": "북마크"}, {"id": "bm_jk_50467374", "co": "한국딥러닝㈜", "src": "잡코리아", "role": "정부R&D 과제 사업 기획/제안/운영", "meta": "~01/30 · 즉시지원", "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50467374", "status": "북마크"}, {"id": "bm_wt_333218", "co": "폿츠컴퍼니", "src": "원티드", "role": "[기술기반 스타트업] R&D 사업개발 매니저", "meta": "상시 · 성수", "url": "https://www.wanted.co.kr/wd/333218", "status": "북마크"}, {"id": "bm_wt_45634", "co": "페이타랩(패스오더)", "src": "원티드", "role": "지원사업 담당자_5년 이상", "meta": "상시 · 강남", "url": "https://www.wanted.co.kr/wd/45634", "status": "북마크"}, {"id": "bm_wt_403120", "co": "어드바이저로렌", "src": "원티드", "role": "사업개발 프로젝트 매니저 (BD/PM)", "meta": "상시 · 서초", "url": "https://www.wanted.co.kr/wd/403120", "status": "북마크"}, {"id": "bm_wt_403931", "co": "비욘드허니컴", "src": "원티드", "role": "정부 과제 Project Manager", "meta": "상시 · 강남", "url": "https://www.wanted.co.kr/wd/403931", "status": "북마크"}, {"id": "bm_wt_82139", "co": "보이저엑스(VoyagerX)", "src": "원티드", "role": "Product Designer", "meta": "상시 · 서초", "url": "https://www.wanted.co.kr/wd/82139", "status": "북마크"}];
+  const REC_JOBS = [{"id": "bxplant", "co": "㈜비엑스플랜트", "src": "잡코리아", "role": "[AC 사업팀] 액셀러레이팅 연구원", "meta": "~01/15 · 성수 31분 · 1면접", "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50541678", "status": "추천"}, {"id": "opennoll", "co": "㈜오픈놀", "src": "잡코리아", "role": "[기술투자본부] 엑셀러레이팅 프로그램 매니저", "meta": "상시 · 역삼 38분", "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50431010", "status": "추천"}, {"id": "jk_50593595", "co": "패스트파이브", "src": "잡코리아", "role": "사업기획·운영 매니저 (재공고)", "meta": "~01/23 · 즉시지원", "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50593595", "status": "추천"}];
   const STATUS_KEY = "sohee_job_status_v1";
   function loadStatuses() {
     try {
@@ -1614,16 +1528,17 @@
   function saveStatuses(obj) {
     try { localStorage.setItem(STATUS_KEY, JSON.stringify(obj)); } catch {}
   }
-  function makeJobCard(j, isSavedSection) {
+  function makeJobCard(j, section) {
     const statuses = loadStatuses();
     const st = statuses[j.id] || "";
     const c = document.createElement("div");
     c.className = "job-card" + (st === "skip" ? " is-skip" : "");
     const top = document.createElement("div");
     top.className = "job-top";
+
     const co = document.createElement("span");
     co.className = "job-co";
-    if (j.url && !isSavedSection) {
+    if (j.url) {
       const ca = document.createElement("a");
       ca.className = "job-title-link";
       ca.href = j.url;
@@ -1634,23 +1549,30 @@
     } else {
       co.textContent = j.co;
     }
-    const bd = document.createElement("span");
-    const statusLabelMap = {
-      planned: "지원예정",
-      applied: "지원완료",
-      review: "검토",
-      skip: "미지원"
-    };
-    const showLabel = statusLabelMap[st] || (isSavedSection ? (j.status === "추천" ? "북마크" : j.status) : j.src);
-    bd.className = "job-badge" + (st === "applied" || j.status === "면접완료" || j.status === "지원완료" ? " applied" : (!isSavedSection && !st ? " rec" : ""));
-    bd.textContent = showLabel;
+
+    const badges = document.createElement("span");
+    badges.className = "job-badges";
+    const srcTag = document.createElement("span");
+    srcTag.className = "src-tag " + (j.src === "원티드" ? "wt" : "jk");
+    srcTag.textContent = j.src;
+    badges.appendChild(srcTag);
+
+    const statusLabelMap = { planned: "지원예정", applied: "지원완료", review: "검토", skip: "미지원" };
+    const showStatus = (section === "rec" && statusLabelMap[st]) ? statusLabelMap[st] : (section === "applied" ? j.status : "");
+    if (showStatus) {
+      const bd = document.createElement("span");
+      bd.className = "job-badge" + (st === "applied" || j.status === "진행중" ? " applied" : "");
+      bd.textContent = showStatus;
+      badges.appendChild(bd);
+    }
+
     top.appendChild(co);
-    top.appendChild(bd);
+    top.appendChild(badges);
     c.appendChild(top);
 
     const role = document.createElement("div");
     role.className = "job-role";
-    if (j.url && !isSavedSection) {
+    if (j.url) {
       const ra = document.createElement("a");
       ra.className = "job-title-link";
       ra.href = j.url;
@@ -1670,19 +1592,10 @@
       c.appendChild(meta);
     }
 
-    const acts = document.createElement("div");
-    acts.className = "job-acts";
-    if (j.url && isSavedSection) {
-      const a = document.createElement("a");
-      a.className = "job-btn";
-      a.href = j.url;
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.textContent = "공고 보기";
-      acts.appendChild(a);
-    }
+    if (section === "rec" || section === "bm") {
+      const acts = document.createElement("div");
+      acts.className = "job-acts";
 
-    if (!isSavedSection) {
       const bPlan = document.createElement("button");
       bPlan.type = "button";
       bPlan.className = "job-btn" + (st === "planned" ? " st-planned" : (st === "applied" ? " st-applied" : ""));
@@ -1691,7 +1604,7 @@
       bPlan.addEventListener("click", () => {
         const s = loadStatuses();
         const cur = s[j.id] || "";
-        s[j.id] = (cur === "planned") ? "applied" : (cur === "applied" ? "planned" : "planned");
+        s[j.id] = (cur === "planned") ? "applied" : "planned";
         saveStatuses(s);
         renderJobs();
       });
@@ -1720,26 +1633,33 @@
         renderJobs();
       });
       acts.appendChild(bSkip);
-    }
 
-    c.appendChild(acts);
+      c.appendChild(acts);
+    }
     return c;
   }
   function renderJobs() {
-    const savedHost = document.getElementById("jobs-saved-list");
+    const appHost = document.getElementById("jobs-applied-list");
+    const bmHost = document.getElementById("jobs-bm-list");
     const recHost = document.getElementById("jobs-rec-list");
-    const sCnt = document.getElementById("job-saved-cnt");
+    const aCnt = document.getElementById("job-applied-cnt");
+    const bCnt = document.getElementById("job-bm-cnt");
     const rCnt = document.getElementById("job-rec-cnt");
-    if (!savedHost || !recHost) return;
-    savedHost.innerHTML = "";
-    recHost.innerHTML = "";
-    let sc = 0, rc = 0;
-    ALL_JOBS.forEach(j => {
-      if (j.defaultSaved) { savedHost.appendChild(makeJobCard(j, true)); sc++; }
-      else { recHost.appendChild(makeJobCard(j, false)); rc++; }
-    });
-    if (sCnt) sCnt.textContent = `${sc}건`;
-    if (rCnt) rCnt.textContent = `${rc}건`;
+    if (appHost) {
+      appHost.innerHTML = "";
+      APPLIED_JOBS.forEach(j => appHost.appendChild(makeJobCard(j, "applied")));
+      if (aCnt) aCnt.textContent = `${APPLIED_JOBS.length}건`;
+    }
+    if (bmHost) {
+      bmHost.innerHTML = "";
+      BOOKMARK_JOBS.forEach(j => bmHost.appendChild(makeJobCard(j, "bm")));
+      if (bCnt) bCnt.textContent = `${BOOKMARK_JOBS.length}건`;
+    }
+    if (recHost) {
+      recHost.innerHTML = "";
+      REC_JOBS.forEach(j => recHost.appendChild(makeJobCard(j, "rec")));
+      if (rCnt) rCnt.textContent = `${REC_JOBS.length}건`;
+    }
   }
   renderJobs();
 
@@ -1762,7 +1682,8 @@
         toggle();
       });
     }
-    bindFold("head-saved", "fold-saved-btn", "jobs-saved-list");
+    bindFold("head-applied", "fold-applied-btn", "jobs-applied-list");
+    bindFold("head-bm", "fold-bm-btn", "jobs-bm-list");
     bindFold("head-rec", "fold-rec-btn", "jobs-rec-list");
     bindFold("head-contest", "fold-contest-btn", "contest-list");
     bindFold("head-survey", "fold-survey-btn", "survey-list");
