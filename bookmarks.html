@@ -2150,6 +2150,87 @@
     }
   }
 
+
+  /* === EXACT MATCH TO IMG_5129 (schedule.html): TABS OUTSIDE PINK BINDER + PINK TOPBAR === */
+  .cy-shell-bm {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    width: 100% !important;
+    max-width: 920px !important;
+    margin: 0 auto !important;
+    position: relative !important;
+  }
+  @media (min-width: 720px) {
+    .cy-shell-bm { padding-right: 68px !important; }
+  }
+  .bm-outer-frame {
+    position: relative !important;
+    background: #FBEBF1 !important;
+    border: 2px solid #E09BB8 !important;
+    border-radius: 0 0 14px 14px !important;
+    padding: 10px !important;
+    box-shadow: 0 4px 16px rgba(186, 74, 119, 0.14) !important;
+    box-sizing: border-box !important;
+  }
+  @media (min-width: 720px) {
+    .bm-outer-frame {
+      border-radius: 14px !important;
+      padding: 12px !important;
+    }
+  }
+  .bm-topbar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    min-height: 36px !important;
+    padding: 0 42px 8px 4px !important;
+    box-sizing: border-box !important;
+  }
+  .bm-topbar-title {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: #BA4A77 !important;
+  }
+  .cy-shell-bm .wrap {
+    position: static !important;
+    background: #FFFFFF !important;
+    border: 1.5px solid #E09BB8 !important;
+    border-radius: 10px !important;
+    padding: 14px 12px 18px !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+  @media (min-width: 720px) {
+    .cy-shell-bm .wrap { padding: 16px 16px 20px !important; }
+  }
+  .cy-shell-bm .cy-refresh-btn {
+    position: absolute !important;
+    top: 46px !important;
+    right: 12px !important;
+    z-index: 10 !important;
+  }
+  @media (min-width: 720px) {
+    .cy-shell-bm .cy-refresh-btn {
+      top: 12px !important;
+      right: 84px !important;
+    }
+  }
+  /* Pull active tab cleanly onto pink binder top border just like IMG_5129 */
+  @media (max-width: 719px) {
+    .cy-shell-bm .cy-tabs-mobile {
+      margin-bottom: -2px !important;
+      position: relative !important;
+      z-index: 4 !important;
+    }
+    .cy-shell-bm .cy-tabs-mobile .cy-tab.active {
+      background: #FBEBF1 !important;
+      border-bottom: 2px solid #FBEBF1 !important;
+    }
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
@@ -2173,6 +2254,8 @@
     <a class="cy-tab" href="./wish.html?v=20261228clean">위시</a>
     <a class="cy-tab" href="./profile.html?v=20261228clean">프로필</a>
   </nav>
+<div class="bm-outer-frame">
+  <div class="bm-topbar"><span class="bm-topbar-title">북마크</span></div>
 <div class="wrap">
   <section class="hero">
     <div style="display:flex;align-items:center;justify-content:flex-end;width:100%;margin-bottom:2px;"><a class="home-back" href="./index.html?v=20261228clean">← 미니홈피</a><button class="cy-refresh-btn" type="button" aria-label="새로고침" onclick="this.classList.add('spin');const u=new URL(location.href);u.searchParams.set('r',Date.now());location.replace(u.toString());"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button></div>
@@ -16016,6 +16099,7 @@ render();
 })();
 
 </script>
+</div><!-- /.bm-outer-frame -->
 </div><!-- /.cy-shell-bm -->
 </body>
 </html>
