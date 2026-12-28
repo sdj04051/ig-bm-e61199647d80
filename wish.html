@@ -2035,6 +2035,69 @@
     justify-content: center !important;
   }
 
+
+  /* === SOHEE'S CLEAN MAGAZINE WISH LAYOUT === */
+  .wish-top-btns {
+    margin-left: auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+  .wish-mode-btn {
+    height: 34px !important;
+    padding: 0 12px !important;
+    border-radius: 8px !important;
+    border: 1.5px solid #E8B5C9 !important;
+    background: #FFF7FA !important;
+    color: #BA4A77 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    white-space: nowrap !important;
+  }
+  .wish-mode-btn.active {
+    background: #BA4A77 !important;
+    border-color: #BA4A77 !important;
+    color: #FFFFFF !important;
+  }
+  .wish-open-modal-btn { margin-left: 0 !important; }
+
+  .wish-card {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+  .wish-body {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-self: stretch !important;
+    gap: 4px !important;
+  }
+  .wish-actions {
+    margin-left: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+  /* Hide 편집 & 삭제 in default mode; show only when 상단 편집 toggle is active */
+  body:not(.wish-edit-mode) .wish-actions .wish-edit-btn,
+  body:not(.wish-edit-mode) .wish-actions .wish-del-btn {
+    display: none !important;
+  }
+  body.wish-edit-mode .wish-actions .wish-edit-btn,
+  body.wish-edit-mode .wish-actions .wish-del-btn {
+    display: inline-flex !important;
+  }
+  body.wish-edit-mode .wish-actions a.wish-link-btn,
+  body.wish-edit-mode .wish-actions a {
+    display: none !important;
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 <script src="./sync.js?v=20261228v3"></script>
@@ -2132,7 +2195,7 @@
               <button class="wish-chip" data-cat="리빙" type="button">리빙</button>
               <button class="wish-chip" data-cat="기타" type="button">기타</button>
               <button class="wish-chip" data-cat="구매완료" type="button">구매완료</button>
-              <button class="wish-open-modal-btn" id="wish-open-add" type="button">+ 상품 추가</button>
+              <div class="wish-top-btns"><button class="wish-mode-btn" id="wish-edit-toggle" type="button">편집</button><button class="wish-open-modal-btn" id="wish-open-add" type="button">+ 상품 추가</button></div>
             </div>
             <div class="wish-grid" id="wish-list"></div>
           </section>
@@ -2757,6 +2820,19 @@
     if (list) new MutationObserver(injectEditButtons).observe(list, { childList: true });
   });
 })();
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const tgl = document.getElementById("wish-edit-toggle");
+  if (!tgl) return;
+  tgl.addEventListener("click", () => {
+    const on = document.body.classList.toggle("wish-edit-mode");
+    tgl.classList.toggle("active", on);
+    tgl.textContent = on ? "완료" : "편집";
+  });
+});
 </script>
 
 </body>
