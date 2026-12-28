@@ -920,6 +920,39 @@
   .cy-body { display: block !important; grid-template-columns: 1fr !important; }
   .cy-right { width: 100% !important; max-width: 100% !important; }
 
+
+  /* === SUBPAGE CLEAN HEADER: back link + refresh only (hide TODAY|TOTAL/title/url) === */
+  .cy-head .cy-counts, .cy-head .cy-title, .cy-head .cy-url { display: none !important; }
+  .cy-tabs-mobile, .cy-tabs-desktop { display: none !important; }
+  .sub-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 0 6px;
+  }
+  .sub-back-link {
+    background: transparent;
+    border: 0;
+    color: #111111;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 2px 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .sub-page-title {
+    margin: 0 0 8px;
+    font-size: 19px;
+    font-weight: 700;
+    color: #1F1319;
+  }
+  .cy-head .cy-refresh-btn {
+    position: static !important;
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
@@ -948,7 +981,12 @@
   <div class="cy-outer">
     <div class="cy-dashed">
       <div class="cy-head">
-        <button class="cy-refresh-btn" type="button" aria-label="새로고침" onclick="this.classList.add('spin');const u=new URL(location.href);u.searchParams.set('r',Date.now());location.replace(u.toString());"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button>
+        <div class="sub-top-bar">
+          <a class="sub-back-link" href="./index.html">← 미니홈피</a>
+          <button class="cy-refresh-btn" type="button" aria-label="새로고침" onclick="this.classList.add('spin');const u=new URL(location.href);u.searchParams.set('r',Date.now());location.replace(u.toString());"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button>
+        </div>
+        <h1 class="sub-page-title">캘린더</h1>
+        
         <div class="cy-counts">TODAY <b id="cy-today">1</b> &nbsp;|&nbsp; TOTAL <b id="cy-total">1</b></div>
         <h1 class="cy-title">소희의 미니홈피 ꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</h1>
         <div class="cy-url">sdj04051.github.io/ig-bm-e61199647d80</div>
