@@ -1164,6 +1164,50 @@
     line-height: 1.2 !important;
   }
 
+
+  /* === HEADER: title + count inline, date-only sub, edit flush right === */
+  .hero-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+  .hero-title-group {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    min-width: 0 !important;
+  }
+  .hero-title-line {
+    display: flex !important;
+    align-items: baseline !important;
+    gap: 8px !important;
+    flex-wrap: nowrap !important;
+  }
+  .hero-title-line h1 {
+    margin: 0 !important;
+    white-space: nowrap !important;
+  }
+  .count-pill {
+    border: 0 !important;
+    background: transparent !important;
+    padding: 0 !important;
+    color: #8F5A72 !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+  }
+  .sub {
+    margin: 0 !important;
+    font-size: 13px !important;
+    color: #8F5A72 !important;
+  }
+  #edit-toggle {
+    flex-shrink: 0 !important;
+    margin-left: auto !important;
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
@@ -1172,14 +1216,14 @@
   <section class="hero">
     <a class="home-back" href="./index.html">← 미니홈피</a>
     <div class="hero-row">
-      <div>
-        <h1>소희의 인스타 북마크</h1>
-        <p class="sub">@xsh_berry 저장 게시물 정리 · 2026.12.27 (8건 추가)</p>
+      <div class="hero-title-group">
+        <div class="hero-title-line">
+          <h1>소희의 인스타 북마크</h1>
+          <span class="count-pill" id="count-pill">393건</span>
+        </div>
+        <p class="sub">2026.12.28 기준</p>
       </div>
-      <div class="hero-actions">
-        <button class="edit-btn" id="edit-toggle" type="button">편집</button>
-        <div class="count-pill" id="count-pill">10건</div>
-      </div>
+      <button class="edit-btn" id="edit-toggle" type="button">편집</button>
     </div>
     <div class="search-row">
       <div class="search-box">
