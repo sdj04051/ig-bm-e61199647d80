@@ -224,6 +224,30 @@
     padding-top: 6px;
   }
 
+  .cy-ddays {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 6px;
+  }
+  .cy-dday-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--pink-dark);
+    background: var(--soft);
+    border: 1px dashed var(--dash);
+    border-radius: 7px;
+    padding: 4px 8px;
+  }
+  .cy-dday-pill b {
+    color: #E04F82;
+    font-weight: 900;
+  }
+
   .cy-left-links {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -663,6 +687,11 @@
             <div class="cy-bio">
               <strong>소희의 미니홈피 ꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</strong>
               <div class="cy-bio-sub">소희 (♀) · @xsh_berry<br />업데이트 2026.12.28</div>
+              <div class="cy-ddays">
+                <div class="cy-dday-pill"><span>🩷 도그</span><b id="dday-love">D+866</b></div>
+                <div class="cy-dday-pill"><span>🐱 딸기</span><b id="dday-cat">D+1943</b></div>
+              </div>
+
             </div>
           </div>
 
@@ -749,7 +778,19 @@
         const next = !getSaved(item.key);
         setSaved(item.key, next);
         btn.classList.toggle("done", next);
-        updateStats();
+      
+  // --- 기념일 / 딸기 생일 자동 디데이 (당일=1일차 기준) ---
+  (function updateDDays() {
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const calc = (y, m, d) => Math.floor((today - new Date(y, m - 1, d)) / 86400000) + 1;
+    const loveEl = document.getElementById("dday-love");
+    const catEl = document.getElementById("dday-cat");
+    if (loveEl) loveEl.textContent = "D+" + calc(2024, 8, 15);
+    if (catEl) catEl.textContent = "D+" + calc(2021, 9, 3);
+  })();
+
+  updateStats();
       });
       host.appendChild(btn);
     });
