@@ -2098,6 +2098,79 @@
     display: none !important;
   }
 
+
+  /* === PERFECT VERTICAL CENTER + ONLY 상품 보기 IN DEFAULT MODE === */
+  .wish-card {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 14px !important;
+    padding: 12px 14px !important;
+  }
+  .wish-card .wish-thumb, .wish-card img {
+    margin: 0 !important;
+    align-self: center !important;
+    flex-shrink: 0 !important;
+  }
+  .wish-card .wish-body, .wish-card .wish-info {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    align-self: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 4px !important;
+  }
+  .wish-card .wish-title, .wish-card .wish-price, .wish-card .wish-meta {
+    margin: 0 !important;
+    line-height: 1.35 !important;
+  }
+  .wish-card .wish-actions {
+    margin: 0 0 0 auto !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    align-self: center !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+  /* DEFAULT MODE: hide EVERY button (삭제, 편집, etc.) — show ONLY <a> 상품 보기! */
+  body:not(.wish-edit-mode) .wish-card .wish-actions button,
+  body:not(.wish-edit-mode) .wish-card .wish-del-btn,
+  body:not(.wish-edit-mode) .wish-card .wish-edit-btn {
+    display: none !important;
+  }
+  body:not(.wish-edit-mode) .wish-card .wish-actions a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 34px !important;
+    padding: 0 12px !important;
+    margin: 0 !important;
+    border-radius: 8px !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+  }
+  /* EDIT MODE: show 편집 + 삭제, hide 상품 보기 */
+  body.wish-edit-mode .wish-card .wish-actions button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 34px !important;
+    padding: 0 12px !important;
+    margin: 0 !important;
+    border-radius: 8px !important;
+  }
+  body.wish-edit-mode .wish-card .wish-actions a {
+    display: none !important;
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 <script src="./sync.js?v=20261228v3"></script>
