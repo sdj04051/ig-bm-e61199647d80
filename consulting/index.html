@@ -214,9 +214,8 @@
       padding: 26px; box-shadow: var(--shadow); transition: 0.16s ease;
     }
     .proj-card:hover { border-color: var(--blue-line); transform: translateY(-2px); }
-    .proj-card h3 { font-size: 18.5px; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.015em; }
-    .proj-card .sub { font-size: 14px; color: var(--muted); margin-bottom: 14px; min-height: 42px; }
-    .proj-meta { font-size: 13.5px; color: var(--ink-2); display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px; }
+    .proj-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.015em; }
+    .proj-meta { font-size: 13.5px; color: var(--ink-2); display: flex; flex-direction: column; gap: 5px; margin-bottom: 16px; }
     .proj-meta b { color: var(--blue-deep); }
     .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip {
@@ -227,6 +226,19 @@
     .chip.mint { background: #E9F8F2; color: #1E7E5B; }
     .chip.lav { background: #F2EEFF; color: #6445B8; }
     .chip.pink { background: #FFF0F5; color: #C24D78; }
+
+    /* Capabilities pills from resume */
+    .cap-row {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px;
+    }
+    .cap-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 15px; border-radius: 12px;
+      background: #fff; border: 1px solid var(--blue-line);
+      font-size: 14px; font-weight: 700; color: var(--ink-2);
+      box-shadow: 0 4px 12px rgba(74,123,247,0.05);
+    }
+    .cap-pill::before { content: "·"; color: var(--blue); font-weight: 800; font-size: 18px; line-height: 1; }
 
     /* Strengths / Achievement cards */
     .card {
@@ -443,8 +455,8 @@
     </div>
     <div class="metric">
       <div class="n">1위</div>
-      <div class="l">글로벌 피칭 대회 우승</div>
-      <div class="s">스타트업월드컵 베트남 본선 (영문 IR)</div>
+      <div class="l">국제 스타트업 대회 우승</div>
+      <div class="s">해외 본선 1위 (영문 피칭 IR)</div>
     </div>
   </div>
 </section>
@@ -453,11 +465,10 @@
   <div class="container">
     <div class="sec-eyebrow">TRACK RECORD</div>
     <h2 class="sec-title">실제로 수행한 주요 정부지원사업 유형</h2>
-    <p class="sec-desc">보안상 소속 기업명과 세부 기관 정보는 비공개로 정리했습니다. 소규모 단독 과제부터 대형 컨소시엄까지 전 과정을 경험했습니다.</p>
+    <p class="sec-desc">보안상 소속 기업명과 세부 과제 내용은 비공개로 정리했습니다. 소규모 단독 과제부터 대형 컨소시엄까지 기획·협약·운영·보고 전 과정을 수행했습니다.</p>
     <div class="grid-3">
       <div class="proj-card">
         <h3>글로벌 ODA 컨소시엄</h3>
-        <div class="sub">해외 지속가능 기술 모델 구축 및 현지 실증</div>
         <div class="proj-meta">
           <span>유형 · <b>ODA | 컨소시엄</b></span>
           <span>규모 · <b>약 7억 원</b> (2024~2026)</span>
@@ -470,8 +481,7 @@
       </div>
 
       <div class="proj-card">
-        <h3>KOICA CTS SEED 2</h3>
-        <div class="sub">현지 중소농 기술혁신 및 솔루션 전환 지원</div>
+        <h3>해외 ODA 지원사업</h3>
         <div class="proj-meta">
           <span>유형 · <b>ODA | 컨소시엄</b></span>
           <span>규모 · <b>5억 원</b> (2025~2027)</span>
@@ -479,13 +489,23 @@
         <div class="tag-row">
           <span class="chip mint">과제운영</span>
           <span class="chip blue">성과관리</span>
-          <span class="chip pink">격월보고서</span>
+          <span class="chip pink">정기보고</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <h3>상생형 혁신도약사업</h3>
+        <div class="proj-meta">
+          <span>유형 · <b>R&amp;D | 대형 컨소시엄</b></span>
+          <span>규모 · <b>65억 원</b> (2026~2028)</span>
+        </div>
+        <div class="tag-row">
+          <span class="chip pink">참여기업 수행</span>
         </div>
       </div>
 
       <div class="proj-card">
         <h3>네트워크형 기술개발 R&amp;BD</h3>
-        <div class="sub">AR 연계 판별 솔루션 기술개발·사업화</div>
         <div class="proj-meta">
           <span>유형 · <b>R&amp;D | 컨소시엄</b></span>
           <span>규모 · <b>7.5억 원</b> (2021~2023)</span>
@@ -497,23 +517,22 @@
       </div>
 
       <div class="proj-card">
-        <h3>상생형 혁신도약사업</h3>
-        <div class="sub">AI · 디지털트윈 기반 통합 플랫폼 구축</div>
+        <h3>민관협력 오픈이노베이션</h3>
         <div class="proj-meta">
-          <span>유형 · <b>R&amp;D | 대형 컨소시엄</b></span>
-          <span>규모 · <b>65억 원</b> (2026~2028)</span>
+          <span>유형 · <b>사업화 | 대기업 협업</b></span>
+          <span>규모 · <b>약 1억 원</b> (2023~2024)</span>
         </div>
         <div class="tag-row">
-          <span class="chip pink">참여기업 수행</span>
+          <span class="chip blue">성과평가 1위</span>
+          <span class="chip lav">장관상</span>
         </div>
       </div>
 
       <div class="proj-card">
-        <h3>AI 바우처 지원사업</h3>
-        <div class="sub">수요기업 AI 통합 관제 솔루션 도입 과제</div>
+        <h3>정부 바우처 지원사업</h3>
         <div class="proj-meta">
           <span>유형 · <b>바우처 | 컨소시엄</b></span>
-          <span>규모 · <b>2.37억 원</b> (2026)</span>
+          <span>규모 · <b>약 2.4억 원</b> (2026)</span>
         </div>
         <div class="tag-row">
           <span class="chip lav">사업신청</span>
@@ -523,18 +542,48 @@
       </div>
 
       <div class="proj-card">
+        <h3>혁신분야 창업패키지</h3>
+        <div class="proj-meta">
+          <span>유형 · <b>사업화 | 단독</b></span>
+          <span>규모 · <b>2억 원</b> (2023)</span>
+        </div>
+        <div class="tag-row">
+          <span class="chip lav">사업신청</span>
+          <span class="chip mint">과제운영</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
         <h3>디딤돌 글로벌 R&amp;D</h3>
-        <div class="sub">해외 모듈형 기술 실증 · 최종평가 ‘우수’</div>
         <div class="proj-meta">
           <span>유형 · <b>R&amp;D | 단독</b></span>
           <span>규모 · <b>1.6억 원</b> (2024~2025)</span>
         </div>
         <div class="tag-row">
           <span class="chip lav">사업신청</span>
-          <span class="chip mint">과제운영</span>
           <span class="chip blue">최종평가 우수</span>
         </div>
       </div>
+
+      <div class="proj-card">
+        <h3>특허·디자인 융합 IP-R&amp;D</h3>
+        <div class="proj-meta">
+          <span>유형 · <b>IP-R&amp;D | 컨소시엄</b></span>
+          <span>규모 · <b>약 1.7억 원</b> (2024)</span>
+        </div>
+        <div class="tag-row">
+          <span class="chip lav">사업신청</span>
+          <span class="chip mint">과제운영</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cap-row">
+      <span class="cap-pill">사업계획서·발표자료 기획</span>
+      <span class="cap-pill">복수 과제 일정·KPI 관리</span>
+      <span class="cap-pill">사업비 편성·예산 구성계획</span>
+      <span class="cap-pill">기술사업화 문서화 (IR·제안서)</span>
+      <span class="cap-pill">기업·기관 협업 요구사항 조율</span>
     </div>
   </div>
 </section>
@@ -554,7 +603,7 @@
       <div class="card">
         <div class="card-num">02</div>
         <h3>발표평가·IR 피칭 실전 감각</h3>
-        <p>스타트업월드컵 in 베트남 본선 1위($10,000) 영문 피칭자료 기획·디자인을 포함해, 수많은 대표님 발표평가 준비를 옆에서 직접 지켜본 실전 시선을 담았습니다.</p>
+        <p>국제 스타트업 대회 본선 1위 영문 피칭자료 기획·디자인을 포함해, 수많은 대표님 발표평가 준비를 옆에서 직접 지켜본 실전 시선을 담았습니다.</p>
         <div class="quote">“발표장 분위기까지 고려한 서류 구조를 잡습니다.”</div>
       </div>
       <div class="card">
@@ -645,7 +694,7 @@
           <tr>
             <td class="item">발표평가·IR 시선</td>
             <td>별도 고가 옵션 추가</td>
-            <td class="me">글로벌 피칭 1위 영문 IR · 발표 동행 경험 반영</td>
+            <td class="me">국제대회 본선 1위 영문 IR · 발표 동행 경험 반영</td>
           </tr>
           <tr>
             <td class="item">간단 방향성 (60분)</td>
