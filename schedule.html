@@ -2552,7 +2552,12 @@
     "2026-12-29": ["[당첨발표] 대한어머니회 · 문체부 · 성남시 · 만화영상진흥원 (유력)"],
     "2026-12-30": ["[반납] 지샘터 도서관 책 3권 마감", "[면접] ㈜넥스트빌더 1차 결과 예정", "[당첨발표] 신용보증재단 · 서울교통공사 · 씨울프 · 건설근로자"],
     "2026-12-31": ["[당첨발표] 경기문화재단 소통채널 (GS25 2,000원 300명)"],
-    "2027-01-04": ["[당첨발표] 인천 도시재생 · 통일플러스 · 국립박물관문화재단 (전원 발송)"]
+    "2027-01-04": ["[당첨발표] 인천 도시재생 · 통일플러스 · 국립박물관문화재단 (전원 발송)"],
+    "2027-01-15": [
+      "[공모전 발표] 캠코 소상공인 특별채무조정 명칭 공모전 (1월 중 확인)",
+      "[공모전 발표] 한전KPS Interesting KPS 윤리·인권 아이디어 (1월 중 확인)",
+      "[공모전 발표] 재정경제부 양극화 완화 정책제안 공모 (1월 중 확인)"
+    ]
   };
   let calYear = 2026, calMonth = 11;
   let calSelected = "2026-12-28";
@@ -2567,6 +2572,11 @@
     try {
       const rv = JSON.parse(localStorage.getItem("sohee_review_cal_v1") || "{}");
       Object.values(rv).forEach(entry => {
+        if (entry && entry.status === "submitted" && entry.resultDate && entry.title) {
+          const rLabel = "[공모전 발표] " + entry.title;
+          if (!Array.isArray(out[entry.resultDate])) out[entry.resultDate] = [];
+          if (!out[entry.resultDate].includes(rLabel)) out[entry.resultDate].push(rLabel);
+        }
         if (entry && entry.status === "reviewing" && entry.due && entry.title) {
           const label = "[" + (entry.type || "공모전") + "] " + entry.title + " 마감";
           if (!Array.isArray(out[entry.due])) out[entry.due] = [];
