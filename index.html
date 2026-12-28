@@ -531,6 +531,48 @@
     background: var(--berry);
     color: #fff;
   }
+  .summary.clamped {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-fold-bar {
+    width: 100%;
+    border: 0;
+    border-top: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink-muted);
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    font-weight: 600;
+    min-height: 38px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+  .card-fold-bar.open {
+    color: var(--berry-dark);
+    background: var(--berry-soft);
+  }
+  .card-fold-icon {
+    font-size: 13px;
+    line-height: 1;
+    transition: transform 0.15s ease;
+  }
+  .card-fold-bar.open .card-fold-icon {
+    transform: rotate(180deg);
+  }
+
+  .card-top.compact .thumb {
+    width: 72px;
+    height: 96px;
+    border-radius: 12px;
+  }
+
   .edit-bar {
     display: flex;
     flex-wrap: wrap;
@@ -11699,7 +11741,8 @@ let activeCat = "전체";
 let query = "";
 let editMode = false;
 let pendingDeleteId = null;
-const openGroupByCard = {}; // id -> group name or "전체" or null (collapsed)
+const openGroupByCard = {};
+const openCardById = {}; // id -> true when card details expanded // id -> group name or "전체" or null (collapsed)
 const ALL_CATS = ["코스", "맛집", "뷰티", "쇼핑", "포토", "놀거리", "레시피", "밈", "유튜브 레퍼"];
 
 function isVisited(id) {
@@ -11840,6 +11883,8 @@ function render() {
     const places = Array.isArray(item.places) ? item.places : [];
     const card = document.createElement("article");
     card.className = "card" + (noteKind ? " cat-" + noteKind : "");
+    const hasCheckedPlace = places.some((_, i) => isPlaceDone(item.id, i));
+    const isExpanded = !!q || !!openCardById[item.id] || (activeCat === "방문완료" && hasCheckedPlace);
     const isGroupedCourse = places.length >= 4 && places.some(p => p.group);
 
     let bodyHtml = "";
@@ -11913,8 +11958,10 @@ function render() {
       </div>
     ` : "";
 
+    const foldCount = places.length > 0 ? ` (${places.length}곳)` : "";
+    const foldLabel = isExpanded ? `접기` : `상세 보기${foldCount}`;
     card.innerHTML = `
-      <div class="card-top">
+      <div class="card-top${isExpanded ? "" : " compact"}">
         <img class="thumb" src="${item.thumb}" alt="${item.title}" />
         <div class="meta">
           <div class="badges">
@@ -11922,13 +11969,22 @@ function render() {
             ${noteKind ? "" : `<button class="save-btn${visited ? " done" : ""}" type="button" data-id="${item.id}">${visited ? "방문완료 ✓" : "방문 체크"}</button>`}
           </div>
           <h2 class="card-title">${item.title}</h2>
-          <p class="summary">${item.summary}</p>
+          <p class="summary${isExpanded ? "" : " clamped"}">${item.summary}</p>
         </div>
       </div>
-      ${bodyHtml}
+      ${isExpanded ? bodyHtml : ""}
+      <button class="card-fold-bar${isExpanded ? " open" : ""}" type="button" data-fold="${item.id}" aria-expanded="${isExpanded}">
+        <span>${foldLabel}</span>
+        <span class="card-fold-icon" aria-hidden="true">▾</span>
+      </button>
       ${editBarHtml}
     `;
 
+    const foldBtn = card.querySelector(".card-fold-bar");
+    if (foldBtn) foldBtn.addEventListener("click", () => {
+      openCardById[item.id] = !openCardById[item.id];
+      render();
+    });
     const saveBtn = card.querySelector(".save-btn");
     if (saveBtn) saveBtn.addEventListener("click", () => toggleVisited(item.id));
     const catSelect = card.querySelector(".edit-cat-select");
