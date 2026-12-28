@@ -2613,13 +2613,9 @@
       <div>
         <label class="bk-label" for="bk-color">구매 · 대여처</label>
         <select class="bk-select" id="bk-color">
-          <option value="지샘터 도서관">지샘터 도서관</option>
-          <option value="역삼 도서관">역삼 도서관</option>
-          <option value="열린도서관">열린도서관</option>
-          <option value="알라딘">알라딘</option>
-          <option value="교보문고">교보문고</option>
-          <option value="예스24">예스24</option>
-          <option value="밀리의 서재">밀리의 서재</option>
+          <option value="도서관">도서관</option>
+          <option value="온라인 서점">온라인 서점</option>
+          <option value="오프라인 서점">오프라인 서점</option>
           <option value="기타">기타</option>
         </select>
       </div>
@@ -2957,7 +2953,7 @@
     document.getElementById("bk-status").value = book ? (book.status || "reading") : "reading";
     document.getElementById("bk-date").value = book ? (book.date || fmtToday()) : (presetDate || fmtToday());
     document.getElementById("bk-rating").value = book && book.rating ? String(book.rating) : "0";
-    document.getElementById("bk-color").value = b.source || (b.color && !String(b.color).startsWith("#") ? b.color : "지샘터 도서관");
+    const _rawSrc = b.source || (b.color && !String(b.color).startsWith("#") ? b.color : "도서관"); document.getElementById("bk-color").value = /도서관/.test(_rawSrc) ? "도서관" : /온라인|알라딘|교보|예스|밀리/.test(_rawSrc) ? "온라인 서점" : /오프라인/.test(_rawSrc) ? "오프라인 서점" : "기타";
     document.getElementById("bk-memo").value = book ? (book.memo || "") : "";
     modalCover = book ? (book.cover || "") : "";
     updateModalPreview(document.getElementById("bk-title").value, document.getElementById("bk-color").value);
