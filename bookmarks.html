@@ -696,7 +696,7 @@
 
   .hero h1 { font-size: clamp(18px, 5vw, 24px); white-space: nowrap; }
 
-  /* --- Cyworld cool-pink unified skin --- */
+  /* --- Cyworld cool-pink unified skin (single white sheet + thin dividers) --- */
   :root {
     --ground: #F6DCE7;
     --ground-deep: #F0CBD9;
@@ -722,50 +722,99 @@
     border-radius: 14px;
     padding: 10px;
     box-shadow: 0 4px 16px rgba(186, 74, 119, 0.14);
-  }
-  .hero {
-    border: 1.5px dashed #E3A7C1 !important;
-    border-radius: 10px !important;
-    background: #FFFFFF !important;
-    box-shadow: none !important;
-  }
-  .hero h1 {
-    color: #BA4A77 !important;
-    font-size: clamp(18px, 5vw, 22px) !important;
-    white-space: nowrap !important;
-  }
-  .card {
-    border: 1.5px dashed #E3A7C1 !important;
-    border-radius: 10px !important;
-    background: #FFFFFF !important;
-    box-shadow: none !important;
+    gap: 0 !important;
   }
   .home-back {
     background: transparent !important;
     border: 0 !important;
     box-shadow: none !important;
     color: #111111 !important;
+    margin-bottom: 6px;
   }
-  .tab {
-    border-radius: 8px 8px 0 0 !important;
-    border-color: #E09BB8 !important;
+  .hero {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 2px 4px 10px !important;
+    margin: 0 !important;
   }
-  .tab.active {
-    background: #E0709C !important;
-    border-color: #BA4A77 !important;
-    color: #FFFFFF !important;
+  .hero h1 {
+    color: #BA4A77 !important;
+    font-size: clamp(18px, 5vw, 22px) !important;
+    white-space: nowrap !important;
   }
   .count-pill {
     background: #FDE5EE !important;
     color: #BA4A77 !important;
     border: 1px dashed #E09BB8 !important;
   }
-  .search, .sort-select {
-    border-color: #E09BB8 !important;
-    border-radius: 8px !important;
-    background: #FFF4F8 !important;
+  .toolbar {
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 0 8px !important;
+    margin: 0 !important;
+    box-shadow: none !important;
   }
-
+  .search, .sort-select {
+    border: 1.5px solid #E09BB8 !important;
+    border-radius: 8px !important;
+    background: #FFFFFF !important;
+  }
+  /* Folder tabs touching the single white sheet below */
+  .tabs {
+    padding: 0 4px !important;
+    margin-bottom: -1px !important;
+    position: relative;
+    z-index: 2;
+    gap: 3px !important;
+  }
+  .tab {
+    border-radius: 8px 8px 0 0 !important;
+    border: 1.5px solid #E09BB8 !important;
+    border-bottom: 1.5px solid #E09BB8 !important;
+    background: #E682A9 !important;
+    color: #FFFFFF !important;
+  }
+  .tab.active {
+    background: #FFFFFF !important;
+    border-color: #E09BB8 !important;
+    border-bottom-color: #FFFFFF !important;
+    color: #BA4A77 !important;
+  }
+  /* One clean white sheet holding all cards separated only by thin lines */
+  #list, .list {
+    background: #FFFFFF !important;
+    border: 1.5px solid #E09BB8 !important;
+    border-radius: 10px !important;
+    padding: 4px 12px !important;
+    gap: 0 !important;
+    box-shadow: none !important;
+  }
+  .card {
+    border: 0 !important;
+    border-bottom: 1px dashed #E8BFD0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 12px 0 !important;
+    margin: 0 !important;
+  }
+  .card:last-child {
+    border-bottom: 0 !important;
+  }
+  .card-fold-bar {
+    background: transparent !important;
+  }
+  .card-thumb {
+    width: 72px !important;
+    height: 96px !important;
+    flex-shrink: 0 !important;
+  }
+  .edit-bar {
+    background: #FFF4F8 !important;
+    border: 1px dashed #E3A7C1 !important;
+    border-radius: 8px !important;
+  }
 </style>
 </head>
 <body>
