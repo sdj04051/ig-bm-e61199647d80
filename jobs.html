@@ -1100,6 +1100,31 @@
     border-bottom: 1px solid #E682A9;
   }
 
+
+  .ms-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px 0;
+    border-top: 1px dashed #F0C4D6;
+  }
+  .ms-row:first-child { border-top: 0; padding-top: 2px; }
+  .ms-txt { font-size: 12.5px; color: #3D2330; line-height: 1.4; }
+  .ms-row.done .ms-txt { text-decoration: line-through; color: #A6758A; }
+  .ms-btns { display: flex; gap: 6px; }
+  .ms-btn {
+    border: 1px solid #E6B3C8;
+    background: #FFFFFF;
+    color: #BA4A77;
+    font-size: 11.5px;
+    font-weight: 700;
+    border-radius: 6px;
+    padding: 3px 9px;
+    cursor: pointer;
+  }
+  .ms-btn.done-btn { background: #FCE4EE; border-color: #E682A9; }
+  .ms-btn.del-btn { color: #8A6A78; border-color: #E0D0D7; }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
@@ -1247,10 +1272,10 @@
                 <div class="job-top"><span class="job-co">다가오는 유력 당첨 발표</span><span class="job-badge">예정</span></div>
                 <div class="job-role">12/29 다이소 5,000원 · 12/30 네이버페이 1만 · 12/31 GS25 2,000원 · 1/4 메가커피</div>
               </div>
-              <div class="job-card" style="background:#FFF8FA;border:1px dashed #E682A9;">
-                <div class="job-top"><span class="job-co">직접(수기) 응모 필요한 건</span><span class="job-badge">1건</span></div>
-                <div class="job-role">• 삼천리그룹 설문 — AI 응답 금지 문구로 자동 응모 보류 (구글 로그인/직접 제출 필요)</div>
-                <div class="job-role" style="margin-top:4px;color:#9A6E82;">앞으로 구글 로그인·본인 인증·AI 금지 문구가 있는 설문은 이 박스에 자동으로 모아 둘게요!</div>
+              <div class="job-card" id="manual-survey-card" style="background:#FFF8FA;border:1px dashed #E682A9;">
+                <div class="job-top"><span class="job-co">직접(수기) 응모 필요한 건</span><span class="job-badge" id="manual-cnt-badge">0건</span></div>
+                <div id="manual-survey-list"></div>
+                <div class="job-role" style="margin-top:6px;color:#9A6E82;font-size:11.5px;">구글 로그인·본인 인증·AI 금지 문구가 있는 설문은 여기에 모아 두고, 제출하거나 패스하면 바로 정리돼요!</div>
               </div>
             </div>
 
@@ -1683,6 +1708,68 @@
     bindFold("head-contest", "fold-contest-btn", "contest-list");
     bindFold("head-survey", "fold-survey-btn", "survey-list");
 
+  })();
+
+
+  // === INTERACTIVE MANUAL SURVEY REVIEW BOX (제출완료 / 삭제) ===
+  (function initManualSurveys() {
+    const KEY = "sohee_manual_surveys_v1";
+    const DEFAULTS = [
+      { id: "samchully_20261227", title: "삼천리그룹 설문", reason: "AI 응답 금지 문구로 자동 응모 보류 (직접 제출 필요)" }
+    ];
+    let state = {};
+    try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch {}
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
+
+    function render() {
+      const listEl = document.getElementById("manual-survey-list");
+      const badge = document.getElementById("manual-cnt-badge");
+      if (!listEl || !badge) return;
+      const visible = DEFAULTS.filter(it => state[it.id] !== "deleted");
+      const pending = visible.filter(it => state[it.id] !== "done").length;
+      badge.textContent = pending + "건";
+      listEl.innerHTML = "";
+      if (!visible.length) {
+        const em = document.createElement("div");
+        em.className = "job-role";
+        em.style.padding = "4px 0";
+        em.textContent = "직접 제출 필요한 건이 없어요 ♡";
+        listEl.appendChild(em);
+        return;
+      }
+      visible.forEach(it => {
+        const isDone = state[it.id] === "done";
+        const row = document.createElement("div");
+        row.className = "ms-row" + (isDone ? " done" : "");
+        const txt = document.createElement("div");
+        txt.className = "ms-txt";
+        txt.textContent = "• " + it.title + " — " + it.reason;
+        const btns = document.createElement("div");
+        btns.className = "ms-btns";
+        const bDone = document.createElement("button");
+        bDone.type = "button";
+        bDone.className = "ms-btn done-btn";
+        bDone.textContent = isDone ? "제출완료 ✓" : "제출완료";
+        bDone.addEventListener("click", () => {
+          state[it.id] = isDone ? "pending" : "done";
+          save(); render();
+        });
+        const bDel = document.createElement("button");
+        bDel.type = "button";
+        bDel.className = "ms-btn del-btn";
+        bDel.textContent = "삭제";
+        bDel.addEventListener("click", () => {
+          state[it.id] = "deleted";
+          save(); render();
+        });
+        btns.appendChild(bDone);
+        btns.appendChild(bDel);
+        row.appendChild(txt);
+        row.appendChild(btns);
+        listEl.appendChild(row);
+      });
+    }
+    render();
   })();
 
 </script>
