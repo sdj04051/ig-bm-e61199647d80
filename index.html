@@ -862,32 +862,6 @@
     });
   });
 
-  // Memo persistence
-  const noteEl = document.getElementById("sohee-note"); if (noteEl)
-  const noteStatus = document.getElementById("note-status");
-  try {
-    const existing = localStorage.getItem("sohee_memo");
-    if (existing !== null) noteEl.value = existing;
-  } catch {}
-
-  let memoTimer = null;
-  noteEl.addEventListener("input", () => {
-    noteStatus.textContent = "저장 중...";
-    clearTimeout(memoTimer);
-    memoTimer = setTimeout(() => {
-      try {
-        localStorage.setItem("sohee_memo", noteEl.value);
-        noteStatus.textContent = "저장됐어요";
-      } catch {
-        noteStatus.textContent = "";
-      }
-    }, 300);
-  });
-
-  renderChecklist("daily-list", DAILY_ITEMS);
-  
-  renderTimeline();
-  updateStats();
 
   // --- 투두리스트 (localStorage 자동 저장) ---
   const TODO_KEY = "sohee_todos_v1";
