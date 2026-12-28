@@ -1205,6 +1205,36 @@
     color: #F0B82C !important;
   }
 
+
+  /* === FULL HEART WRAP AROUND CALENDAR DATE NUMBER === */
+  .cal-cell {
+    position: relative !important;
+    min-height: 38px !important;
+  }
+  .cal-cell.has-ev,
+  .cal-cell.has-prize {
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 34px 32px !important;
+  }
+  .cal-cell.has-ev {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 34'%3E%3Cpath d='M18 31s-13-7.6-15.6-16.4C.6 8.4 4.8 3 10.6 3c3.2 0 5.9 1.8 7.4 4.5C19.5 4.8 22.2 3 25.4 3 31.2 3 35.4 8.4 33.6 14.6 31 23.4 18 31 18 31z' fill='%23FFD6E7' stroke='%23E682A9' stroke-width='1.6'/%3E%3C/svg%3E") !important;
+  }
+  .cal-cell.has-prize {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 34'%3E%3Cpath d='M18 31s-13-7.6-15.6-16.4C.6 8.4 4.8 3 10.6 3c3.2 0 5.9 1.8 7.4 4.5C19.5 4.8 22.2 3 25.4 3 31.2 3 35.4 8.4 33.6 14.6 31 23.4 18 31 18 31z' fill='%23FFF0A8' stroke='%23E8B426' stroke-width='1.6'/%3E%3C/svg%3E") !important;
+  }
+  .cal-cell.has-both {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 34'%3E%3Cpath d='M18 31s-13-7.6-15.6-16.4C.6 8.4 4.8 3 10.6 3c3.2 0 5.9 1.8 7.4 4.5C19.5 4.8 22.2 3 25.4 3 31.2 3 35.4 8.4 33.6 14.6 31 23.4 18 31 18 31z' fill='%23FFD6E7' stroke='%23E8B426' stroke-width='2'/%3E%3C/svg%3E") !important;
+  }
+  .cal-cell.has-ev .cal-num,
+  .cal-cell.has-prize .cal-num {
+    font-weight: 700 !important;
+    position: relative !important;
+    z-index: 1 !important;
+    padding-bottom: 2px !important;
+  }
+  .cal-cell .cal-dots { display: none !important; }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
@@ -1769,6 +1799,7 @@
       cell.type = "button";
       cell.className = "cal-cell" + (key===todayKey?" today":"") + (key===calSelected?" selected":"");
       const num = document.createElement("span");
+      num.className = "cal-num";
       num.textContent = d;
       cell.appendChild(num);
       const dots = document.createElement("div");
@@ -1776,6 +1807,13 @@
       const arr = Array.isArray(map[key]) ? map[key] : [];
       const hasPrize = arr.some(x => String(x).includes("당첨발표"));
       const hasOther = arr.some(x => !String(x).includes("당첨발표"));
+      if (hasOther && hasPrize) {
+        cell.classList.add("has-ev", "has-both");
+      } else if (hasPrize) {
+        cell.classList.add("has-prize");
+      } else if (hasOther) {
+        cell.classList.add("has-ev");
+      }
       if (hasOther) {
         const dt = document.createElement("span");
         dt.className = "cal-heart";
