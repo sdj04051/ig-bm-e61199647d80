@@ -1387,7 +1387,7 @@
                 </a>
                 <a class="news-item" href="./schedule.html">
                   <span class="cy-badge b-ev">캘린더</span>
-                  <span id="news-cal-txt">지샘터 도서관 반납 12/30(수)까지</span>
+                  <span id="news-cal-txt">12/29(화) 넥스트빌더 1차 결과 예상</span>
                 </a>
               </div>
               <div class="news-counts">
@@ -1854,5 +1854,72 @@
   })();
 
 </script>
+
+<script>
+(function updateNextCalNews() {
+  const el = document.getElementById("news-cal-txt");
+  if (!el) return;
+  const dow = ["일","월","화","수","목","금","토"];
+  const now = new Date();
+  const todayKey = now.getFullYear() + "-" + String(now.getMonth()+1).padStart(2,"0") + "-" + String(now.getDate()).padStart(2,"0");
+
+  const baseEvents = [
+    { date: "2026-12-29", label: "넥스트빌더 1차 결과 예상", key: "2026-12-29::넥스트빌더" },
+    { date: "2026-12-30", label: "지샘터 도서관 반납 마감", key: "2026-12-30::[반납] 지샘터 도서관 책 3권 마감", isLib: true },
+    { date: "2026-12-31", label: "재정경제부·위티배너 공모전 마감", key: "2026-12-31::공모전" },
+    { date: "2027-01-04", label: "DACON 1차 마감 (10:00)", key: "2027-01-04::DACON" },
+    { date: "2027-01-15", label: "사랑의열매 공모전 마감", key: "2027-01-15::사랑의열매" }
+  ];
+
+  let doneMap = {};
+  let todos = [];
+  let customCal = {};
+  try { doneMap = JSON.parse(localStorage.getItem("sohee_cal_done_v1") || "{}"); } catch {}
+  try { todos = JSON.parse(localStorage.getItem("sohee_todos_v1") || "[]"); } catch {}
+  try { customCal = JSON.parse(localStorage.getItem("sohee_calendar_v2") || "{}"); } catch {}
+
+  const libDone = !!(doneMap["2026-12-30::[반납] 지샘터 도서관 책 3권 마감"]) ||
+    (Array.isArray(todos) && todos.some(t => String(t.text || "").includes("지샘터") && !!t.done));
+
+  const pool = baseEvents.filter(ev => {
+    if (ev.date < todayKey) return false;
+    if (ev.isLib && libDone) return false;
+    if (doneMap[ev.key] === true) return false;
+    return true;
+  });
+
+  if (customCal && typeof customCal === "object") {
+    Object.keys(customCal).forEach(dt => {
+      if (dt < todayKey) return;
+      const arr = customCal[dt];
+      if (!Array.isArray(arr)) return;
+      arr.forEach(txt => {
+        const s = String(txt || "").trim();
+        if (!s || s.includes("당첨") || s.includes("발표")) return;
+        if (doneMap[dt + "::" + s] === true) return;
+        if (s.includes("지샘터") && libDone) return;
+        if (!pool.some(p => p.date === dt && p.label === s)) {
+          pool.push({ date: dt, label: s });
+        }
+      });
+    });
+  }
+
+  pool.sort((a, b) => a.date.localeCompare(b.date));
+  if (!pool.length) {
+    el.style.textDecoration = "none";
+    el.style.color = "";
+    el.textContent = "예정된 일정 없음";
+    return;
+  }
+  const next = pool[0];
+  const parts = next.date.split("-");
+  const dd = new Date(Number(parts[0]), Number(parts[1])-1, Number(parts[2]));
+  el.style.textDecoration = "none";
+  el.style.color = "";
+  el.textContent = Number(parts[1]) + "/" + Number(parts[2]) + "(" + dow[dd.getDay()] + ") " + next.label;
+})();
+</script>
+
 </body>
 </html>
