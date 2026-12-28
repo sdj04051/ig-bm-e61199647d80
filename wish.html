@@ -2171,6 +2171,78 @@
     display: none !important;
   }
 
+
+  /* === ROCK-SOLID 3-COLUMN GRID CENTER LOCK FOR .wish-card === */
+  .wish-card {
+    display: grid !important;
+    grid-template-columns: 72px minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    column-gap: 14px !important;
+    row-gap: 0 !important;
+    padding: 12px 14px !important;
+    min-height: 96px !important;
+    box-sizing: border-box !important;
+  }
+  .wish-card > .wish-thumb {
+    width: 72px !important;
+    height: 72px !important;
+    border-radius: 10px !important;
+    object-fit: cover !important;
+    margin: 0 !important;
+    align-self: center !important;
+    justify-self: center !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .wish-card > .wish-body {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    align-self: center !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 6px !important;
+  }
+  .wish-card .wish-title {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.35 !important;
+    word-break: break-word !important;
+  }
+  .wish-card .wish-meta {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.2 !important;
+  }
+  .wish-card > .wish-actions {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    align-self: center !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .wish-card > .wish-actions a,
+  .wish-card > .wish-actions button {
+    margin: 0 !important;
+    vertical-align: middle !important;
+  }
+  /* Also vertically align top filter chips + 편집/+ 상품 추가 row */
+  .wish-filters > * {
+    align-self: center !important;
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 <script src="./sync.js?v=20261228v3"></script>
