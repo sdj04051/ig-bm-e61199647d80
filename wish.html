@@ -1820,6 +1820,58 @@
     }
   }
 
+
+  /* === GOOGLE MATERIAL DESIGN 3 PC TYPOGRAPHY SCALE + LEFT-ALIGN D-DAY (720px+) === */
+  @media (min-width: 720px) {
+    /* Body Medium base */
+    body { font-size: 14px !important; line-height: 1.5 !important; }
+
+    /* Title Large: Page title */
+    .bm-topbar-title, .cy-page-title, .cy-name, h1 {
+      font-size: 22px !important; line-height: 28px !important; font-weight: 700 !important;
+    }
+    /* Title Medium: Section headings */
+    .sec-title, .cy-sec-title, h2, .section-title {
+      font-size: 16px !important; line-height: 24px !important; font-weight: 700 !important;
+    }
+    /* Title Small: Card / item titles */
+    .card-title, .bk-title, .job-title, .wish-title, .cal-ev-item, h3 {
+      font-size: 15px !important; line-height: 21px !important;
+    }
+    /* Body Medium: descriptions, bio, notes, inputs */
+    .card-desc, .cy-bio, .bk-meta, .bk-memo, .gb-msg, .check-text,
+    input, textarea, select {
+      font-size: 14px !important; line-height: 20px !important;
+    }
+    /* Label Large: buttons & tabs */
+    button, .btn, .cy-tabs-desktop .cy-tab, .bk-view-btn, .bk-add-btn {
+      font-size: 14px !important; line-height: 20px !important;
+    }
+    /* Label Medium/Small: badges, chips, captions, dates, legend */
+    .badge, .chip, .tag, .cat-pill, .sec-note, .cy-stats, .cy-dday,
+    .bk-date, .bk-status, .gb-time, .cal-color-legend, .cal-wd, .cy-footer {
+      font-size: 12px !important; line-height: 16px !important;
+    }
+
+    /* Left-align 도그 / 딸기 D-day & profile bio on PC */
+    .cy-dday-row, .cy-dday-list, .cy-dday, .cy-profile-meta,
+    .cy-bio, .cy-profile-text, .cy-left .cy-info {
+      text-align: left !important;
+      justify-content: flex-start !important;
+      align-items: flex-start !important;
+    }
+    .cy-dday-row, .cy-dday-list {
+      width: 100% !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 4px !important;
+    }
+    .cy-dday-item, .cy-dday {
+      text-align: left !important;
+      justify-content: flex-start !important;
+    }
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 <script src="./sync.js?v=20261228v3"></script>
