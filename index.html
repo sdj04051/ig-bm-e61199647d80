@@ -1312,7 +1312,7 @@
                 </a>
                 <a class="news-item" href="./schedule.html">
                   <span class="cy-badge b-ev">캘린더</span>
-                  <span>지샘터 도서관 반납 12/30(수)까지</span>
+                  <span id="news-cal-txt">지샘터 도서관 반납 12/30(수)까지</span>
                 </a>
               </div>
               <div class="news-counts">
@@ -1357,7 +1357,7 @@
   const DAILY_ITEMS = [
     { key: "daily_20261226_tiktok", title: "틱톡라이트 출석체크", sub: "매일 자정 알림" },
     { key: "daily_20261226_toss", title: "토스쇼핑 출석체크", sub: "매일 자정 알림" },
-    { key: "daily_20261226_survey", title: "오늘 무료 설문·퀴즈 확인", sub: "12/27 대행 8건 완료 (삼천리 1건 직접 응모)" },
+    { key: "daily_20261228_survey", title: "오늘 무료 설문·퀴즈 확인", sub: "12/28 대행 7건 완료 · 누적 141건", defaultDone: true },
     { key: "daily_20261228_clip", title: "오늘클립 챌린지", sub: "4주차 오늘(12/28) 23:59 마감 · #오늘클립챌린지 + 정보태그 + 전체공개 (동영상 3+추가2 / 게시물 5+추가4)" }
   ];
 
@@ -1370,19 +1370,45 @@
     { key: "ev_0104", cat: "prize", date: "1/4", title: "인천 도시재생 · 통일플러스 · 국립박물관문화재단", sub: "전원 발송 예정 · 메가커피 포함" }
   ];
 
-  function getSaved(k) { try { return localStorage.getItem(k) === "1"; } catch { return false; } }
+  function getSaved(k, fallback) {
+    try {
+      const v = localStorage.getItem(k);
+      if (v === null) return !!fallback;
+      return v === "1";
+    } catch { return !!fallback; }
+  }
   function setSaved(k, v) { try { localStorage.setItem(k, v ? "1" : "0"); } catch {} }
 
+  function isLibraryDone() {
+    try {
+      const cd = JSON.parse(localStorage.getItem("sohee_cal_done_v1") || "{}");
+      if (cd["2026-12-30::[반납] 지샘터 도서관 책 3권 마감"] === true) return true;
+      const todos = JSON.parse(localStorage.getItem("sohee_todos_v1") || "[]");
+      if (Array.isArray(todos) && todos.some(t => String(t.text || "").includes("지샘터") && !!t.done)) return true;
+      const rawCal = localStorage.getItem("sohee_calendar_v2");
+      if (rawCal) {
+        const cm = JSON.parse(rawCal);
+        const arr = cm && cm["2026-12-30"];
+        if (Array.isArray(arr) && !arr.some(x => String(x).includes("지샘터"))) return true;
+      }
+    } catch {}
+    return false;
+  }
+
   function updateStats() {
-    const doneCount = DAILY_ITEMS.filter(i => getSaved(i.key)).length;
+    const doneCount = DAILY_ITEMS.filter(i => getSaved(i.key, i.defaultDone)).length;
     const el = document.getElementById("stat-done");
     if (el) el.textContent = `${doneCount}/${DAILY_ITEMS.length}`;
-    const now = new Date();
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const libDue = new Date(2026, 11, 30);
-    const diff = Math.round((libDue - today) / 86400000);
     const dEl = document.getElementById("stat-dday");
-    if (dEl) dEl.textContent = diff > 0 ? `D-${diff}` : (diff === 0 ? "D-DAY" : `D+${Math.abs(diff)}`);
+    if (isLibraryDone()) {
+      if (dEl) dEl.textContent = "완료";
+    } else {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const libDue = new Date(2026, 11, 30);
+      const diff = Math.round((libDue - today) / 86400000);
+      if (dEl) dEl.textContent = diff > 0 ? `D-${diff}` : (diff === 0 ? "D-DAY" : `D+${Math.abs(diff)}`);
+    }
   }
 
   function renderDaily() {
@@ -1741,7 +1767,14 @@
       const REC_IDS = ["bxplant", "opennoll", "jk_50593595"];
       const jobLeft = REC_IDS.filter(id => !(jobSt[id] || "")).length;
       const jEl = document.getElementById("news-job-txt");
-      if (jEl) jEl.textContent = `확인 안 한 공고 ${jobLeft}건`;
+      if (jEl) jEl.textContent = `확인 안 한 추천채용 ${jobLeft}건`;
+
+      const calEl = document.getElementById("news-cal-txt");
+      if (calEl && isLibraryDone()) {
+        calEl.textContent = "지샘터 도서관 반납 완료 ✓";
+        calEl.style.textDecoration = "line-through";
+        calEl.style.color = "#9A7485";
+      }
     } catch {}
   })();
 
