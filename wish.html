@@ -1157,6 +1157,19 @@
     }
   }
 
+
+  /* === SLIM FIXED WIDTH FOR 홈 TAB (same whether active or inactive) === */
+  @media (max-width: 719px) {
+    .cy-tabs-mobile .cy-tab[href="./index.html"],
+    .cy-tabs-mobile .cy-tab[href="./index.html"].active {
+      flex: 0 0 46px !important;
+      width: 46px !important;
+      min-width: 46px !important;
+      max-width: 46px !important;
+      padding: 0 !important;
+    }
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
