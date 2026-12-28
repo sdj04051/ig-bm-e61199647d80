@@ -1907,6 +1907,20 @@
     }
   }
 
+
+  /* === HOME UPDATED-NEWS COLOR RULES FOR CALENDAR HEARTS === */
+  .cal-heart.cat-custom  { color: #F29A63 !important; }
+  .cal-heart.cat-contest { color: #A98DE0 !important; }
+  .cal-heart.cat-survey  { color: #5AB892 !important; }
+  .cal-heart.cat-job     { color: #4A90C4 !important; }
+  .cal-heart.cat-pink    { color: #E682A9 !important; }
+  .cal-color-legend {
+    display: flex; flex-wrap: wrap; gap: 6px 10px;
+    justify-content: center; margin: 10px 0 4px;
+    font-size: 11px; color: #7E5668;
+  }
+  .cal-color-legend span { display: inline-flex; align-items: center; gap: 3px; }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 <script src="./sync.js?v=20261228v2"></script>
@@ -2016,7 +2030,7 @@
                 <span class="cal-title" id="cal-title">2026.12</span>
                 <button class="cal-nav" id="cal-next" type="button" aria-label="다음 달">›</button>
               </div>
-              <div class="cal-grid" id="cal-grid"></div>
+              <div class="cal-grid" id="cal-grid"></div><div class="cal-color-legend"><span><b style="color:#F29A63">♥</b> 내 일정</span><span><b style="color:#A98DE0">♥</b> 공모전</span><span><b style="color:#5AB892">♥</b> 설문·발표</span><span><b style="color:#4A90C4">♥</b> 채용·면접</span><span><b style="color:#E682A9">♥</b> 도서관·기본</span></div>
               <div class="cal-day-panel">
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
                   <div class="cal-day-head" id="cal-day-head" style="margin:0;">12월 28일 일정</div>
@@ -2572,18 +2586,24 @@
       } else if (hasOther) {
         cell.classList.add("has-ev");
       }
-      if (hasOther) {
-        const dt = document.createElement("span");
-        dt.className = "cal-heart";
-        dt.textContent = "♥";
-        dots.appendChild(dt);
-      }
-      if (hasPrize) {
-        const dt = document.createElement("span");
-        dt.className = "cal-heart prize";
-        dt.textContent = "♥";
-        dots.appendChild(dt);
-      }
+      const _getEvCat = (t) => {
+        const str = String(t || "");
+        if (/공모전/.test(str)) return "contest";
+        if (/발표|당첨|설문|퀴즈|추첨|기프티콘/.test(str)) return "survey";
+        if (/면접|공고|채용|지원|넥스트빌더/.test(str)) return "job";
+        if (/도서관|반납|지샘터|북마크/.test(str)) return "pink";
+        return "custom";
+      };
+      const _seenCats = new Set();
+      evs.forEach(t => _seenCats.add(_getEvCat(t)));
+      ["custom", "contest", "survey", "job", "pink"].forEach(cat => {
+        if (_seenCats.has(cat)) {
+          const dt = document.createElement("span");
+          dt.className = "cal-heart cat-" + cat;
+          dt.textContent = "♥";
+          dots.appendChild(dt);
+        }
+      });
       cell.appendChild(dots);
       cell.addEventListener("click", () => { calSelected = key; renderCalendar(); });
       grid.appendChild(cell);
