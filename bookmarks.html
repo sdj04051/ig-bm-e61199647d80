@@ -1184,8 +1184,8 @@
 
   /* === SLIM FIXED WIDTH FOR 홈 TAB (same whether active or inactive) === */
   @media (max-width: 719px) {
-    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228final"],
-    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228final"].active {
+    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261229a"],
+    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261229a"].active {
       flex: 0 0 46px !important;
       width: 46px !important;
       min-width: 46px !important;
@@ -1266,8 +1266,8 @@
 
   /* === COMPACT 7 TABS ON MOBILE (홈 · 캘린더 · 북마크 · 활동 · 독서 · 위시 · 프로필) === */
   @media (max-width: 719px) {
-    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228final"],
-    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228final"].active {
+    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261229a"],
+    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261229a"].active {
       flex: 0 0 36px !important; width: 36px !important; min-width: 36px !important; max-width: 36px !important;
     }
     .cy-tabs-mobile .cy-tab,
@@ -1322,8 +1322,8 @@
       text-align: center !important;
       margin: 0 !important;
     }
-    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228final"],
-    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228final"].active {
+    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261229a"],
+    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261229a"].active {
       flex: 0 0 34px !important;
       width: 34px !important;
       min-width: 34px !important;
@@ -1531,8 +1531,8 @@
     justify-content: center !important;
     white-space: nowrap !important;
   }
-  .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228final"],
-  .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228final"].active {
+  .cy-tabs-mobile .cy-tab[href="./index.html?v=20261229a"],
+  .cy-tabs-mobile .cy-tab[href="./index.html?v=20261229a"].active {
     flex: 0 0 34px !important;
     width: 34px !important;
     min-width: 34px !important;
@@ -1594,8 +1594,8 @@
       text-align: center !important;
       box-sizing: border-box !important;
     }
-    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228final"],
-    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228final"].active {
+    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261229a"],
+    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261229a"].active {
       flex: 0 0 32px !important;
       width: 32px !important;
       min-width: 32px !important;
@@ -1664,8 +1664,8 @@
     }
     .cy-tabs-mobile .cy-tab,
     .cy-tabs-mobile .cy-tab.active,
-    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228final"],
-    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228final"].active {
+    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261229a"],
+    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261229a"].active {
       width: 100% !important;
       min-width: 0 !important;
       max-width: 100% !important;
@@ -2293,6 +2293,82 @@
     background: #E682A9 !important;
     border-color: #E682A9 !important;
     color: #FFFFFF !important;
+  }
+
+
+  /* === BULLETPROOF ::after SEAM SEAL ON ALL 7 PAGES (MOBILE) === */
+  @media (max-width: 719px) {
+    html body .cy-shell .cy-tabs-mobile,
+    .cy-tabs-mobile {
+      position: relative !important;
+      z-index: 50 !important;
+      overflow: visible !important;
+      height: 36px !important;
+      min-height: 36px !important;
+      max-height: 36px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      display: grid !important;
+      grid-template-columns: 30px repeat(6, minmax(0, 1fr)) !important;
+      gap: 2px !important;
+      align-items: stretch !important;
+      box-sizing: border-box !important;
+    }
+    html body .cy-shell .cy-outer,
+    .cy-outer {
+      position: relative !important;
+      z-index: 1 !important;
+      margin-top: 0 !important;
+    }
+    html body .cy-shell .cy-tabs-mobile .cy-tab,
+    html body .cy-shell .cy-tabs-mobile .cy-tab:link,
+    html body .cy-shell .cy-tabs-mobile .cy-tab:visited,
+    html body .cy-shell .cy-tabs-mobile .cy-tab:hover {
+      height: 36px !important;
+      min-height: 36px !important;
+      max-height: 36px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      line-height: 34px !important;
+      border-radius: 8px 8px 0 0 !important;
+      box-sizing: border-box !important;
+      position: relative !important;
+      overflow: visible !important;
+    }
+    html body .cy-shell .cy-tabs-mobile .cy-tab:not(.active),
+    html body .cy-shell .cy-tabs-mobile .cy-tab:not(.active):link,
+    html body .cy-shell .cy-tabs-mobile .cy-tab:not(.active):visited,
+    html body .cy-shell .cy-tabs-mobile .cy-tab:not(.active):hover {
+      background: #E682A9 !important;
+      color: #FFFFFF !important;
+      border: 1.5px solid #C95E89 !important;
+      border-bottom: none !important;
+    }
+    html body .cy-shell .cy-tabs-mobile .cy-tab.active,
+    html body .cy-shell .cy-tabs-mobile .cy-tab.active:link,
+    html body .cy-shell .cy-tabs-mobile .cy-tab.active:visited,
+    html body .cy-shell .cy-tabs-mobile .cy-tab.active:hover {
+      background: #FBEBF1 !important;
+      background-color: #FBEBF1 !important;
+      color: #BA4A77 !important;
+      border-top: 2px solid #E09BB8 !important;
+      border-left: 2px solid #E09BB8 !important;
+      border-right: 2px solid #E09BB8 !important;
+      border-bottom: none !important;
+      box-shadow: none !important;
+      z-index: 99 !important;
+    }
+    html body .cy-shell .cy-tabs-mobile .cy-tab.active::after {
+      content: "" !important;
+      position: absolute !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: -4px !important;
+      height: 6px !important;
+      background: #FBEBF1 !important;
+      pointer-events: none !important;
+      z-index: 100 !important;
+    }
   }
 
 </style>
@@ -3509,7 +3585,7 @@
     border: 1.5px solid #E09BB8 !important;
     border-bottom: 0 !important;
   }
-  .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228final"] {
+  .cy-tabs-mobile .cy-tab[href="./index.html?v=20261229a"] {
     flex: 0 0 46px !important;
     width: 46px !important;
     min-width: 46px !important;
@@ -3649,8 +3725,8 @@
 
   /* === COMPACT 7 TABS ON MOBILE (홈 · 캘린더 · 북마크 · 활동 · 독서 · 위시 · 프로필) === */
   @media (max-width: 719px) {
-    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228final"],
-    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228final"].active {
+    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261229a"],
+    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261229a"].active {
       flex: 0 0 36px !important; width: 36px !important; min-width: 36px !important; max-width: 36px !important;
     }
     .cy-tabs-mobile .cy-tab,
@@ -3703,8 +3779,8 @@
       text-align: center !important;
       margin: 0 !important;
     }
-    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228final"],
-    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228final"].active {
+    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261229a"],
+    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261229a"].active {
       flex: 0 0 34px !important;
       width: 34px !important;
       min-width: 34px !important;
@@ -3949,8 +4025,8 @@
     justify-content: center !important;
     white-space: nowrap !important;
   }
-  .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228final"],
-  .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228final"].active {
+  .cy-tabs-mobile .cy-tab[href="./index.html?v=20261229a"],
+  .cy-tabs-mobile .cy-tab[href="./index.html?v=20261229a"].active {
     flex: 0 0 34px !important;
     width: 34px !important;
     min-width: 34px !important;
@@ -4012,8 +4088,8 @@
       text-align: center !important;
       box-sizing: border-box !important;
     }
-    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228final"],
-    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228final"].active {
+    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261229a"],
+    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261229a"].active {
       flex: 0 0 32px !important;
       width: 32px !important;
       min-width: 32px !important;
@@ -4146,8 +4222,8 @@
     }
     .cy-tabs-mobile .cy-tab,
     .cy-tabs-mobile .cy-tab.active,
-    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228final"],
-    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228final"].active {
+    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261229a"],
+    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261229a"].active {
       width: 100% !important;
       min-width: 0 !important;
       max-width: 100% !important;
@@ -4916,31 +4992,31 @@
 <div class="cy-shell">
   <!-- Mobile top folder tabs -->
   <nav class="cy-tabs-mobile" aria-label="미니홈피 메뉴">
-    <a class="cy-tab" href="./index.html?v=20261228final">홈</a>
-    <a class="cy-tab" href="./schedule.html?v=20261228final">캘린더</a>
-    <a class="cy-tab active" href="./bookmarks.html?v=20261228final">북마크</a>
-    <a class="cy-tab" href="./wish.html?v=20261228final">위시</a>
-    <a class="cy-tab" href="./jobs.html?v=20261228final">활동</a>
-    <a class="cy-tab" href="./books.html?v=20261228final">독서</a>
-    <a class="cy-tab" href="./profile.html?v=20261228final">프로필</a>
+    <a class="cy-tab" href="./index.html?v=20261229a">홈</a>
+    <a class="cy-tab" href="./schedule.html?v=20261229a">캘린더</a>
+    <a class="cy-tab active" href="./bookmarks.html?v=20261229a">북마크</a>
+    <a class="cy-tab" href="./wish.html?v=20261229a">위시</a>
+    <a class="cy-tab" href="./jobs.html?v=20261229a">활동</a>
+    <a class="cy-tab" href="./books.html?v=20261229a">독서</a>
+    <a class="cy-tab" href="./profile.html?v=20261229a">프로필</a>
   </nav>
 
   <!-- Desktop right vertical folder tabs -->
   <nav class="cy-tabs-desktop" aria-label="미니홈피 메뉴">
-    <a class="cy-tab" href="./index.html?v=20261228final">홈</a>
-    <a class="cy-tab" href="./schedule.html?v=20261228final">캘린더</a>
-    <a class="cy-tab active" href="./bookmarks.html?v=20261228final">북마크</a>
-    <a class="cy-tab" href="./wish.html?v=20261228final">위시</a>
-    <a class="cy-tab" href="./jobs.html?v=20261228final">활동</a>
-    <a class="cy-tab" href="./books.html?v=20261228final">독서</a>
-    <a class="cy-tab" href="./profile.html?v=20261228final">프로필</a>
+    <a class="cy-tab" href="./index.html?v=20261229a">홈</a>
+    <a class="cy-tab" href="./schedule.html?v=20261229a">캘린더</a>
+    <a class="cy-tab active" href="./bookmarks.html?v=20261229a">북마크</a>
+    <a class="cy-tab" href="./wish.html?v=20261229a">위시</a>
+    <a class="cy-tab" href="./jobs.html?v=20261229a">활동</a>
+    <a class="cy-tab" href="./books.html?v=20261229a">독서</a>
+    <a class="cy-tab" href="./profile.html?v=20261229a">프로필</a>
   </nav>
 
   <div class="cy-outer">
     <div class="cy-dashed">
       <div class="cy-head">
         <div class="sub-top-bar">
-          <a class="sub-back-link" href="./index.html?v=20261228final">← 미니홈피</a>
+          <a class="sub-back-link" href="./index.html?v=20261229a">← 미니홈피</a>
           <button class="cy-refresh-btn" type="button" aria-label="새로고침" onclick="this.classList.add('spin');const u=new URL(location.href);u.searchParams.set('r',Date.now());location.replace(u.toString());"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button>
         </div>
         <h1 class="sub-page-title">북마크</h1>
@@ -4993,7 +5069,7 @@
         <main class="cy-right">
 <div class="wrap">
   <section class="hero">
-    <div style="display:flex;align-items:center;justify-content:flex-end;width:100%;margin-bottom:2px;"><a class="home-back" href="./index.html?v=20261228final">← 미니홈피</a></div>
+    <div style="display:flex;align-items:center;justify-content:flex-end;width:100%;margin-bottom:2px;"><a class="home-back" href="./index.html?v=20261229a">← 미니홈피</a></div>
     <div class="hero-row">
       <div class="hero-title-group">
         <div class="hero-title-line">
