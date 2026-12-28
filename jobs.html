@@ -1229,32 +1229,11 @@
             <div class="sec-head" id="head-contest" style="margin-top:14px;cursor:pointer;">
               <h2>공모전</h2>
               <div style="display:flex;align-items:center;gap:8px;">
-                <span class="sec-note">4건</span>
+                <span class="sec-note" id="contest-cnt-badge">4건</span>
                 <button class="job-fold-btn" id="fold-contest-btn" type="button">펼치기 ▾</button>
               </div>
             </div>
-            <div id="contest-list" style="display:none;">
-              <div class="job-card">
-                <div class="job-top"><span class="job-co">재정경제부 · 양극화 완화 정책제안</span><span class="job-badge">~12/31</span></div>
-                <div class="job-role">문화상품권 20,000원 × 200명 · 주관식 3문항</div>
-                <div class="job-actions"><a class="job-link" href="https://form.naver.com/response/Gd9NxO7tNxg" target="_blank" rel="noopener">네이버폼 바로가기 ↗</a></div>
-              </div>
-              <div class="job-card">
-                <div class="job-top"><span class="job-co">사랑의열매 · 배분사업 아이디어 공모전</span><span class="job-badge">~1/15</span></div>
-                <div class="job-role">총 600만 원 (7건) · A4 2매 제안서</div>
-                <div class="job-actions"><a class="job-link" href="https://www.chest-contest.co.kr/" target="_blank" rel="noopener">공모전 페이지 ↗</a></div>
-              </div>
-              <div class="job-card">
-                <div class="job-top"><span class="job-co">DACON · HUMAN IN THE LOOP</span><span class="job-badge">1차 ~1/4</span></div>
-                <div class="job-role">총 100만 원 + 채용 연계 · 1인 기획/UX·UI</div>
-                <div class="job-actions"><a class="job-link" href="https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026" target="_blank" rel="noopener">대회 페이지 ↗</a></div>
-              </div>
-              <div class="job-card">
-                <div class="job-top"><span class="job-co">위티배너 · 현수막 디자인 공모전</span><span class="job-badge">~12/31</span></div>
-                <div class="job-role">총 180만 원 + 참가상 아메리카노 · 레터박스 EPS</div>
-                <div class="job-actions"><a class="job-link" href="http://wittybanner.com" target="_blank" rel="noopener">샘플·신청서 ↗</a></div>
-              </div>
-            </div>
+            <div id="contest-list" style="display:none;"></div>
 
             <div class="sec-head" id="head-survey" style="margin-top:14px;cursor:pointer;">
               <h2>설문 · 이벤트</h2>
@@ -1711,23 +1690,103 @@
   })();
 
 
-  // === INTERACTIVE MANUAL SURVEY REVIEW BOX (제출완료 / 삭제) ===
-  (function initManualSurveys() {
-    const KEY = "sohee_manual_surveys_v1";
-    const DEFAULTS = [
-      { id: "samchully_20261227", title: "삼천리그룹 설문", reason: "AI 응답 금지 문구로 자동 응모 보류 (직접 제출 필요)" }
+  // === UNIFIED 3-STATE REVIEW WORKFLOW (검토 -> 제출완료, 삭제) + CALENDAR SYNC ===
+  (function initReviewWorkflow() {
+    const KEY = "sohee_review_cal_v1";
+    const CONTESTS = [
+      { id: "moef_20261231", type: "공모전", title: "재정경제부 · 양극화 완화 정책제안", sub: "문화상품권 20,000원 × 200명 · 주관식 3문항", badge: "~12/31", due: "2026-12-31", url: "https://form.naver.com/response/Gd9NxO7tNxg", urlLabel: "네이버폼 바로가기 ↗" },
+      { id: "chest_20270115", type: "공모전", title: "사랑의열매 · 배분사업 아이디어 공모전", sub: "총 600만 원 (7건) · A4 2매 제안서", badge: "~1/15", due: "2027-01-15", url: "https://www.chest-contest.co.kr/", urlLabel: "공모전 페이지 ↗" },
+      { id: "dacon_20270104", type: "공모전", title: "DACON · HUMAN IN THE LOOP", sub: "총 100만 원 + 채용 연계 · 1인 기획/UX·UI", badge: "1차 ~1/4", due: "2027-01-04", url: "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026", urlLabel: "대회 페이지 ↗" },
+      { id: "witty_20261231", type: "공모전", title: "위티배너 · 현수막 디자인 공모전", sub: "총 180만 원 + 참가상 아메리카노 · 레터박스 EPS", badge: "~12/31", due: "2026-12-31", url: "http://wittybanner.com", urlLabel: "샘플·신청서 ↗" }
     ];
-    let state = {};
-    try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch {}
-    function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
+    const MANUAL_SURVEYS = [
+      { id: "samchully_20261227", type: "설문", title: "삼천리그룹 설문", sub: "AI 응답 금지 문구로 자동 응모 보류 (직접 제출 필요)", badge: "수기", due: "2026-12-31", url: "", urlLabel: "" }
+    ];
 
-    function render() {
+    let store = {};
+    try { store = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch {}
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch {} }
+    function getStatus(id) { return (store[id] && store[id].status) || "new"; }
+    function setItemStatus(item, status) {
+      store[item.id] = {
+        status: status,
+        type: item.type,
+        title: item.title,
+        due: item.due || "2026-12-31"
+      };
+      save();
+      renderAll();
+    }
+
+    function buildBtns(item) {
+      const st = getStatus(item.id);
+      const wrap = document.createElement("div");
+      wrap.className = "ms-btns";
+      wrap.style.marginTop = "7px";
+
+      const bAct = document.createElement("button");
+      bAct.type = "button";
+      bAct.className = "ms-btn " + (st === "new" ? "" : "done-btn");
+      if (st === "new") {
+        bAct.textContent = "검토";
+        bAct.addEventListener("click", () => setItemStatus(item, "reviewing"));
+      } else if (st === "reviewing") {
+        bAct.textContent = "제출완료";
+        bAct.addEventListener("click", () => setItemStatus(item, "done"));
+      } else {
+        bAct.textContent = "제출완료 ✓";
+        bAct.addEventListener("click", () => setItemStatus(item, "reviewing"));
+      }
+
+      const bDel = document.createElement("button");
+      bDel.type = "button";
+      bDel.className = "ms-btn del-btn";
+      bDel.textContent = "삭제";
+      bDel.addEventListener("click", () => setItemStatus(item, "deleted"));
+
+      wrap.appendChild(bAct);
+      wrap.appendChild(bDel);
+      return wrap;
+    }
+
+    function renderContests() {
+      const listEl = document.getElementById("contest-list");
+      const badgeEl = document.getElementById("contest-cnt-badge");
+      if (!listEl || !badgeEl) return;
+      const visible = CONTESTS.filter(it => getStatus(it.id) !== "deleted");
+      const activeCnt = visible.filter(it => getStatus(it.id) !== "done").length;
+      badgeEl.textContent = activeCnt + "건";
+      listEl.innerHTML = "";
+      if (!visible.length) {
+        const em = document.createElement("div");
+        em.className = "job-card";
+        em.innerHTML = "<div class="job-role">남은 공모전이 없어요 ♡</div>";
+        listEl.appendChild(em);
+        return;
+      }
+      visible.forEach(it => {
+        const st = getStatus(it.id);
+        const card = document.createElement("div");
+        card.className = "job-card";
+        if (st === "reviewing") card.style.background = "#FFF9FC";
+        if (st === "done") card.style.opacity = "0.72";
+        const statusTxt = st === "reviewing" ? " · 캘린더 추가됨" : (st === "done" ? " · 완료" : "");
+        card.innerHTML =
+          `<div class="job-top"><span class="job-co">${it.title}</span><span class="job-badge">${it.badge}${statusTxt}</span></div>` +
+          `<div class="job-role"${st === "done" ? " style="text-decoration:line-through;"" : ""}>${it.sub}</div>` +
+          (it.url ? `<div class="job-actions"><a class="job-link" href="${it.url}" target="_blank" rel="noopener">${it.urlLabel}</a></div>` : "");
+        card.appendChild(buildBtns(it));
+        listEl.appendChild(card);
+      });
+    }
+
+    function renderManualSurveys() {
       const listEl = document.getElementById("manual-survey-list");
-      const badge = document.getElementById("manual-cnt-badge");
-      if (!listEl || !badge) return;
-      const visible = DEFAULTS.filter(it => state[it.id] !== "deleted");
-      const pending = visible.filter(it => state[it.id] !== "done").length;
-      badge.textContent = pending + "건";
+      const badgeEl = document.getElementById("manual-cnt-badge");
+      if (!listEl || !badgeEl) return;
+      const visible = MANUAL_SURVEYS.filter(it => getStatus(it.id) !== "deleted");
+      const activeCnt = visible.filter(it => getStatus(it.id) !== "done").length;
+      badgeEl.textContent = activeCnt + "건";
       listEl.innerHTML = "";
       if (!visible.length) {
         const em = document.createElement("div");
@@ -1738,38 +1797,24 @@
         return;
       }
       visible.forEach(it => {
-        const isDone = state[it.id] === "done";
+        const st = getStatus(it.id);
         const row = document.createElement("div");
-        row.className = "ms-row" + (isDone ? " done" : "");
+        row.className = "ms-row" + (st === "done" ? " done" : "");
         const txt = document.createElement("div");
         txt.className = "ms-txt";
-        txt.textContent = "• " + it.title + " — " + it.reason;
-        const btns = document.createElement("div");
-        btns.className = "ms-btns";
-        const bDone = document.createElement("button");
-        bDone.type = "button";
-        bDone.className = "ms-btn done-btn";
-        bDone.textContent = isDone ? "제출완료 ✓" : "제출완료";
-        bDone.addEventListener("click", () => {
-          state[it.id] = isDone ? "pending" : "done";
-          save(); render();
-        });
-        const bDel = document.createElement("button");
-        bDel.type = "button";
-        bDel.className = "ms-btn del-btn";
-        bDel.textContent = "삭제";
-        bDel.addEventListener("click", () => {
-          state[it.id] = "deleted";
-          save(); render();
-        });
-        btns.appendChild(bDone);
-        btns.appendChild(bDel);
+        const mark = st === "reviewing" ? " [캘린더 추가됨]" : "";
+        txt.textContent = "• " + it.title + " — " + it.sub + mark;
         row.appendChild(txt);
-        row.appendChild(btns);
+        row.appendChild(buildBtns(it));
         listEl.appendChild(row);
       });
     }
-    render();
+
+    function renderAll() {
+      renderContests();
+      renderManualSurveys();
+    }
+    renderAll();
   })();
 
 </script>

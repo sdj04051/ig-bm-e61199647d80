@@ -1701,12 +1701,27 @@
   function fmtDateKey(y, m, d) {
     return `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
   }
+  function mergeReviewItems(map) {
+    const out = {};
+    Object.keys(map || {}).forEach(k => { out[k] = Array.isArray(map[k]) ? map[k].slice() : []; });
+    try {
+      const rv = JSON.parse(localStorage.getItem("sohee_review_cal_v1") || "{}");
+      Object.values(rv).forEach(entry => {
+        if (entry && entry.status === "reviewing" && entry.due && entry.title) {
+          const label = "[" + (entry.type || "공모전") + "] " + entry.title + " 마감";
+          if (!Array.isArray(out[entry.due])) out[entry.due] = [];
+          if (!out[entry.due].includes(label)) out[entry.due].push(label);
+        }
+      });
+    } catch {}
+    return out;
+  }
   function loadCalMap() {
     try {
       const raw = localStorage.getItem(CAL_KEY_V2);
       if (raw) {
         const obj = JSON.parse(raw);
-        if (obj && typeof obj === "object") return obj;
+        if (obj && typeof obj === "object") return mergeReviewItems(obj);
       }
       // First-time migration: merge SEED + any v1 custom events
       const merged = {};
@@ -1722,7 +1737,7 @@
         }
       }
       localStorage.setItem(CAL_KEY_V2, JSON.stringify(merged));
-      return merged;
+      return mergeReviewItems(merged);
     } catch { return {}; }
   }
   function saveCalMap(obj) {
