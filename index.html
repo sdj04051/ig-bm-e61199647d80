@@ -22,36 +22,36 @@
    * 바닥색은 딸기우유 핑크(#FCEAF0), 위에는 맑은 우유빛 시트(#FFFDFC)와 로즈베리 잉크(#4E2836)로 4.5:1 이상 대비를 지킨다.
    */
   :root {
-    --ground: #FCEAF0;
-    --ground-deep: #F6DCE5;
-    --surface: #FFFDFC;
-    --surface-soft: #FFF5F8;
-    --line: #F0CFD9;
-    --ink: #4A2533;
-    --ink-muted: #7C5162;
-    --berry: #D94F7C;
-    --berry-dark: #B63A64;
-    --berry-soft: #FDE2EB;
-    --mint: #2E8B6E;
-    --mint-soft: #E3F6EE;
-    --amber: #A66517;
-    --amber-soft: #FFF2DC;
-    --shadow: 0 6px 20px rgba(155, 62, 95, 0.09);
-    --radius: 22px;
+    --ground: #FCE4DF;
+    --ground-deep: #F4CCC5;
+    --surface: #FFFAF8;
+    --surface-soft: #FFF1EE;
+    --line: #EBB3AB;
+    --ink: #4D2B28;
+    --ink-muted: #825753;
+    --berry: #DE6B68;
+    --berry-dark: #B8494A;
+    --berry-soft: #FCE0DA;
+    --mint: #3D8B74;
+    --mint-soft: #E4F5EE;
+    --amber: #B26A22;
+    --amber-soft: #FFF1DA;
+    --shadow: 0 4px 0 rgba(222, 107, 104, 0.14);
+    --radius: 16px;
     --font-display: 'Jua', 'Pretendard', sans-serif;
     --font-body: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --ground: #26181F;
+      --ground: #2B1B1B;
       --ground-deep: #1E1218;
-      --surface: #33212A;
-      --surface-soft: #3D2832;
+      --surface: #3A2524;
+      --surface-soft: #462E2C;
       --line: #543746;
       --ink: #FCEBF1;
       --ink-muted: #D2AFC0;
-      --berry: #F27CA2;
+      --berry: #EE8A86;
       --berry-dark: #FF9CBA;
       --berry-soft: #4F2A3B;
       --mint: #6AD2AE;
@@ -76,10 +76,12 @@
   }
 
   body {
-    padding: 18px 16px calc(34px + env(safe-area-inset-bottom));
+    padding: 14px 12px calc(34px + env(safe-area-inset-bottom));
+    background-color: var(--ground);
     background-image:
-      radial-gradient(circle at 12% 8%, rgba(255,255,255,0.55) 0, rgba(255,255,255,0) 38%),
-      radial-gradient(circle at 88% 14%, rgba(217,79,124,0.10) 0, rgba(217,79,124,0) 36%);
+      linear-gradient(to right, rgba(255, 255, 255, 0.52) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.52) 1px, transparent 1px);
+    background-size: 20px 20px;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -619,18 +621,100 @@
     padding: 8px 2px;
   }
 
+
+  /* Cyworld mini-hompy skin */
+  .cy-outer {
+    border: 2px solid var(--line);
+    border-radius: 20px;
+    padding: 10px;
+    background: rgba(255, 250, 248, 0.65);
+    box-shadow: 0 6px 18px rgba(184, 73, 74, 0.12);
+  }
+  .cy-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--berry-dark);
+    padding: 4px 6px 10px;
+    font-family: var(--font-body);
+  }
+  .cy-counts span {
+    color: #E05353;
+    margin-left: 3px;
+  }
+  .hero {
+    border: 1.5px dashed var(--line) !important;
+    border-radius: 16px !important;
+    box-shadow: none !important;
+  }
+  .panel {
+    border: 1.5px dashed var(--line) !important;
+    border-radius: 16px !important;
+    box-shadow: none !important;
+  }
+  .panel-head h2 {
+    position: relative;
+    padding-left: 10px;
+  }
+  .panel-head h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 4px;
+    bottom: 4px;
+    width: 4px;
+    border-radius: 2px;
+    background: var(--berry);
+  }
+  .berry-mark {
+    border: 2px solid var(--berry) !important;
+    padding: 2px;
+    background: #fff;
+  }
+  .nav-card.main-bm {
+    border-radius: 14px;
+    box-shadow: 0 3px 0 var(--berry-dark);
+  }
+  .cat-jump {
+    border-style: dashed;
+    background: #fff;
+    color: var(--berry-dark);
+  }
+  .cy-mood {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--berry-dark);
+    background: var(--surface-soft);
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+    padding: 5px 10px;
+    align-self: flex-start;
+  }
+  @media (prefers-color-scheme: dark) {
+    .cy-outer { background: rgba(51, 33, 42, 0.7); }
+    .cat-jump { background: var(--surface-soft); }
+  }
+
   .hidden { display: none !important; }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap cy-outer">
+  <div class="cy-topbar"><div class="cy-counts">TODAY <span>134</span> &nbsp;|&nbsp; TOTAL <span>393</span></div><div>♡ SOHEE MINI HOMPY ♡</div></div>
   <section class="hero">
     <div class="hero-top">
       <div class="hero-title-group">
         <img class="berry-mark" src="./icon-512.png?v=2" alt="소희의 미니홈피" style="width:52px;height:52px;border-radius:16px;object-fit:cover;border:1.5px solid var(--line);flex-shrink:0;" />
         <div>
           <h1>소희의 미니홈피</h1>
-          <p class="subtitle">업데이트 2026.12.28 · 딸기가 매일 밤 자동으로 채워 둬요</p>
+          <div class="cy-mood">TODAY IS... 🍑 설렘·정리 모드</div>
+          <p class="subtitle">업데이트 2026.12.28 · 딸기가 매일 자동으로 채워 둬요</p>
         </div>
       </div>
     </div>
