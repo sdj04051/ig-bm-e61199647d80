@@ -2276,7 +2276,7 @@
       const card = document.createElement("div");
       card.className = "wish-card" + (it.bought ? " bought" : "");
 
-      if (it.img) {
+      if (it.img || it.image) {
         const im = document.createElement("img");
         im.className = "wish-thumb";
         im.src = it.img;
@@ -2491,7 +2491,7 @@
             if (it.url === u) {
               if (j.title && (!it.title || /^https?:\/\//i.test(it.title))) { it.title = j.title; changed = true; }
               if (j.price && !it.price) { it.price = Number(j.price).toLocaleString("ko-KR") + "원"; changed = true; }
-              if (j.image && !it.image) { it.image = j.image; changed = true; }
+              if (j.image && !it.img) { it.img = j.image; changed = true; }
             }
           }
           if (changed) {
