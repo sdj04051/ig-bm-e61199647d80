@@ -233,15 +233,15 @@
   .cy-dday-pill {
     display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    font-size: 11px;
+    justify-content: flex-start;
+    gap: 8px;
+    font-size: 11.5px;
     font-weight: 700;
     color: var(--pink-dark);
     background: transparent;
     border: 0;
-    border-radius: 7px;
-    padding: 4px 8px;
+    border-radius: 0;
+    padding: 2px 0;
   }
   .cy-dday-pill b {
     color: #E04F82;
@@ -583,6 +583,9 @@
       align-items: center;
       text-align: center;
     }
+    .cy-dday-pill {
+      justify-content: center;
+    }
     .cy-photo {
       width: 170px;
       height: 170px;
@@ -720,7 +723,7 @@
               <div class="news-list">
                 <a class="news-item" href="./bookmarks.html">
                   <span class="cy-badge b-bm">북마크</span>
-                  <span>인스타 북마크 393장 · 최신순/가나다순</span>
+                  <span>오늘 북마크 +360건 정리 (누적 393장)</span>
                 </a>
                 <a class="news-item" href="./jobs.html">
                   <span class="cy-badge b-job">공고</span>
@@ -758,7 +761,7 @@
             </div>
             <div class="cy-left-links" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
               <a class="cy-mini-btn solid" href="./bookmarks.html" style="min-height:44px;">🔖 인스타 북마크 (393)</a>
-              <a class="cy-mini-btn" href="./todo.html" style="min-height:44px;">✅ 투두리스트</a>
+              <a class="cy-mini-btn" href="./todo.html" style="min-height:44px;">📝 투두리스트</a>
               <a class="cy-mini-btn" href="./jobs.html" style="min-height:44px;">💼 추천 이직 공고</a>
               <a class="cy-mini-btn" href="./schedule.html" style="min-height:44px;">📅 당첨 발표 · 일정</a>
             </div>

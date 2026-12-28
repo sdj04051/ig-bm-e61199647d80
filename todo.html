@@ -233,15 +233,15 @@
   .cy-dday-pill {
     display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    font-size: 11px;
+    justify-content: flex-start;
+    gap: 8px;
+    font-size: 11.5px;
     font-weight: 700;
     color: var(--pink-dark);
     background: transparent;
     border: 0;
-    border-radius: 7px;
-    padding: 4px 8px;
+    border-radius: 0;
+    padding: 2px 0;
   }
   .cy-dday-pill b {
     color: #E04F82;
@@ -582,6 +582,9 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
+    }
+    .cy-dday-pill {
+      justify-content: center;
     }
     .cy-photo {
       width: 170px;
