@@ -1742,6 +1742,31 @@
     }
   }
 
+
+  /* === FIX iOS SAFARI KEYBOARD SCROLL JUMP & AUTO-ZOOM IN BOOK MODAL === */
+  body.bk-modal-open {
+    overflow: hidden !important;
+    touch-action: none !important;
+  }
+  .bk-modal-bg {
+    align-items: flex-start !important;
+    padding-top: 24px !important;
+    padding-bottom: 24px !important;
+    overflow-y: auto !important;
+  }
+  .bk-modal {
+    max-height: 82dvh !important;
+    margin: 0 auto !important;
+    touch-action: pan-y !important;
+  }
+  .bk-modal input[type="text"],
+  .bk-modal input[type="number"],
+  .bk-modal input[type="date"],
+  .bk-modal select,
+  .bk-modal textarea {
+    font-size: 16px !important;
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
@@ -2602,11 +2627,11 @@
     document.getElementById("bk-memo").value = book ? (book.memo || "") : "";
     modalCover = book ? (book.cover || "") : "";
     updateModalPreview(document.getElementById("bk-title").value, document.getElementById("bk-color").value);
-    document.getElementById("bk-modal-bg").classList.add("open");
+    document.getElementById("bk-modal-bg").classList.add("open"); document.body.classList.add("bk-modal-open");
   }
 
   function closeModal() {
-    document.getElementById("bk-modal-bg").classList.remove("open");
+    document.getElementById("bk-modal-bg").classList.remove("open"); document.body.classList.remove("bk-modal-open");
   }
 
   async function searchBooks() {
