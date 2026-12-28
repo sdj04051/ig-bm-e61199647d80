@@ -1760,7 +1760,7 @@
       if (!visible.length) {
         const em = document.createElement("div");
         em.className = "job-card";
-        em.innerHTML = "<div class="job-role">남은 공모전이 없어요 ♡</div>";
+        em.innerHTML = '<div class="job-role">남은 공모전이 없어요 ♡</div>';
         listEl.appendChild(em);
         return;
       }
@@ -1773,7 +1773,7 @@
         const statusTxt = st === "reviewing" ? " · 캘린더 추가됨" : (st === "done" ? " · 완료" : "");
         card.innerHTML =
           `<div class="job-top"><span class="job-co">${it.title}</span><span class="job-badge">${it.badge}${statusTxt}</span></div>` +
-          `<div class="job-role"${st === "done" ? " style="text-decoration:line-through;"" : ""}>${it.sub}</div>` +
+          `<div class="job-role"${st === "done" ? ' style="text-decoration:line-through;"' : ""}>${it.sub}</div>` +
           (it.url ? `<div class="job-actions"><a class="job-link" href="${it.url}" target="_blank" rel="noopener">${it.urlLabel}</a></div>` : "");
         card.appendChild(buildBtns(it));
         listEl.appendChild(card);
