@@ -1904,6 +1904,21 @@
     }
   }
 
+
+  /* === WIDER PRICE COLUMN ON PC + HIDE ANY ALBUM PHOTO BUTTON === */
+  #wish-photo-btn, label[for="wish-photo-input"], .wish-photo-btn { display: none !important; }
+  @media (min-width: 720px) {
+    .wish-row-2, .wish-grid-2, .wish-fields-row {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1.35fr) minmax(160px, 1fr) !important;
+      gap: 10px !important;
+    }
+    #wish-price {
+      min-width: 150px !important;
+      width: 100% !important;
+    }
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 <script src="./sync.js?v=20261228v3"></script>
@@ -2009,10 +2024,7 @@
               </div>
               <div class="wish-row">
                 <input class="wish-input wish-flex" id="wish-img" type="url" placeholder="사진 주소 (또는 아래 앨범 선택)" aria-label="사진 URL" autocomplete="off" />
-                <label class="wish-act-btn" style="height:36px;display:inline-flex;align-items:center;padding:0 10px;cursor:pointer;white-space:nowrap;">
-                  앨범 사진
-                  <input id="wish-file-img" type="file" accept="image/*" style="display:none;" />
-                </label>
+                
                 <button class="wish-add-btn" type="submit">담기</button>
               </div>
               <div id="wish-img-picked" style="font-size:11.5px;color:#BA4A77;display:none;"></div>
