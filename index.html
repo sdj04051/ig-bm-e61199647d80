@@ -887,6 +887,25 @@
     border-color: #C95E89 !important;
   }
 
+
+  /* === GUESTBOOK ADMIN BUTTON === */
+  .gb-admin-btn {
+    border: 1px solid #E3A7C1;
+    background: #FFFFFF;
+    color: #BA4A77;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.4;
+  }
+  .gb-admin-btn.on {
+    background: #E682A9;
+    border-color: #C95E89;
+    color: #FFFFFF;
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
@@ -996,7 +1015,10 @@
           <section id="gb-sec">
             <div class="sec-head">
               <h2>방명록</h2>
-              <span class="sec-note" id="gb-count">0건</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="sec-note" id="gb-count">0건</span>
+                <button id="gb-admin-btn" type="button" class="gb-admin-btn">관리</button>
+              </div>
             </div>
             <form class="gb-form gb-form-2row" id="gb-form">
               <div class="gb-row-inputs">
@@ -1209,6 +1231,7 @@
   const GB_API = "https://script.google.com/macros/s/AKfycbwSEVD3i0d5p9AGCz6ZowpfKOsOOCgahvdJyKFd4eKXT9a8Mdop2PWIdC1oG8QC6C3Q8Q/exec";
   const GB_KEY = "sohee_guestbook_v1";
   let gbItems = [];
+  let gbAdminKey = "";
   function loadGbCache() {
     try {
       const raw = localStorage.getItem(GB_KEY);
@@ -1261,6 +1284,35 @@
       const timeEl = document.createElement("span");
       timeEl.textContent = fmtGbTime(item.ts);
       meta.appendChild(timeEl);
+      if (gbAdminKey && item.id) {
+        const del = document.createElement("button");
+        del.className = "gb-del";
+        del.type = "button";
+        del.textContent = "삭제";
+        del.addEventListener("click", async () => {
+          if (!confirm("이 방명록을 삭제할까요?")) return;
+          try {
+            const res = await fetch(GB_API, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({ action: "delete", id: item.id, key: gbAdminKey })
+            });
+            const data = await res.json();
+            if (data && data.ok) {
+              syncGuestbook();
+            } else {
+              alert("비밀번호가 맞지 않거나 삭제 권한이 없어요.");
+              gbAdminKey = "";
+              const ab = document.getElementById("gb-admin-btn");
+              if (ab) { ab.textContent = "관리"; ab.classList.remove("on"); }
+              renderGuestbook(gbItems);
+            }
+          } catch {
+            alert("네트워크 오류로 삭제하지 못했어요.");
+          }
+        });
+        meta.appendChild(del);
+      }
 
       row.appendChild(main);
       row.appendChild(meta);
@@ -1286,6 +1338,24 @@
     const msgIn = document.getElementById("gb-msg");
     const submitBtn = form ? form.querySelector("button[type=submit]") : null;
     if (!form || !nickIn || !realIn || !msgIn) return;
+    const adminBtn = document.getElementById("gb-admin-btn");
+    if (adminBtn) {
+      adminBtn.addEventListener("click", () => {
+        if (gbAdminKey) {
+          gbAdminKey = "";
+          adminBtn.textContent = "관리";
+          adminBtn.classList.remove("on");
+          renderGuestbook(gbItems);
+          return;
+        }
+        const pw = prompt("관리자 비밀번호를 입력해 주세요");
+        if (!pw) return;
+        gbAdminKey = pw;
+        adminBtn.textContent = "완료";
+        adminBtn.classList.add("on");
+        renderGuestbook(gbItems);
+      });
+    }
     renderGuestbook(loadGbCache());
     syncGuestbook();
     form.addEventListener("submit", async (e) => {
