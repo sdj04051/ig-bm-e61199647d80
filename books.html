@@ -2917,7 +2917,7 @@
   function renderShelf() {
     const books = loadBooks();
     updateCounts(books);
-    const filtered = books.filter(b => curFilter === "all" || b.status === curFilter);
+    const filtered = books.filter(b => curFilter === "all" || b.status === curFilter).sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
     const row = document.getElementById("bk-shelf-row");
     const list = document.getElementById("bk-list");
     row.innerHTML = "";
