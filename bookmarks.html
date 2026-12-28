@@ -1,18 +1,1995 @@
 <!doctype html>
-<html lang="ko" data-wide>
+<html lang="ko">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <meta name="robots" content="noindex, nofollow" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-title" content="인스타 북마크" />
 <meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="소희의 미니홈피" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2" />
 <link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon.png?v=2" />
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=2" />
-<title>소희의 인스타 북마크</title>
+<title>북마크 · 소희의 미니홈피</title>
 <style>
+@font-face {
+  font-family: 'Ownglyph_ParkDaHyun';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+  :root {
+    --bg: #F6DCE7;
+    --grid: rgba(255, 255, 255, 0.58);
+    --shell: #FBEBF1;
+    --shell-line: #E09BB8;
+    --dash: #E3A7C1;
+    --paper: #FFFFFF;
+    --soft: #FFF4F8;
+    --pink: #E0709C;
+    --pink-dark: #BA4A77;
+    --pink-tab: #E682A9;
+    --pink-soft: #FDE5EE;
+    --tag-pink: #E86B97;
+    --tag-lilac: #A98AD4;
+    --tag-rose: #D9658A;
+    --ink: #422533;
+    --muted: #7C5868;
+    --green: #3A8E74;
+    --green-soft: #E5F5EF;
+    --amber: #A66517;
+    --amber-soft: #FFF1DC;
+    --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 16px 16px;
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 13px;
+    line-height: 1.45;
+    min-height: 100%;
+  }
+
+  body {
+    padding: 12px 10px calc(28px + env(safe-area-inset-bottom));
+  }
+
+  /* Outer Cyworld binder shell */
+  .cy-shell {
+    max-width: 920px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  /* Mobile-first folder tabs on top edge */
+  .cy-tabs-mobile {
+    display: flex;
+    gap: 3px;
+    padding: 0 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: relative;
+    z-index: 2;
+    margin-bottom: -1px;
+  }
+  .cy-tabs-mobile::-webkit-scrollbar { display: none; }
+
+  .cy-tab {
+    flex-shrink: 0;
+    min-height: 36px;
+    padding: 0 11px;
+    border: 1.5px solid var(--pink-dark);
+    border-bottom: 1.5px solid var(--shell-line);
+    border-radius: 9px 9px 0 0;
+    background: var(--pink-tab);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-family: var(--font);
+  }
+  .cy-tab.active {
+    background: var(--paper);
+    color: var(--pink-dark);
+    border-color: var(--shell-line);
+    border-bottom-color: var(--paper);
+  }
+
+  .cy-outer {
+    background: var(--shell);
+    border: 2px solid var(--shell-line);
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: 0 4px 16px rgba(186, 74, 119, 0.14);
+  }
+
+  .cy-dashed {
+    border: 1.5px dashed var(--dash);
+    border-radius: 10px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.45);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* Header counts & title */
+  .cy-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+    padding: 2px 4px 4px;
+  }
+  .cy-counts {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+  }
+  .cy-counts b { color: #E04F82; }
+  .cy-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: var(--pink-dark);
+    margin: 0;
+  }
+  .cy-url {
+    font-size: 10.5px;
+    color: var(--muted);
+    word-break: break-all;
+  }
+
+  /* 2-column binder layout on desktop */
+  .cy-book {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+  }
+
+  .cy-rings { display: none; }
+
+  /* Left profile box */
+  .cy-left {
+    background: var(--paper);
+    border: 1.5px solid var(--shell-line);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cy-today {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--dash);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 11px;
+    background: var(--soft);
+  }
+  .cy-today-label {
+    font-weight: 900;
+    color: var(--pink-dark);
+    letter-spacing: 0.03em;
+  }
+  .cy-today-mood {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .cy-profile-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .cy-photo {
+    width: 92px;
+    height: 92px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 2px solid var(--shell-line);
+    padding: 2px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .cy-bio {
+    font-size: 12.5px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .cy-bio strong {
+    display: block;
+    font-size: 14px;
+    color: var(--pink-dark);
+    margin-bottom: 2px;
+  }
+  .cy-bio-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+    border-top: 1px dashed var(--dash);
+    padding-top: 6px;
+  }
+
+  .cy-ddays {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 6px;
+  }
+  .cy-dday-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--pink-dark);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 2px 0;
+  }
+  .cy-dday-pill b {
+    color: #E04F82;
+    font-weight: 900;
+  }
+
+  .cy-left-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .cy-mini-btn {
+    min-height: 36px;
+    border: 1px dashed var(--shell-line);
+    border-radius: 7px;
+    background: var(--soft);
+    color: var(--pink-dark);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px;
+  }
+  .cy-mini-btn.solid {
+    background: var(--pink);
+    border: 1px solid var(--pink-dark);
+    color: #fff;
+  }
+
+  /* Right main white sheet */
+  .cy-right {
+    background: var(--paper);
+    border: 1.5px solid var(--shell-line);
+    border-radius: 10px;
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Cyworld section title */
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1.5px solid var(--pink-soft);
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 900;
+    color: var(--pink-dark);
+    letter-spacing: 0.01em;
+  }
+  .sec-note {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  /* Updated news 2-col table */
+  .news-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .news-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .news-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .cy-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #fff;
+    padding: 1px 6px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .b-bm { background: var(--tag-pink); }
+  .b-job { background: var(--tag-lilac); }
+  .b-ev { background: var(--tag-rose); }
+
+  .news-counts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px dashed var(--dash);
+    border-left: 1px dashed var(--dash);
+  }
+  .nc-cell {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 8px;
+    font-size: 12px;
+    border-right: 1px dashed var(--dash);
+    border-bottom: 1px dashed var(--dash);
+    background: var(--soft);
+  }
+  .nc-cell b { color: #E04F82; }
+
+  /* Category jump chips */
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .cat-jump {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px dashed var(--shell-line);
+    background: var(--soft);
+    color: var(--pink-dark);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  /* Checklists & Todo */
+  .check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .check-item {
+    width: 100%;
+    border: 1px dashed var(--dash);
+    border-radius: 8px;
+    background: var(--soft);
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-align: left;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: var(--font);
+  }
+  .check-item.done {
+    background: var(--green-soft);
+    border-color: #9DD1BF;
+  }
+  .tick {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    border: 1.5px solid var(--shell-line);
+    background: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 900;
+    color: transparent;
+    flex-shrink: 0;
+  }
+  .check-item.done .tick {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+  .check-text { flex: 1; min-width: 0; }
+  .check-title {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .check-item.done .check-title {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  .check-sub {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .todo-form {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .todo-input {
+    flex: 1;
+    min-width: 0;
+    min-height: 38px;
+    padding: 0 10px;
+    border: 1.5px solid var(--shell-line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 13px;
+  }
+  .todo-add-btn {
+    min-height: 38px;
+    padding: 0 12px;
+    border: 1px solid var(--pink-dark);
+    border-radius: 8px;
+    background: var(--pink);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 800;
+    font-family: var(--font);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .todo-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .todo-row .check-item { flex: 1; min-width: 0; }
+  .todo-del-btn {
+    width: 32px;
+    height: 32px;
+    border: 1px dashed var(--shell-line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .todo-empty { font-size: 12px; color: var(--muted); padding: 6px 2px; }
+
+  /* Job cards */
+  .rec-job {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 9px 11px;
+    border: 1px dashed var(--dash);
+    border-radius: 8px;
+    background: var(--soft);
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .rec-job + .rec-job { margin-top: 6px; }
+  .rec-job-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .rec-job-co { font-size: 13px; font-weight: 800; color: var(--pink-dark); }
+  .rec-job-date { font-size: 10.5px; color: var(--muted); font-weight: 600; flex-shrink: 0; }
+  .rec-job-title { font-size: 12.5px; font-weight: 700; }
+  .rec-job-meta { font-size: 11px; color: var(--muted); }
+
+  /* Timeline */
+  .filter-row {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+  .filter-btn {
+    min-height: 30px;
+    padding: 0 10px;
+    border: 1px solid var(--shell-line);
+    border-radius: 6px;
+    background: var(--soft);
+    color: var(--pink-dark);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--font);
+  }
+  .filter-btn.active {
+    background: var(--pink);
+    border-color: var(--pink-dark);
+    color: #fff;
+  }
+  .date-list { display: flex; flex-direction: column; gap: 5px; }
+  .date-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 9px;
+    border: 1px dashed var(--dash);
+    border-radius: 8px;
+    background: var(--soft);
+    cursor: pointer;
+  }
+  .date-item.done { opacity: 0.55; text-decoration: line-through; }
+  .date-pill {
+    min-width: 44px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #fff;
+    background: var(--tag-pink);
+    padding: 2px 5px;
+    border-radius: 5px;
+    flex-shrink: 0;
+  }
+  .date-pill.life { background: var(--tag-lilac); }
+  .date-body { flex: 1; min-width: 0; }
+  .date-title { font-size: 12px; font-weight: 700; }
+  .date-sub { font-size: 11px; color: var(--muted); }
+
+  .cy-footer {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    padding: 4px 0 2px;
+  }
+
+  .cy-tabs-desktop { display: none; }
+
+  /* Desktop classic Cyworld side-by-side layout with spring rings + right vertical tabs */
+  @media (min-width: 720px) {
+    .cy-tabs-mobile { display: none; }
+    .cy-shell {
+      padding-right: 68px;
+    }
+    .cy-book {
+      display: grid;
+      grid-template-columns: 230px 20px minmax(0, 1fr);
+      gap: 0;
+      align-items: stretch;
+    }
+    .cy-profile-row {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .cy-dday-pill {
+      justify-content: center;
+    }
+    .cy-photo {
+      width: 170px;
+      height: 170px;
+    }
+    .cy-rings {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+      padding: 40px 0;
+    }
+    .cy-ring {
+      width: 22px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #F8F8F8, #C9B2BC);
+      border: 1px solid #B08F9E;
+      position: relative;
+      z-index: 3;
+      margin: 0 -2px;
+    }
+    .news-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+    .cy-tabs-desktop {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      position: absolute;
+      right: 0;
+      top: 52px;
+      width: 70px;
+      z-index: 1;
+    }
+    .cy-tabs-desktop .cy-tab {
+      border-radius: 0 9px 9px 0;
+      border: 1.5px solid var(--pink-dark);
+      border-left: none;
+      justify-content: flex-start;
+      padding: 0 10px;
+      min-height: 36px;
+    }
+    .cy-tabs-desktop .cy-tab.active {
+      border-color: var(--shell-line);
+      border-left: 1.5px solid var(--paper);
+      margin-left: -2px;
+    }
+  }
+
+  /* Material Design 8dp grid + 온글잎 박다현체 */
+  body, button, input, select, textarea, h1, h2, h3, a {
+    font-family: 'Ownglyph_ParkDaHyun', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  }
+  body { font-size: 16px; line-height: 1.45; }
+  .cy-outer { padding: 12px; }
+  .cy-dashed { padding: 12px; gap: 12px; }
+  .cy-left { padding: 16px; gap: 12px; }
+  .cy-right { padding: 16px; gap: 20px; }
+  .sec-head { margin-bottom: 12px; padding-bottom: 6px; }
+  .sec-head h2 { font-size: 18px; }
+  .cy-title { font-size: 21px; }
+  .cy-counts { font-size: 14px; }
+  .cy-tab { min-height: 40px; padding: 0 14px; font-size: 15px; }
+  .cy-mini-btn { min-height: 40px; font-size: 15px; }
+  .check-item { padding: 12px 14px; gap: 12px; }
+  .check-title { font-size: 16px; }
+  .check-sub { font-size: 13.5px; }
+  .rec-job { padding: 14px 16px; gap: 4px; }
+  .rec-job-co { font-size: 16px; }
+  .rec-job-title { font-size: 15.5px; }
+  .rec-job-meta { font-size: 13.5px; }
+  .date-item { padding: 12px 14px; gap: 12px; }
+  .date-title { font-size: 15.5px; }
+  .date-sub { font-size: 13.5px; }
+  .news-item { font-size: 15.5px; }
+  .nc-cell { padding: 8px 10px; font-size: 14.5px; }
+  .cat-jump { min-height: 36px; padding: 0 12px; font-size: 14.5px; }
+  .cy-dday-pill { font-size: 15px; }
+
+
+  /* Distinct soft pastel colors for Updated news badges (북마크 / 공고 / 일정) */
+  .b-bm { background: #FDE5EE !important; color: #BA4A77 !important; }
+  .b-job { background: #DFEEFF !important; color: #356CA3 !important; }
+  .b-ev { background: #DFF5EE !important; color: #2F7564 !important; }
+  /* Plain metadata text (M3/HIG: non-interactive labels must not look like buttons) */
+  .sec-note, .cy-counts, .cy-bio-sub { background: transparent !important; border: 0 !important; }
+
+
+  .sec-head { margin-bottom: 10px !important; align-items: baseline !important; }
+  .filter-row { gap: 8px !important; margin-bottom: 12px !important; }
+  .filter-btn { min-height: 36px !important; padding: 0 12px !important; }
+  .rec-job { padding: 14px 16px !important; border-radius: 12px !important; }
+
+
+  /* === FONT LOCK: prevent reverting to system font on any tab/control === */
+  html, body, button, input, select, textarea, a, h1, h2, h3, p, span, div, b, li {
+    font-family: "Ownglyph_ParkDaHyun", -apple-system, BlinkMacSystemFont, sans-serif !important;
+  }
+
+
+  /* === COMPACT MOOD SELECT: tight gap between mood text and arrow === */
+  #cy-mood-select {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    border: 0 !important;
+    background-color: transparent !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23BA4A77' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 2px center !important;
+    background-size: 10px 6px !important;
+    padding: 2px 15px 2px 2px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    color: var(--ink) !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    outline: none !important;
+    text-align: right !important;
+    text-align-last: right !important;
+  }
+
+
+  /* === IOS WEBAPP REFRESH BUTTON (force cache-bust reload) === */
+  .cy-head { position: relative !important; }
+  .cy-refresh-btn {
+    border: 0 !important;
+    background: transparent !important;
+    color: #BA4A77 !important;
+    width: 26px !important;
+    height: 26px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+    border-radius: 50% !important;
+  }
+  .cy-head .cy-refresh-btn {
+    position: absolute !important;
+    top: 2px !important;
+    right: 2px !important;
+  }
+  .cy-refresh-btn:active {
+    background: rgba(201, 94, 137, 0.14) !important;
+  }
+  .cy-refresh-btn svg {
+    width: 15px !important;
+    height: 15px !important;
+    display: block !important;
+  }
+  .cy-refresh-btn.spin svg {
+    animation: cySpin 0.6s linear infinite;
+  }
+  @keyframes cySpin { to { transform: rotate(360deg); } }
+
+
+  /* === INTERACTIVE MONTHLY CALENDAR === */
+  .cal-box {
+    background: #FFFFFF;
+    border: 1.5px solid #E3A7C1;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 12px;
+  }
+  .cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .cal-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #BA4A77;
+  }
+  .cal-nav {
+    border: 1px solid #E3A7C1;
+    background: #FDF1F6;
+    color: #BA4A77;
+    border-radius: 6px;
+    width: 28px;
+    height: 26px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    text-align: center;
+  }
+  .cal-dow {
+    font-size: 11px;
+    color: #8F5A72;
+    font-weight: 700;
+    padding: 3px 0;
+  }
+  .cal-dow.sun { color: #D4587A; }
+  .cal-dow.sat { color: #5E89C9; }
+  .cal-cell {
+    min-height: 36px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    font-size: 12.5px;
+    color: var(--ink);
+    padding: 2px 0;
+  }
+  .cal-cell.empty { cursor: default; }
+  .cal-cell.today { background: #FDF1F6; font-weight: 700; color: #BA4A77; }
+  .cal-cell.selected { border-color: #C95E89; background: #FCEAF1; font-weight: 700; }
+  .cal-dots { display: flex; gap: 2px; height: 5px; }
+  .cal-dot { width: 5px; height: 5px; border-radius: 50%; background: #E682A9; }
+  .cal-dot.mine { background: #5E9AC9; }
+  .cal-day-panel {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #E3A7C1;
+  }
+  .cal-day-head {
+    font-size: 13px;
+    font-weight: 700;
+    color: #BA4A77;
+    margin-bottom: 6px;
+  }
+  .cal-add-form {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .cal-add-input {
+    flex: 1;
+    min-width: 0;
+    height: 34px;
+    border: 1.5px solid #E3A7C1;
+    border-radius: 8px;
+    padding: 0 9px;
+    font-size: 12.5px;
+    color: var(--ink);
+    outline: none;
+  }
+  .cal-add-btn {
+    height: 34px;
+    padding: 0 11px;
+    border: 1.5px solid #C95E89;
+    border-radius: 8px;
+    background: #E682A9;
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .cal-ev-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 6px;
+    border-radius: 6px;
+    background: #FDF7FA;
+    font-size: 12.5px;
+    margin-bottom: 4px;
+  }
+  .cal-ev-del {
+    border: 0;
+    background: transparent;
+    color: #B48A9D;
+    font-size: 11px;
+    cursor: pointer;
+  }
+
+
+  /* === UNIFIED TODO INSIDE CALENDAR PAGE === */
+  .todo-form { display: flex; gap: 6px; margin-bottom: 8px; align-items: center; }
+  .todo-input {
+    flex: 1; min-width: 0; height: 36px; border: 1.5px solid #E3A7C1;
+    border-radius: 8px; background: #FFFFFF; padding: 0 10px; font-size: 13px; color: var(--ink); outline: none;
+  }
+  .todo-input:focus { border-color: #C95E89; }
+  .todo-add-btn {
+    height: 36px; padding: 0 12px; border: 1.5px solid #C95E89; border-radius: 8px;
+    background: #E682A9; color: #FFFFFF; font-size: 13px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+  }
+  .check-list { display: flex; flex-direction: column; gap: 6px; }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 8px; background: #FFFFFF;
+    border: 1.5px solid #E3A7C1; border-radius: 9px; padding: 8px 10px; cursor: pointer;
+  }
+  .check-item.done { opacity: 0.58; }
+  .check-item.done .ci-title { text-decoration: line-through; }
+  .ci-box {
+    width: 18px; height: 18px; border: 1.5px solid #C95E89; border-radius: 5px;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 12px; color: #C95E89;
+    flex-shrink: 0; margin-top: 1px; background: #FDF1F6;
+  }
+  .ci-body { flex: 1; min-width: 0; }
+  .ci-title { font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .ci-sub { font-size: 11.5px; color: #8F5A72; line-height: 1.35; margin-top: 1px; }
+  .ci-del { border: 0; background: transparent; color: #B48A9D; font-size: 11px; cursor: pointer; padding: 2px 4px; flex-shrink: 0; }
+  .cal-edit-btn {
+    border: 1px solid #E3A7C1; background: #FFFFFF; color: #BA4A77;
+    border-radius: 8px; min-height: 34px; padding: 0 13px; font-size: 13px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; line-height: 1; cursor: pointer;
+  }
+  .cal-edit-btn.on { background: #E682A9; border-color: #C95E89; color: #FFFFFF; }
+  .cal-ev-acts { display: inline-flex; gap: 6px; flex-shrink: 0; }
+  .cal-ev-act {
+    border: 1px solid #E3A7C1; background: #FFFFFF; color: #BA4A77;
+    border-radius: 8px; min-height: 34px; padding: 0 11px; font-size: 13px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; line-height: 1; cursor: pointer;
+  }
+  .cal-ev-act.del { color: #C4526D; }
+  .cal-ev-row { cursor: pointer; }
+  .cal-ev-row.done { opacity: 0.6; }
+  .cal-ev-row.done .cal-ev-txt { text-decoration: line-through; color: #9A7485; }
+
+
+  /* === SUBPAGES: hide repeated profile sidebar & expand main content full width === */
+  .cy-left, .cy-rings { display: none !important; }
+  .cy-book, .cy-body { display: block !important; grid-template-columns: 1fr !important; }
+  .cy-right { width: 100% !important; max-width: 100% !important; }
+
+
+  /* === SUBPAGE CLEAN HEADER: back link + refresh only (hide TODAY|TOTAL/title/url) === */
+  .cy-head .cy-counts, .cy-head .cy-title, .cy-head .cy-url { display: none !important; }
+  .cy-tabs-mobile, .cy-tabs-desktop { display: none !important; }
+  .sub-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 0 6px;
+  }
+  .sub-back-link {
+    background: transparent;
+    border: 0;
+    color: #111111;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 2px 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .sub-page-title {
+    margin: 0 0 8px;
+    font-size: 19px;
+    font-weight: 700;
+    color: #1F1319;
+  }
+  .cy-head .cy-refresh-btn {
+    position: static !important;
+  }
+
+
+  /* === SHOW SAME 6 TOP TABS ON SUBPAGES, REMOVE BACK LINK === */
+  .cy-tabs-mobile { display: flex !important; }
+  @media (min-width: 720px) {
+    .cy-tabs-mobile { display: none !important; }
+    .cy-tabs-desktop { display: flex !important; }
+  }
+  .sub-back-link { display: none !important; }
+  .sub-top-bar { justify-content: flex-end !important; padding: 0 !important; margin-bottom: -24px !important; position: relative !important; z-index: 4 !important; }
+  .sub-page-title { padding-right: 34px !important; }
+  @media (max-width: 719px) {
+    .cy-tabs-mobile {
+      flex-wrap: nowrap !important;
+      gap: 3px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      -webkit-overflow-scrolling: touch !important;
+      scrollbar-width: none !important;
+      position: relative !important;
+      z-index: 2 !important;
+      align-items: flex-end !important;
+    }
+    .cy-tabs-mobile::-webkit-scrollbar { display: none !important; }
+    .cy-tabs-mobile .cy-tab {
+      flex-shrink: 0 !important;
+      white-space: nowrap !important;
+      margin: 0 !important;
+      padding: 7px 11px !important;
+      border-radius: 10px 10px 0 0 !important;
+      border: 1.5px solid #C95E89 !important;
+      border-bottom: 0 !important;
+    }
+    .cy-tabs-mobile .cy-tab.active {
+      background: #FFFFFF !important;
+      border: 1.5px solid #E09BB8 !important;
+      border-bottom: 0 !important;
+      color: #BA4A77 !important;
+      position: relative !important;
+      z-index: 3 !important;
+      padding-bottom: 8.5px !important;
+      margin-bottom: -1.5px !important;
+    }
+    .cy-outer {
+      border-radius: 0 0 12px 12px !important;
+      border-top: 1.5px solid #E09BB8 !important;
+      margin-top: 0 !important;
+      position: relative !important;
+      z-index: 1 !important;
+    }
+  }
+
+
+  /* === EQUAL HEIGHT 6 TABS (no active tab clipping!) === */
+  @media (max-width: 719px) {
+    .cy-tabs-mobile {
+      overflow-x: auto !important;
+      overflow-y: visible !important;
+      align-items: flex-end !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      gap: 3px !important;
+    }
+    .cy-tabs-mobile .cy-tab,
+    .cy-tabs-mobile .cy-tab.active {
+      height: 36px !important;
+      padding: 0 12px !important;
+      margin: 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-sizing: border-box !important;
+      font-size: 13px !important;
+      line-height: 1 !important;
+      border-radius: 10px 10px 0 0 !important;
+      border-bottom: 0 !important;
+      flex-shrink: 0 !important;
+    }
+    .cy-outer {
+      border-radius: 0 0 12px 12px !important;
+      border-top: 1.5px solid #E09BB8 !important;
+      margin-top: 0 !important;
+    }
+  }
+
+
+  /* === FINAL POLISH: refresh placement, equal generous tabs (홈 min-width), smooth binder corners === */
+  .cy-url { padding-right: 30px !important; }
+  .cy-head .cy-refresh-btn {
+    position: absolute !important;
+    top: 50% !important;
+    right: 2px !important;
+    transform: translateY(-50%) !important;
+  }
+  .cy-outer {
+    border: 2px solid #E09BB8 !important;
+    box-sizing: border-box !important;
+  }
+  .cy-dashed {
+    border-radius: 8px !important;
+    border: 1.5px dashed #E3A7C1 !important;
+    box-sizing: border-box !important;
+  }
+  @media (max-width: 719px) {
+    .cy-tabs-mobile {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      align-items: flex-end !important;
+      gap: 3px !important;
+      padding: 0 10px 0 0 !important;
+      margin: 0 !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      -webkit-overflow-scrolling: touch !important;
+      scrollbar-width: none !important;
+      position: relative !important;
+      z-index: 2 !important;
+    }
+    .cy-tabs-mobile::-webkit-scrollbar { display: none !important; }
+    .cy-tabs-mobile .cy-tab,
+    .cy-tabs-mobile .cy-tab.active {
+      flex: 0 0 auto !important;
+      min-width: 54px !important;
+      height: 38px !important;
+      min-height: 38px !important;
+      padding: 0 12px !important;
+      margin: 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-sizing: border-box !important;
+      font-size: 13.5px !important;
+      font-weight: 700 !important;
+      line-height: 1 !important;
+      border-radius: 10px 10px 0 0 !important;
+      border-bottom: 0 !important;
+      white-space: nowrap !important;
+    }
+    .cy-tabs-mobile .cy-tab {
+      background: #E682A9 !important;
+      color: #FFFFFF !important;
+      border: 1.5px solid #C95E89 !important;
+      border-bottom: 0 !important;
+    }
+    .cy-tabs-mobile .cy-tab.active {
+      background: #FFFFFF !important;
+      color: #BA4A77 !important;
+      border: 1.5px solid #E09BB8 !important;
+      border-bottom: 0 !important;
+    }
+    .cy-outer {
+      border-radius: 0 10px 12px 12px !important;
+      border-top: 2px solid #E09BB8 !important;
+      margin-top: 0 !important;
+    }
+  }
+
+
+  /* === SATISFYING PINK COMPLETED TO-DO STYLING === */
+  .check-item.done {
+    opacity: 1 !important;
+    background: #FCE4EE !important;
+    border-color: #E682A9 !important;
+  }
+  .check-item.done .ci-box {
+    background: #E682A9 !important;
+    border-color: #C95E89 !important;
+    color: #FFFFFF !important;
+  }
+  .check-item.done .ci-title {
+    color: #A0466C !important;
+    text-decoration: line-through !important;
+  }
+  .check-item.done .ci-sub {
+    color: #BA6D8D !important;
+  }
+
+
+  /* === IDENTICAL WIDTH ACROSS ALL 5 PAGES (no jump when clicking 홈 vs other tabs) === */
+  html { overflow-y: scroll !important; }
+  body { margin: 0 !important; }
+  .cy-shell {
+    width: 100% !important;
+    max-width: 920px !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+  }
+  .cy-outer {
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .cy-tabs-desktop .cy-tab,
+  .cy-tabs-desktop .cy-tab.active {
+    width: 70px !important;
+    margin-left: 0 !important;
+    box-sizing: border-box !important;
+  }
+  @media (max-width: 719px) {
+    .cy-tabs-mobile .cy-tab,
+    .cy-tabs-mobile .cy-tab.active {
+      flex: 1 0 0px !important;
+      min-width: 0 !important;
+      width: auto !important;
+      padding: 0 4px !important;
+      margin: 0 !important;
+      height: 38px !important;
+      min-height: 38px !important;
+      font-size: 13px !important;
+      text-align: center !important;
+    }
+    .cy-tabs-mobile {
+      padding: 0 !important;
+      gap: 2px !important;
+      overflow: hidden !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+    }
+  }
+
+
+  /* === SLIM FIXED WIDTH FOR 홈 TAB (same whether active or inactive) === */
+  @media (max-width: 719px) {
+    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228v2"],
+    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228v2"].active {
+      flex: 0 0 46px !important;
+      width: 46px !important;
+      min-width: 46px !important;
+      max-width: 46px !important;
+      padding: 0 !important;
+    }
+  }
+
+
+  /* === CALENDAR HEART MARKERS (pink = general, yellow = prize) === */
+  .cal-dots {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    height: 11px !important;
+    line-height: 1 !important;
+  }
+  .cal-heart {
+    font-size: 9px !important;
+    line-height: 1 !important;
+    color: #E682A9 !important;
+  }
+  .cal-heart.prize {
+    color: #F0B82C !important;
+  }
+
+
+  /* === FULL HEART WRAP AROUND CALENDAR DATE NUMBER === */
+  .cal-cell {
+    position: relative !important;
+    min-height: 38px !important;
+  }
+  .cal-cell.has-ev,
+  .cal-cell.has-prize {
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 34px 32px !important;
+  }
+  .cal-cell.has-ev {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 34'%3E%3Cpath d='M18 31s-13-7.6-15.6-16.4C.6 8.4 4.8 3 10.6 3c3.2 0 5.9 1.8 7.4 4.5C19.5 4.8 22.2 3 25.4 3 31.2 3 35.4 8.4 33.6 14.6 31 23.4 18 31 18 31z' fill='%23FFD6E7' stroke='%23E682A9' stroke-width='1.6'/%3E%3C/svg%3E") !important;
+  }
+  .cal-cell.has-prize {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 34'%3E%3Cpath d='M18 31s-13-7.6-15.6-16.4C.6 8.4 4.8 3 10.6 3c3.2 0 5.9 1.8 7.4 4.5C19.5 4.8 22.2 3 25.4 3 31.2 3 35.4 8.4 33.6 14.6 31 23.4 18 31 18 31z' fill='%23FFF0A8' stroke='%23E8B426' stroke-width='1.6'/%3E%3C/svg%3E") !important;
+  }
+  .cal-cell.has-both {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 34'%3E%3Cpath d='M18 31s-13-7.6-15.6-16.4C.6 8.4 4.8 3 10.6 3c3.2 0 5.9 1.8 7.4 4.5C19.5 4.8 22.2 3 25.4 3 31.2 3 35.4 8.4 33.6 14.6 31 23.4 18 31 18 31z' fill='%23FFD6E7' stroke='%23E8B426' stroke-width='2'/%3E%3C/svg%3E") !important;
+  }
+  .cal-cell.has-ev .cal-num,
+  .cal-cell.has-prize .cal-num {
+    font-weight: 700 !important;
+    position: relative !important;
+    z-index: 1 !important;
+    padding-bottom: 2px !important;
+  }
+  .cal-cell .cal-dots { display: none !important; }
+
+
+  /* === REVERT TO CUTE MINI HEARTS BELOW DATE NUMBER === */
+  .cal-cell.has-ev,
+  .cal-cell.has-prize,
+  .cal-cell.has-both {
+    background-image: none !important;
+  }
+  .cal-cell .cal-dots {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    height: 11px !important;
+    line-height: 1 !important;
+  }
+  .cal-cell.has-ev .cal-num,
+  .cal-cell.has-prize .cal-num {
+    padding-bottom: 0 !important;
+  }
+
+
+  /* === COMPACT 7 TABS ON MOBILE (홈 · 캘린더 · 북마크 · 활동 · 독서 · 위시 · 프로필) === */
+  @media (max-width: 719px) {
+    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228v2"],
+    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228v2"].active {
+      flex: 0 0 36px !important; width: 36px !important; min-width: 36px !important; max-width: 36px !important;
+    }
+    .cy-tabs-mobile .cy-tab,
+    .cy-tabs-mobile .cy-tab.active {
+      font-size: 12px !important;
+      padding: 0 2px !important;
+    }
+  }
+
+
+  /* === REMOVE NESTED DASHED BOX + CLEAN BREATHING MARGINS === */
+  .cy-dashed {
+    border: none !important;
+    padding: 4px !important;
+    border-radius: 12px !important;
+  }
+  .cy-sheet, .cy-right, .cy-left {
+    padding: 14px 14px 18px !important;
+  }
+  @media (max-width: 719px) {
+    .cy-outer { padding: 8px 6px 24px !important; }
+    .cy-shell { border-radius: 16px !important; padding: 8px 8px 12px !important; }
+    .cy-dashed { padding: 2px !important; }
+    .cy-sheet, .cy-right, .cy-left {
+      padding: 14px 12px 18px !important;
+    }
+    .cy-body, .cy-book { gap: 10px !important; }
+  }
+
+
+  /* === FIX RIGHTMOST ACTIVE TAB (프로필) FLUSH ALIGNMENT ON 7-TAB MOBILE BAR === */
+  @media (max-width: 719px) {
+    .cy-tabs-mobile {
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+      gap: 2px !important;
+      padding: 0 2px !important;
+      margin: 0 0 -1.5px !important;
+      overflow: hidden !important;
+    }
+    .cy-tabs-mobile .cy-tab,
+    .cy-tabs-mobile .cy-tab.active {
+      flex: 1 1 0 !important;
+      min-width: 0 !important;
+      width: auto !important;
+      font-size: 11.5px !important;
+      padding: 0 1px !important;
+      letter-spacing: -0.02em !important;
+      box-sizing: border-box !important;
+      white-space: nowrap !important;
+      text-align: center !important;
+      margin: 0 !important;
+    }
+    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228v2"],
+    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228v2"].active {
+      flex: 0 0 34px !important;
+      width: 34px !important;
+      min-width: 34px !important;
+      max-width: 34px !important;
+    }
+    .cy-tabs-mobile .cy-tab.active {
+      position: relative !important;
+      z-index: 2 !important;
+      border-bottom-color: #FFFFFF !important;
+    }
+  }
+
+
+  /* === UNIFIED MARGINS ACROSS ALL 7 PAGES (slightly wider & zero double-padding) === */
+  .cy-outer { padding: 20px 16px 36px !important; box-sizing: border-box !important; }
+  .cy-shell {
+    width: 100% !important; max-width: 920px !important; margin: 0 auto !important;
+    padding: 12px 12px 16px !important; border-radius: 16px !important; box-sizing: border-box !important;
+  }
+  .cy-dashed { border: none !important; padding: 0 !important; }
+  .cy-right, .cy-left { padding: 16px 16px 20px !important; box-sizing: border-box !important; }
+  .wrap { padding: 16px 16px 20px !important; box-sizing: border-box !important; }
+  .hero { padding: 0 0 8px !important; }
+  .grid-sheet { padding: 12px 12px 16px !important; }
+  @media (max-width: 719px) {
+    .cy-outer { padding: 12px 10px 28px !important; }
+    .cy-shell { padding: 10px 10px 14px !important; border-radius: 16px !important; }
+    .cy-dashed { padding: 0 !important; }
+    .cy-right, .cy-left { padding: 16px 14px 20px !important; }
+    .wrap { padding: 16px 14px 20px !important; }
+    .hero { padding: 0 0 8px !important; }
+    .grid-sheet { padding: 12px 12px 16px !important; }
+  }
+
+
+  /* === SOHEE MINI-HOMEPAGE UNIFIED DESIGN SYSTEM TOKENS === */
+  :root {
+    --ds-pink-main: #E682A9;
+    --ds-pink-deep: #C95E89;
+    --ds-pink-ink: #BA4A77;
+    --ds-pink-soft: #FCEBF2;
+    --ds-line: #E3A7C1;
+    --ds-line-soft: #F0D6E2;
+    --ds-ink: #2D1B24;
+    --ds-sub: #8F5A72;
+    --ds-r-shell: 16px;
+    --ds-r-card: 12px;
+    --ds-r-btn: 8px;
+    --ds-r-badge: 6px;
+  }
+
+  /* 1. Typography scale (온글잎 박다현체) */
+  h2, .sec-head h2, .sub-page-title {
+    font-size: 18px !important;
+    color: var(--ds-pink-ink) !important;
+    line-height: 1.3 !important;
+  }
+  .card-title, .bk-title, .job-company, .wish-title {
+    font-size: 15px !important;
+    color: var(--ds-ink) !important;
+  }
+  .news-item, .check-label, .gb-msg, .todo-text, .bk-memo, .cal-ev-txt {
+    font-size: 14px !important;
+  }
+  .sec-note, .bk-author, .bk-meta-row, .bk-label, .prof-label, .job-role, .gb-meta {
+    font-size: 12px !important;
+    color: var(--ds-sub) !important;
+  }
+  .cy-badge, .bk-status-badge, .src-badge {
+    font-size: 11px !important;
+    border-radius: var(--ds-r-badge) !important;
+  }
+
+  /* 2. Unified corner radius (remove stray pill 999px buttons) */
+  .cy-shell { border-radius: var(--ds-r-shell) !important; }
+  .cy-right, .cy-left, .grid-sheet, .bk-card, .bk-shelf-box, .bk-day-sheet,
+  .prof-field, .wish-card, .job-card, .sec-card, .gb-item {
+    border-radius: var(--ds-r-card) !important;
+  }
+
+  /* 3. Unified standard button & pill size (height 34px, radius 8px, 13px) */
+  button,
+  .btn, .edit-btn, .visited-btn, .bm-visited-btn, .chip, .bk-pill, .bk-add-btn,
+  .bk-seg-btn, .bk-search-btn, .bk-cal-nav, .bk-close-btn,
+  .job-act-btn, .contest-btn, .gb-btn, .gb-del-btn, .gb-mgr-btn,
+  .cal-edit-btn, .cal-nav-btn, .wish-btn, .wish-del-btn,
+  #cat-tabs .tab, .count-pill {
+    border-radius: var(--ds-r-btn) !important;
+    font-size: 13px !important;
+    box-sizing: border-box !important;
+  }
+  .visited-btn, .bm-visited-btn, .edit-btn, .bk-pill, .bk-add-btn, .bk-search-btn,
+  .job-act-btn, .contest-btn, .gb-btn, .gb-del-btn, .gb-mgr-btn,
+  .cal-edit-btn, .wish-btn, .wish-del-btn, #cat-tabs .tab {
+    min-height: 34px !important;
+    height: 34px !important;
+    padding: 0 12px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+  }
+  /* Main CTA buttons (save/submit) */
+  .prof-save-btn, .prof-reset-btn, .bk-save-btn, .bk-del-btn, .gb-submit, .wish-add-btn {
+    min-height: 40px !important;
+    height: 40px !important;
+    border-radius: var(--ds-r-btn) !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    box-sizing: border-box !important;
+  }
+  /* Square icon buttons */
+  .bk-cal-nav, .bk-close-btn, .cal-nav-btn, #refresh-btn {
+    width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 !important;
+    border-radius: var(--ds-r-btn) !important;
+  }
+
+  /* 4. Unified inputs & selects */
+  input[type="text"], input[type="number"], input[type="url"], input[type="date"],
+  select, textarea, .bk-input, .bk-select, .prof-input, .gb-input, .wish-input {
+    border-radius: var(--ds-r-btn) !important;
+    border-color: var(--ds-line) !important;
+    font-size: 13.5px !important;
+    box-sizing: border-box !important;
+  }
+  input[type="text"], input[type="number"], input[type="url"], input[type="date"],
+  select, .bk-input, .bk-select, .prof-input, .gb-input, .wish-input {
+    height: 38px !important;
+  }
+
+  /* 5. Consistent brand colors on primary & active buttons */
+  .bk-add-btn, .bk-save-btn, .bk-search-btn, .bk-seg-btn.active,
+  .prof-save-btn, .gb-submit, .wish-add-btn,
+  .visited-btn.done, .bm-visited-btn.done, .job-act-btn.active, #cat-tabs .tab.active {
+    background-color: var(--ds-pink-main) !important;
+    border-color: var(--ds-pink-deep) !important;
+    color: #FFFFFF !important;
+  }
+
+
+  /* === LOCK HEADER & 7-TAB BAR PIXEL-IDENTICAL ACROSS ALL 7 PAGES (ZERO JUMP) === */
+  html {
+    overflow-y: scroll !important;
+    scrollbar-gutter: stable !important;
+  }
+  .cy-outer {
+    padding: 12px 10px 28px !important;
+  }
+  @media (min-width: 720px) {
+    .cy-outer { padding: 20px 16px 36px !important; }
+  }
+  .cy-shell {
+    width: 100% !important;
+    max-width: 920px !important;
+    margin: 0 auto !important;
+    padding: 10px 10px 14px !important;
+  }
+  .cy-top, .cy-topbar {
+    min-height: 36px !important;
+    height: 36px !important;
+    display: flex !important;
+    align-items: center !important;
+    margin: 0 0 8px !important;
+    padding: 0 40px 0 4px !important;
+    box-sizing: border-box !important;
+  }
+  .cy-tabs-mobile {
+    display: flex !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    margin: 0 0 -1px !important;
+    padding: 0 !important;
+    gap: 2px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+  @media (min-width: 720px) {
+    .cy-tabs-mobile { display: none !important; }
+  }
+  .cy-tabs-mobile .cy-tab,
+  .cy-tabs-mobile .cy-tab.active {
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    line-height: 36px !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    padding: 0 1px !important;
+    margin: 0 !important;
+    border-width: 1.5px !important;
+    border-style: solid !important;
+    border-radius: 8px 8px 0 0 !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+  }
+  .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228v2"],
+  .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228v2"].active {
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+  }
+  /* Desktop vertical tabs locked identical too */
+  @media (min-width: 720px) {
+    .cy-tabs .cy-tab,
+    .cy-tabs .cy-tab.active {
+      height: 36px !important;
+      line-height: 34px !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      padding: 0 10px !important;
+      box-sizing: border-box !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+  }
+
+
+  /* === SOFT PINK ACTIVE TAB + SEAMLESS BORDER + ZERO RIGHT-EDGE CLIPPING === */
+  .cy-tabs-mobile .cy-tab {
+    background: #F6DCE7 !important;
+    color: #8F5A72 !important;
+    border-color: #E3A7C1 !important;
+    border-bottom: 1.5px solid #E3A7C1 !important;
+  }
+  .cy-tabs-mobile .cy-tab.active {
+    background: #FCEBF2 !important;
+    color: #BA4A77 !important;
+    border-color: #C95E89 !important;
+    border-bottom-color: #FCEBF2 !important;
+    position: relative !important;
+    z-index: 3 !important;
+  }
+  @media (max-width: 719px) {
+    .cy-tabs-mobile {
+      display: flex !important;
+      gap: 1px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      overflow: visible !important;
+      box-sizing: border-box !important;
+    }
+    .cy-tabs-mobile .cy-tab,
+    .cy-tabs-mobile .cy-tab.active {
+      flex: 1 1 0 !important;
+      min-width: 0 !important;
+      font-size: 11px !important;
+      padding: 0 !important;
+      letter-spacing: -0.03em !important;
+      border-width: 1.5px !important;
+      border-radius: 7px 7px 0 0 !important;
+      white-space: nowrap !important;
+      text-align: center !important;
+      box-sizing: border-box !important;
+    }
+    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228v2"],
+    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228v2"].active {
+      flex: 0 0 32px !important;
+      width: 32px !important;
+      min-width: 32px !important;
+      max-width: 32px !important;
+    }
+  }
+  @media (min-width: 720px) {
+    .cy-tabs .cy-tab {
+      background: #F6DCE7 !important;
+      color: #8F5A72 !important;
+      border-color: #E3A7C1 !important;
+    }
+    .cy-tabs .cy-tab.active {
+      background: #FCEBF2 !important;
+      color: #BA4A77 !important;
+      border-color: #C95E89 !important;
+      border-left-color: #FCEBF2 !important;
+    }
+  }
+
+
+  /* === FINAL TAB COLORS: INACTIVE DEEP PINK / ACTIVE SOFT PINK + NO BOTTOM LINE === */
+  .cy-tabs-mobile .cy-tab,
+  .cy-tabs .cy-tab {
+    background: #E682A9 !important;
+    color: #FFFFFF !important;
+    border: 1.5px solid #C95E89 !important;
+    border-bottom: 1.5px solid #C95E89 !important;
+    text-decoration: none !important;
+  }
+  .cy-tabs-mobile .cy-tab.active {
+    background: #FCEBF2 !important;
+    color: #BA4A77 !important;
+    border: 1.5px solid #E3A7C1 !important;
+    border-bottom: none !important;
+    border-bottom-color: transparent !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+    position: relative !important;
+    z-index: 4 !important;
+  }
+  .cy-tabs .cy-tab.active {
+    background: #FCEBF2 !important;
+    color: #BA4A77 !important;
+    border: 1.5px solid #E3A7C1 !important;
+    border-left: none !important;
+    text-decoration: none !important;
+  }
+
+
+  /* === AUTHORITATIVE 7-TAB LOCK: CSS GRID (ZERO CLIPPING) + EXPLICIT :not(.active) === */
+  @media (max-width: 719px) {
+    .cy-tabs-mobile {
+      display: grid !important;
+      grid-template-columns: 30px repeat(6, minmax(0, 1fr)) !important;
+      gap: 2px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 36px !important;
+      min-height: 36px !important;
+      max-height: 36px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: visible !important;
+      box-sizing: border-box !important;
+    }
+    .cy-tabs-mobile .cy-tab,
+    .cy-tabs-mobile .cy-tab.active,
+    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228v2"],
+    .cy-tabs-mobile .cy-tab[href="./index.html?v=20261228v2"].active {
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      height: 36px !important;
+      min-height: 36px !important;
+      max-height: 36px !important;
+      line-height: 34px !important;
+      font-size: 11px !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.04em !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border-radius: 7px 7px 0 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: clip !important;
+      box-sizing: border-box !important;
+    }
+  }
+  .cy-tabs-mobile .cy-tab:not(.active),
+  .cy-tabs-mobile .cy-tab:not(.active):link,
+  .cy-tabs-mobile .cy-tab:not(.active):visited,
+  .cy-tabs-mobile .cy-tab:not(.active):hover,
+  .cy-tabs-mobile .cy-tab:not(.active):focus,
+  .cy-tabs .cy-tab:not(.active),
+  .cy-tabs .cy-tab:not(.active):link,
+  .cy-tabs .cy-tab:not(.active):visited,
+  .cy-tabs .cy-tab:not(.active):hover,
+  .cy-tabs .cy-tab:not(.active):focus {
+    background: #E682A9 !important;
+    background-color: #E682A9 !important;
+    color: #FFFFFF !important;
+    border: 1.5px solid #C95E89 !important;
+    text-decoration: none !important;
+    opacity: 1 !important;
+  }
+  .cy-tabs-mobile .cy-tab.active,
+  .cy-tabs-mobile .cy-tab.active:visited,
+  .cy-tabs-mobile .cy-tab.active:hover {
+    background: #FCEBF2 !important;
+    background-color: #FCEBF2 !important;
+    color: #BA4A77 !important;
+    border: 1.5px solid #E3A7C1 !important;
+    border-bottom: none !important;
+    text-decoration: none !important;
+    opacity: 1 !important;
+    z-index: 5 !important;
+  }
+  .cy-tabs .cy-tab.active,
+  .cy-tabs .cy-tab.active:visited,
+  .cy-tabs .cy-tab.active:hover {
+    background: #FCEBF2 !important;
+    background-color: #FCEBF2 !important;
+    color: #BA4A77 !important;
+    border: 1.5px solid #E3A7C1 !important;
+    border-left: none !important;
+    text-decoration: none !important;
+    opacity: 1 !important;
+  }
+
+
+  
+  /* === VERIFIED PIXEL-IDENTICAL SHELL FROM REAL BROWSER SCREENSHOT (MATCHES bookmarks.html 1:1) === */
+  html, body {
+    overflow-x: hidden !important;
+    max-width: 100% !important;
+  }
+  body {
+    margin: 0 !important;
+    padding: 12px 10px calc(28px + env(safe-area-inset-bottom)) !important;
+    background-color: #F6DCE7 !important;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.58) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.58) 1px, transparent 1px) !important;
+    background-size: 16px 16px !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+    box-sizing: border-box !important;
+  }
+  @media (min-width: 720px) {
+    body { padding: 20px 16px 36px !important; }
+  }
+  .cy-shell, .cy-shell-bm {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 920px !important;
+    margin: 0 auto !important;
+    padding: 10px !important;
+    background: #FBEBF1 !important;
+    border: 2px solid #E09BB8 !important;
+    border-radius: 14px !important;
+    box-sizing: border-box !important;
+    box-shadow: 0 4px 16px rgba(186, 74, 119, 0.14) !important;
+  }
+  @media (min-width: 720px) {
+    .cy-shell, .cy-shell-bm {
+      padding: 12px 68px 12px 12px !important;
+    }
+  }
+  .cy-outer {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .cy-right, .cy-left, .cy-shell-bm .wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 14px 12px 18px !important;
+    background: #FFFFFF !important;
+    border: 1.5px solid #E09BB8 !important;
+    border-radius: 10px !important;
+    box-sizing: border-box !important;
+    box-shadow: none !important;
+  }
+  @media (min-width: 720px) {
+    .cy-right, .cy-left, .cy-shell-bm .wrap {
+      padding: 16px 16px 20px !important;
+    }
+  }
+
+
+  /* === MASTER UNIFIED PC + MOBILE PINK BINDER & TABS (ALL 7 PAGES) === */
+  html, body {
+    overflow-x: hidden !important;
+    max-width: 100% !important;
+  }
+  body {
+    margin: 0 !important;
+    padding: 12px 10px calc(28px + env(safe-area-inset-bottom)) !important;
+    background-color: #F6DCE7 !important;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.58) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.58) 1px, transparent 1px) !important;
+    background-size: 16px 16px !important;
+    font-size: 13px !important;
+    box-sizing: border-box !important;
+  }
+  .cy-shell, .cy-shell-bm {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 920px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+  }
+  .cy-outer, .bm-outer-frame {
+    position: relative !important;
+    z-index: 2 !important;
+    background: #FBEBF1 !important;
+    border: 2px solid #E09BB8 !important;
+    border-radius: 0 0 14px 14px !important;
+    padding: 10px !important;
+    box-shadow: 0 4px 16px rgba(186, 74, 119, 0.14) !important;
+    box-sizing: border-box !important;
+  }
+  .cy-right, .cy-left, .cy-shell-bm .wrap {
+    background: #FFFFFF !important;
+    border: 1.5px solid #E09BB8 !important;
+    border-radius: 10px !important;
+    padding: 14px 12px 18px !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+  }
+  @media (max-width: 719px) {
+    .cy-tabs-desktop { display: none !important; }
+    .cy-tabs-mobile {
+      margin-bottom: -2px !important;
+      position: relative !important;
+      z-index: 4 !important;
+    }
+    .cy-tabs-mobile .cy-tab.active,
+    .cy-shell-bm .cy-tabs-mobile .cy-tab.active {
+      background: #FBEBF1 !important;
+      background-color: #FBEBF1 !important;
+      color: #BA4A77 !important;
+      border-bottom: 2px solid #FBEBF1 !important;
+    }
+  }
+  @media (min-width: 720px) {
+    body { padding: 20px 16px 36px !important; }
+    .cy-tabs-mobile { display: none !important; }
+    .cy-shell, .cy-shell-bm {
+      padding: 0 68px 0 0 !important;
+    }
+    .cy-outer, .bm-outer-frame {
+      border-radius: 14px !important;
+      padding: 14px !important;
+    }
+    .cy-right, .cy-left, .cy-shell-bm .wrap {
+      padding: 16px 18px 20px !important;
+    }
+    .cy-tabs-desktop {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 4px !important;
+      position: absolute !important;
+      right: 2px !important;
+      top: 44px !important;
+      width: 68px !important;
+      z-index: 3 !important;
+    }
+    .cy-tabs-desktop .cy-tab {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      height: 38px !important;
+      padding: 0 6px !important;
+      background: #E682A9 !important;
+      color: #FFFFFF !important;
+      border: 1.5px solid #C95E89 !important;
+      border-left: none !important;
+      border-radius: 0 10px 10px 0 !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      text-decoration: none !important;
+      white-space: nowrap !important;
+      box-sizing: border-box !important;
+    }
+    .cy-tabs-desktop .cy-tab.active {
+      background: #FBEBF1 !important;
+      color: #BA4A77 !important;
+      border: 2px solid #E09BB8 !important;
+      border-left: 2px solid #FBEBF1 !important;
+      margin-left: -2px !important;
+      width: 70px !important;
+    }
+    .cy-shell-bm .cy-refresh-btn {
+      top: 16px !important;
+      right: 84px !important;
+    }
+  }
+
+
+  /* === HOME UPDATED-NEWS COLOR RULES FOR CALENDAR HEARTS === */
+  .cal-heart.cat-custom  { color: #F29A63 !important; }
+  .cal-heart.cat-contest { color: #A98DE0 !important; }
+  .cal-heart.cat-survey  { color: #5AB892 !important; }
+  .cal-heart.cat-job     { color: #4A90C4 !important; }
+  .cal-heart.cat-pink    { color: #E682A9 !important; }
+  .cal-color-legend {
+    display: flex; flex-wrap: wrap; gap: 6px 10px;
+    justify-content: center; margin: 10px 0 4px;
+    font-size: 11px; color: #7E5668;
+  }
+  .cal-color-legend span { display: inline-flex; align-items: center; gap: 3px; }
+
+
+  /* === GOOGLE MATERIAL DESIGN 3 PC TYPOGRAPHY SCALE + LEFT-ALIGN D-DAY (720px+) === */
+  @media (min-width: 720px) {
+    /* Body Medium base */
+    body { font-size: 14px !important; line-height: 1.5 !important; }
+
+    /* Title Large: Page title */
+    .bm-topbar-title, .cy-page-title, .cy-name, h1 {
+      font-size: 22px !important; line-height: 28px !important; font-weight: 700 !important;
+    }
+    /* Title Medium: Section headings */
+    .sec-title, .cy-sec-title, h2, .section-title {
+      font-size: 16px !important; line-height: 24px !important; font-weight: 700 !important;
+    }
+    /* Title Small: Card / item titles */
+    .card-title, .bk-title, .job-title, .wish-title, .cal-ev-item, h3 {
+      font-size: 15px !important; line-height: 21px !important;
+    }
+    /* Body Medium: descriptions, bio, notes, inputs */
+    .card-desc, .cy-bio, .bk-meta, .bk-memo, .gb-msg, .check-text,
+    input, textarea, select {
+      font-size: 14px !important; line-height: 20px !important;
+    }
+    /* Label Large: buttons & tabs */
+    button, .btn, .cy-tabs-desktop .cy-tab, .bk-view-btn, .bk-add-btn {
+      font-size: 14px !important; line-height: 20px !important;
+    }
+    /* Label Medium/Small: badges, chips, captions, dates, legend */
+    .badge, .chip, .tag, .cat-pill, .sec-note, .cy-stats, .cy-dday,
+    .bk-date, .bk-status, .gb-time, .cal-color-legend, .cal-wd, .cy-footer {
+      font-size: 12px !important; line-height: 16px !important;
+    }
+
+    /* Left-align 도그 / 딸기 D-day & profile bio on PC */
+    .cy-dday-row, .cy-dday-list, .cy-dday, .cy-profile-meta,
+    .cy-bio, .cy-profile-text, .cy-left .cy-info {
+      text-align: left !important;
+      justify-content: flex-start !important;
+      align-items: flex-start !important;
+    }
+    .cy-dday-row, .cy-dday-list {
+      width: 100% !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 4px !important;
+    }
+    .cy-dday-item, .cy-dday {
+      text-align: left !important;
+      justify-content: flex-start !important;
+    }
+  }
+
+
+  /* === CRISP MALGUN GOTHIC FOR KAOMOJI (MOBILE + PC) === */
+  .kaomoji {
+    font-family: "Apple SD Gothic Neo", "Segoe UI", sans-serif !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap;
+  }
+
+</style>
+<link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
+<script src="./sync.js?v=20261228v3"></script>
+
+<style>
+/* === BOOKMARK INNER COMPONENT CSS === */
+
 @font-face {
   font-family: 'Ownglyph_ParkDaHyun';
   src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2') format('woff2');
@@ -28,48 +2005,9 @@
    * 선택: 1) 포토 필름·스크랩 북 — '소희의 딸기 홈'과 한 세트처럼 이어지는 딸기우유 파스텔 바탕(#FCEAF0) 위에
    * 인스타 실제 썸네일이 사진첩처럼 깔끔하게 보이고, 하단에 네이버 지도·영업시간·가격이 스티커 라벨처럼 붙는다.
    */
-  :root {
-    --ground: #FCEAF0;
-    --surface: #FFFDFC;
-    --surface-soft: #FFF4F8;
-    --line: #F0CFD9;
-    --ink: #4A2533;
-    --ink-muted: #7C5162;
-    --berry: #D94F7C;
-    --berry-dark: #B63A64;
-    --berry-soft: #FDE2EB;
-    --naver: #03974A;
-    --naver-soft: #E3F7EC;
-    --kakao: #3A2C00;
-    --kakao-bg: #FEE500;
-    --mint: #2E8B6E;
-    --mint-soft: #E3F6EE;
-    --shadow: 0 6px 18px rgba(155, 62, 95, 0.08);
-    --radius: 22px;
-    --font-display: 'Jua', 'Pretendard', sans-serif;
-    --font-body: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-  }
 
   @media (prefers-color-scheme: dark) {
-    :root {
-      --ground: #26181F;
-      --surface: #33212A;
-      --surface-soft: #3E2933;
-      --line: #543746;
-      --ink: #FCEBF1;
-      --ink-muted: #D2AFC0;
-      --berry: #F27CA2;
-      --berry-dark: #FF9CBA;
-      --berry-soft: #4F2A3B;
-      --naver: #4CE08D;
-      --naver-soft: #1E3E2F;
-      --mint: #6AD2AE;
-      --mint-soft: #1F3E33;
-      --shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
-    }
   }
-
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
   html, body {
     margin: 0;
@@ -79,10 +2017,6 @@
     font-family: var(--font-body);
     line-height: 1.46;
     overflow-x: hidden;
-  }
-
-  body {
-    padding: 16px 14px calc(38px + env(safe-area-inset-bottom));
   }
 
   .wrap {
@@ -515,23 +2449,7 @@
   }
 
   /* ── 확장 카테고리: 레시피 · 밈 · 유튜브 레퍼 ── */
-  :root {
-    --recipe: #C8641F;
-    --recipe-soft: #FFEADB;
-    --meme: #6D45C4;
-    --meme-soft: #EFE6FF;
-    --yt: #C62828;
-    --yt-soft: #FFE4E4;
-  }
   @media (prefers-color-scheme: dark) {
-    :root {
-      --recipe: #FFB27A;
-      --recipe-soft: #46301F;
-      --meme: #C3ABFF;
-      --meme-soft: #33294D;
-      --yt: #FF9A9A;
-      --yt-soft: #47282B;
-    }
   }
 
   .tab[data-cat="레시피"] { border-color: var(--recipe); color: var(--recipe); }
@@ -704,18 +2622,6 @@
   .hero h1 { font-size: clamp(18px, 5vw, 24px); white-space: nowrap; }
 
   /* --- Cyworld cool-pink unified skin (REAL #grid white sheet + seamless tabs + single thin divider) --- */
-  :root {
-    --ground: #F6DCE7;
-    --ground-deep: #F0CBD9;
-    --surface: #FFFFFF;
-    --surface-soft: #FFF4F8;
-    --line: #E09BB8;
-    --ink: #422533;
-    --ink-muted: #7C5868;
-    --berry: #E0709C;
-    --berry-dark: #BA4A77;
-    --berry-soft: #FDE5EE;
-  }
   html, body {
     background-color: #F6DCE7 !important;
     background-image:
@@ -868,7 +2774,6 @@
   body, button, input, select, textarea, h1, h2, h3, a, span, p {
     font-family: 'Ownglyph_ParkDaHyun', -apple-system, BlinkMacSystemFont, sans-serif !important;
   }
-  body { font-size: 16px; line-height: 1.45; }
   .wrap { padding: 16px !important; }
   .hero { padding: 4px 0 0 0 !important; margin-bottom: 0 !important; position: relative !important; z-index: 3 !important; }
   .hero h1 { font-size: clamp(22px, 6vw, 28px) !important; }
@@ -1245,8 +3150,6 @@
 
 
   /* === UNIFIED 6-TAB TOP BAR + ROUND CATEGORY FILTER PILLS (no double folder tabs!) === */
-  html { overflow-y: scroll !important; }
-  body { margin: 0 !important; padding: 10px 8px 36px !important; }
   .cy-shell-bm {
     width: 100%;
     max-width: 920px;
@@ -1303,7 +3206,6 @@
   }
   .cy-tabs-desktop { display: none; }
   @media (min-width: 720px) {
-    body { padding: 18px 16px 40px !important; }
     .cy-shell-bm { padding-right: 68px !important; }
     .cy-tabs-mobile { display: none !important; }
     .cy-tabs-desktop {
@@ -1551,20 +3453,6 @@
 
 
   /* === SOHEE MINI-HOMEPAGE UNIFIED DESIGN SYSTEM TOKENS === */
-  :root {
-    --ds-pink-main: #E682A9;
-    --ds-pink-deep: #C95E89;
-    --ds-pink-ink: #BA4A77;
-    --ds-pink-soft: #FCEBF2;
-    --ds-line: #E3A7C1;
-    --ds-line-soft: #F0D6E2;
-    --ds-ink: #2D1B24;
-    --ds-sub: #8F5A72;
-    --ds-r-shell: 16px;
-    --ds-r-card: 12px;
-    --ds-r-btn: 8px;
-    --ds-r-badge: 6px;
-  }
 
   /* 1. Typography scale (온글잎 박다현체) */
   h2, .sec-head h2, .sub-page-title {
@@ -1690,10 +3578,6 @@
 
 
   /* === LOCK HEADER & 7-TAB BAR PIXEL-IDENTICAL ACROSS ALL 7 PAGES (ZERO JUMP) === */
-  html {
-    overflow-y: scroll !important;
-    scrollbar-gutter: stable !important;
-  }
   .cy-outer {
     padding: 12px 10px 28px !important;
   }
@@ -2041,20 +3925,7 @@
     overflow-x: hidden !important;
     max-width: 100% !important;
   }
-  body {
-    margin: 0 !important;
-    padding: 12px 10px calc(28px + env(safe-area-inset-bottom)) !important;
-    background-color: #F6DCE7 !important;
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.58) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.58) 1px, transparent 1px) !important;
-    background-size: 16px 16px !important;
-    font-size: 13px !important;
-    line-height: 1.45 !important;
-    box-sizing: border-box !important;
-  }
   @media (min-width: 720px) {
-    body { padding: 20px 16px 36px !important; }
   }
   .cy-shell-bm {
     width: 100% !important;
@@ -2094,20 +3965,7 @@
     overflow-x: hidden !important;
     max-width: 100% !important;
   }
-  body {
-    margin: 0 !important;
-    padding: 12px 10px calc(28px + env(safe-area-inset-bottom)) !important;
-    background-color: #F6DCE7 !important;
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.58) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.58) 1px, transparent 1px) !important;
-    background-size: 16px 16px !important;
-    font-size: 13px !important;
-    line-height: 1.45 !important;
-    box-sizing: border-box !important;
-  }
   @media (min-width: 720px) {
-    body { padding: 20px 16px 36px !important; }
   }
   .cy-shell, .cy-shell-bm {
     position: relative !important;
@@ -2237,17 +4095,6 @@
     overflow-x: hidden !important;
     max-width: 100% !important;
   }
-  body {
-    margin: 0 !important;
-    padding: 12px 10px calc(28px + env(safe-area-inset-bottom)) !important;
-    background-color: #F6DCE7 !important;
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.58) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.58) 1px, transparent 1px) !important;
-    background-size: 16px 16px !important;
-    font-size: 13px !important;
-    box-sizing: border-box !important;
-  }
   .cy-shell, .cy-shell-bm {
     position: relative !important;
     width: 100% !important;
@@ -2293,7 +4140,6 @@
     }
   }
   @media (min-width: 720px) {
-    body { padding: 20px 16px 36px !important; }
     .cy-tabs-mobile { display: none !important; }
     .cy-shell, .cy-shell-bm {
       padding: 0 68px 0 0 !important;
@@ -2350,7 +4196,6 @@
   /* === GOOGLE MATERIAL DESIGN 3 PC TYPOGRAPHY SCALE + LEFT-ALIGN D-DAY (720px+) === */
   @media (min-width: 720px) {
     /* Body Medium base */
-    body { font-size: 14px !important; line-height: 1.5 !important; }
 
     /* Title Large: Page title */
     .bm-topbar-title, .cy-page-title, .cy-name, h1 {
@@ -2710,12 +4555,54 @@
     }
   }
 
+
+  /* === BOOKMARK INNER CONTENT CLEAN RESET INSIDE schedule.html .cy-right === */
+  .cy-right .wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+  .cy-right .hero {
+    padding: 0 0 10px 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .cy-right .grid-sheet {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  #cat-tabs .tab, .bm-chip, .cat-pill, .region-select, .sort-select {
+    border-radius: 8px !important;
+  }
+  .grid-sort-bar {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 6px 0 10px !important;
+  }
+  .grid-sort-bar select {
+    height: 34px !important;
+    border-radius: 8px !important;
+    background-color: #FFF7FA !important;
+    border: 1px solid #E8B5C9 !important;
+    color: #422533 !important;
+    padding: 0 10px !important;
+  }
+
 </style>
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
-<script src="./sync.js?v=20261228v3"></script>
 </head>
 <body>
-<div class="cy-shell-bm">
+<div class="cy-shell">
+  <!-- Mobile top folder tabs -->
   <nav class="cy-tabs-mobile" aria-label="미니홈피 메뉴">
     <a class="cy-tab" href="./index.html?v=20261228v2">홈</a>
     <a class="cy-tab" href="./schedule.html?v=20261228v2">캘린더</a>
@@ -2725,6 +4612,8 @@
     <a class="cy-tab" href="./books.html?v=20261228v2">독서</a>
     <a class="cy-tab" href="./profile.html?v=20261228v2">프로필</a>
   </nav>
+
+  <!-- Desktop right vertical folder tabs -->
   <nav class="cy-tabs-desktop" aria-label="미니홈피 메뉴">
     <a class="cy-tab" href="./index.html?v=20261228v2">홈</a>
     <a class="cy-tab" href="./schedule.html?v=20261228v2">캘린더</a>
@@ -2734,10 +4623,63 @@
     <a class="cy-tab" href="./books.html?v=20261228v2">독서</a>
     <a class="cy-tab" href="./profile.html?v=20261228v2">프로필</a>
   </nav>
-<div class="bm-outer-frame">
-  <div class="bm-inner-sheet">
-    <div class="bm-topbar"><span class="bm-topbar-title">북마크</span><button class="cy-refresh-btn" type="button" aria-label="새로고침" onclick="this.classList.add('spin');const u=new URL(location.href);u.searchParams.set('r',Date.now());location.replace(u.toString());"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button></div>
-    <div class="wrap">
+
+  <div class="cy-outer">
+    <div class="cy-dashed">
+      <div class="cy-head">
+        <div class="sub-top-bar">
+          <a class="sub-back-link" href="./index.html?v=20261228v2">← 미니홈피</a>
+          <button class="cy-refresh-btn" type="button" aria-label="새로고침" onclick="this.classList.add('spin');const u=new URL(location.href);u.searchParams.set('r',Date.now());location.replace(u.toString());"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button>
+        </div>
+        <h1 class="sub-page-title">북마크</h1>
+        
+        <div class="cy-counts">TODAY <b id="cy-today">1</b> &nbsp;|&nbsp; TOTAL <b id="cy-total">1</b></div>
+        <h1 class="cy-title">소희의 미니홈피 <span class="kaomoji">꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</span></h1>
+        <div class="cy-url">sdj04051.github.io/ig-bm-e61199647d80</div>
+      </div>
+
+      <div class="cy-book">
+        <!-- Left Cyworld Profile Sidebar -->
+        <aside class="cy-left">
+          <div class="cy-today">
+            <span class="cy-today-label">TODAY IS..</span>
+            <select id="cy-mood-select" aria-label="오늘 기분 선택">
+              <option value="🩷 행복">🩷 행복</option>
+              <option value="😊 설렘">😊 설렘</option>
+              <option value="🥰 기쁨">🥰 기쁨</option>
+              <option value="😌 평온">😌 평온</option>
+              <option value="🐱 딸기힐링">🐱 딸기힐링</option>
+              <option value="🔥 열일">🔥 열일</option>
+              <option value="🥱 피곤">🥱 피곤</option>
+              <option value="😢 우울">😢 우울</option>
+              <option value="😤 빡침">😤 빡침</option>
+            </select>
+          </div>
+
+          <div class="cy-profile-row">
+            <img class="cy-photo" src="./icon-512.png?v=2" alt="소희 프로필" />
+            <div class="cy-bio">
+              <strong>소희의 미니홈피 <span class="kaomoji">꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</span></strong>
+              <div class="cy-ddays">
+                <div class="cy-dday-pill"><span>🐶 도그</span><b id="dday-love">D+866</b></div>
+                <div class="cy-dday-pill"><span>🐱 딸기</span><b id="dday-cat">D+1943</b></div>
+              </div>
+
+            </div>
+          </div>
+        </aside>
+
+        <!-- Center spring rings (desktop) -->
+        <div class="cy-rings" aria-hidden="true">
+          <div class="cy-ring"></div>
+          <div class="cy-ring"></div>
+          <div class="cy-ring"></div>
+          <div class="cy-ring"></div>
+        </div>
+
+        <!-- Right Main Content Sheet -->
+        <main class="cy-right">
+<div class="wrap">
   <section class="hero">
     <div style="display:flex;align-items:center;justify-content:flex-end;width:100%;margin-bottom:2px;"><a class="home-back" href="./index.html?v=20261228v2">← 미니홈피</a></div>
     <div class="hero-row">
@@ -16580,8 +18522,12 @@ render();
 })();
 
 </script>
-  </div><!-- /.bm-inner-sheet -->
-</div><!-- /.bm-outer-frame -->
-</div><!-- /.cy-shell-bm -->
+  
+
+        </main>
+      </div><!-- /.cy-book -->
+    </div><!-- /.cy-dashed -->
+  </div><!-- /.cy-outer -->
+</div><!-- /.cy-shell -->
 </body>
 </html>
