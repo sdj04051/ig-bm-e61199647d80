@@ -2657,7 +2657,7 @@
         return "custom";
       };
       const _seenCats = new Set();
-      evs.forEach(t => _seenCats.add(_getEvCat(t)));
+      arr.forEach(t => _seenCats.add(_getEvCat(t)));
       ["custom", "contest", "survey", "job", "pink"].forEach(cat => {
         if (_seenCats.has(cat)) {
           const dt = document.createElement("span");
