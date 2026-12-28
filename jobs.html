@@ -1064,6 +1064,42 @@
     }
   }
 
+
+  .job-card {
+    background: #FFFFFF;
+    border: 1px solid #EED0DC;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+  }
+  .job-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .job-co { font-weight: 700; font-size: 13.5px; color: #2D1B24; }
+  .job-badge {
+    font-size: 11px;
+    font-weight: 700;
+    color: #BA4A77;
+    background: #FDEBF2;
+    border-radius: 6px;
+    padding: 2px 6px;
+    white-space: nowrap;
+  }
+  .job-role { font-size: 12.5px; color: #6E4A5A; line-height: 1.4; }
+  .job-actions { margin-top: 6px; }
+  .job-link {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #BA4A77;
+    text-decoration: none;
+    border-bottom: 1px solid #E682A9;
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
@@ -1074,7 +1110,7 @@
     <a class="cy-tab" href="./index.html">홈</a>
     <a class="cy-tab" href="./schedule.html">캘린더</a>
     <a class="cy-tab" href="./bookmarks.html?v=17">북마크</a>
-    <a class="cy-tab active" href="./jobs.html">채용</a>
+    <a class="cy-tab active" href="./jobs.html">활동</a>
     <a class="cy-tab" href="./wish.html">위시</a>
     <a class="cy-tab" href="./profile.html">프로필</a>
   </nav>
@@ -1084,7 +1120,7 @@
     <a class="cy-tab" href="./index.html">홈</a>
     <a class="cy-tab" href="./schedule.html">캘린더</a>
     <a class="cy-tab" href="./bookmarks.html?v=17">북마크</a>
-    <a class="cy-tab active" href="./jobs.html">채용</a>
+    <a class="cy-tab active" href="./jobs.html">활동</a>
     <a class="cy-tab" href="./wish.html">위시</a>
     <a class="cy-tab" href="./profile.html">프로필</a>
   </nav>
@@ -1096,7 +1132,7 @@
           <a class="sub-back-link" href="./index.html">← 미니홈피</a>
           <button class="cy-refresh-btn" type="button" aria-label="새로고침" onclick="this.classList.add('spin');const u=new URL(location.href);u.searchParams.set('r',Date.now());location.replace(u.toString());"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button>
         </div>
-        <h1 class="sub-page-title">채용</h1>
+        <h1 class="sub-page-title">활동</h1>
         
         <div class="cy-counts">TODAY <b id="cy-today">1</b> &nbsp;|&nbsp; TOTAL <b id="cy-total">1</b></div>
         <h1 class="cy-title">소희의 미니홈피 ꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</h1>
@@ -1164,6 +1200,55 @@
               </div>
             </div>
             <div id="jobs-rec-list" style="display:none;"></div>
+
+            <div class="sec-head" id="head-contest" style="margin-top:14px;cursor:pointer;">
+              <h2>🏆 공모전</h2>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="sec-note">4건</span>
+                <button class="job-fold-btn" id="fold-contest-btn" type="button">펼치기 ▾</button>
+              </div>
+            </div>
+            <div id="contest-list" style="display:none;">
+              <div class="job-card">
+                <div class="job-top"><span class="job-co">재정경제부 · 양극화 완화 정책제안</span><span class="job-badge">~12/31</span></div>
+                <div class="job-role">문화상품권 20,000원 × 200명 · 주관식 3문항</div>
+                <div class="job-actions"><a class="job-link" href="https://form.naver.com/response/Gd9NxO7tNxg" target="_blank" rel="noopener">네이버폼 바로가기 ↗</a></div>
+              </div>
+              <div class="job-card">
+                <div class="job-top"><span class="job-co">사랑의열매 · 배분사업 아이디어 공모전</span><span class="job-badge">~1/15</span></div>
+                <div class="job-role">총 600만 원 (7건) · A4 2매 제안서</div>
+                <div class="job-actions"><a class="job-link" href="https://www.chest-contest.co.kr/" target="_blank" rel="noopener">공모전 페이지 ↗</a></div>
+              </div>
+              <div class="job-card">
+                <div class="job-top"><span class="job-co">DACON · HUMAN IN THE LOOP</span><span class="job-badge">1차 ~1/4</span></div>
+                <div class="job-role">총 100만 원 + 채용 연계 · 1인 기획/UX·UI</div>
+                <div class="job-actions"><a class="job-link" href="https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026" target="_blank" rel="noopener">대회 페이지 ↗</a></div>
+              </div>
+              <div class="job-card">
+                <div class="job-top"><span class="job-co">위티배너 · 현수막 디자인 공모전</span><span class="job-badge">~12/31</span></div>
+                <div class="job-role">총 180만 원 + 참가상 아메리카노 · 레터박스 EPS</div>
+                <div class="job-actions"><a class="job-link" href="http://wittybanner.com" target="_blank" rel="noopener">샘플·신청서 ↗</a></div>
+              </div>
+            </div>
+
+            <div class="sec-head" id="head-survey" style="margin-top:14px;cursor:pointer;">
+              <h2>🎁 설문 · 이벤트</h2>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="sec-note">누적 134건</span>
+                <button class="job-fold-btn" id="fold-survey-btn" type="button">펼치기 ▾</button>
+              </div>
+            </div>
+            <div id="survey-list" style="display:none;">
+              <div class="job-card">
+                <div class="job-top"><span class="job-co">매일 저녁 8시 자동 추천</span><span class="job-badge">진행 중</span></div>
+                <div class="job-role">누적 응모 134건 · 공식 미당첨 3건 · 비대면 좌담회 & 무료 기프티콘</div>
+              </div>
+              <div class="job-card">
+                <div class="job-top"><span class="job-co">다가오는 유력 당첨 발표</span><span class="job-badge">예정</span></div>
+                <div class="job-role">12/29 다이소 5,000원 · 12/30 네이버페이 1만 · 12/31 GS25 2,000원 · 1/4 메가커피</div>
+              </div>
+            </div>
+
           </section>
         </main>
       </div>
@@ -1590,6 +1675,9 @@
     }
     bindFold("head-saved", "fold-saved-btn", "jobs-saved-list");
     bindFold("head-rec", "fold-rec-btn", "jobs-rec-list");
+    bindFold("head-contest", "fold-contest-btn", "contest-list");
+    bindFold("head-survey", "fold-survey-btn", "survey-list");
+
   })();
 
 </script>
