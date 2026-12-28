@@ -1954,6 +1954,41 @@
     border-radius: 0 !important;
   }
 
+
+  /* === REMOVE WHITE BACKGROUND BEHIND SORT/REGION CONTROLS === */
+  .grid-sort-bar, .grid-sort-bar * {
+    box-shadow: none !important;
+  }
+  .grid-sort-bar {
+    background: transparent !important;
+    border: none !important;
+    padding: 2px 0 8px !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 6px !important;
+    flex-wrap: nowrap !important;
+  }
+  #region-select, #district-select, #sort-select {
+    background-color: transparent !important;
+    border: 1px solid #E3A7C1 !important;
+    border-radius: 8px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    line-height: 30px !important;
+    padding: 0 22px 0 8px !important;
+    font-size: 12.5px !important;
+    color: #BA4A77 !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%23BA4A77' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 6px center !important;
+    width: auto !important;
+    flex-shrink: 0 !important;
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
