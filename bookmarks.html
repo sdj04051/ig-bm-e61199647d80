@@ -1108,6 +1108,46 @@
     color: #BA4A77 !important;
   }
 
+
+  /* === SCROLL-SAFE FLUSH TABS (no clipping/corner artifacts on horizontal scroll) === */
+  .tabs {
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 4px !important;
+    align-items: flex-end !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    position: relative !important;
+    z-index: 2 !important;
+  }
+  .tabs::-webkit-scrollbar {
+    display: none !important;
+  }
+  .tab {
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+    border-radius: 10px 10px 0 0 !important;
+    border: 1.5px solid #C95E89 !important;
+    border-bottom: 0 !important;
+    background: #E682A9 !important;
+    color: #FFFFFF !important;
+    min-height: 40px !important;
+    padding: 0 14px !important;
+  }
+  .tab.active {
+    background: #FFFFFF !important;
+    border: 1.5px solid #E09BB8 !important;
+    border-bottom: 0 !important;
+    color: #BA4A77 !important;
+  }
+  .grid-sheet {
+    border-radius: 0 0 12px 12px !important;
+    border-top: 1.5px solid #E09BB8 !important;
+    margin-top: 0 !important;
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
