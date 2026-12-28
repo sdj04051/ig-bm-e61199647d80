@@ -2209,6 +2209,66 @@
     .cy-right .grid-sheet { margin: -12px 0 0 0 !important; }
   }
 
+
+  /* === PERFECT SEAMLESS MOBILE ACTIVE TAB (ALL 7 PAGES) === */
+  @media (max-width: 719px) {
+    .cy-outer {
+      position: relative !important;
+      z-index: 0 !important;
+    }
+    .cy-tabs-mobile {
+      position: relative !important;
+      z-index: 30 !important;
+      overflow: visible !important;
+      margin-bottom: 0 !important;
+    }
+    .cy-tabs-mobile .cy-tab.active {
+      background: #FBEBF1 !important;
+      background-color: #FBEBF1 !important;
+      color: #BA4A77 !important;
+      border-top: 2px solid #E09BB8 !important;
+      border-left: 2px solid #E09BB8 !important;
+      border-right: 2px solid #E09BB8 !important;
+      border-bottom: 3px solid #FBEBF1 !important;
+      border-radius: 10px 10px 0 0 !important;
+      margin-bottom: -3px !important;
+      padding-bottom: 0 !important;
+      height: 41px !important;
+      min-height: 41px !important;
+      max-height: 41px !important;
+      line-height: 36px !important;
+      box-shadow: none !important;
+      position: relative !important;
+      z-index: 35 !important;
+    }
+  }
+
+
+  /* === RESTORE UNIFIED 방문완료 BUTTON BOX ON bookmarks.html === */
+  .card .visit-btn, .card .btn-visit, .card .card-visit, .card button.visit,
+  .card .card-top button, .card-head button, button[data-visit], .visited-btn {
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 12px !important;
+    border-radius: 8px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    border: 1.5px solid #E8B5C9 !important;
+    background: #FFF7FA !important;
+    color: #BA4A77 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+  }
+  .card .visit-btn.visited, .card .btn-visit.visited, .card .card-visit.visited,
+  .card .card-top button.is-visited, .card .card-top button.visited, .visited-btn.active {
+    background: #E682A9 !important;
+    border-color: #E682A9 !important;
+    color: #FFFFFF !important;
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 <script src="./sync.js?v=20261228v3"></script>
