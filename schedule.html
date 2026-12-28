@@ -1466,6 +1466,94 @@
     color: #FFFFFF !important;
   }
 
+
+  /* === LOCK HEADER & 7-TAB BAR PIXEL-IDENTICAL ACROSS ALL 7 PAGES (ZERO JUMP) === */
+  html {
+    overflow-y: scroll !important;
+    scrollbar-gutter: stable !important;
+  }
+  .cy-outer {
+    padding: 12px 10px 28px !important;
+  }
+  @media (min-width: 720px) {
+    .cy-outer { padding: 20px 16px 36px !important; }
+  }
+  .cy-shell {
+    width: 100% !important;
+    max-width: 920px !important;
+    margin: 0 auto !important;
+    padding: 10px 10px 14px !important;
+  }
+  .cy-top, .cy-topbar {
+    min-height: 36px !important;
+    height: 36px !important;
+    display: flex !important;
+    align-items: center !important;
+    margin: 0 0 8px !important;
+    padding: 0 40px 0 4px !important;
+    box-sizing: border-box !important;
+  }
+  .cy-tabs-mobile {
+    display: flex !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    margin: 0 0 -1px !important;
+    padding: 0 !important;
+    gap: 2px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+  @media (min-width: 720px) {
+    .cy-tabs-mobile { display: none !important; }
+  }
+  .cy-tabs-mobile .cy-tab,
+  .cy-tabs-mobile .cy-tab.active {
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    line-height: 36px !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    padding: 0 1px !important;
+    margin: 0 !important;
+    border-width: 1.5px !important;
+    border-style: solid !important;
+    border-radius: 8px 8px 0 0 !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+  }
+  .cy-tabs-mobile .cy-tab[href="./index.html"],
+  .cy-tabs-mobile .cy-tab[href="./index.html"].active {
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+  }
+  /* Desktop vertical tabs locked identical too */
+  @media (min-width: 720px) {
+    .cy-tabs .cy-tab,
+    .cy-tabs .cy-tab.active {
+      height: 36px !important;
+      line-height: 34px !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      padding: 0 10px !important;
+      box-sizing: border-box !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
