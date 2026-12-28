@@ -1096,19 +1096,19 @@
               <h2>⭐ 북마크 · 지원한 채용</h2>
               <div style="display:flex;align-items:center;gap:8px;">
                 <span class="sec-note" id="job-saved-cnt">0건</span>
-                <button class="job-fold-btn" id="fold-saved-btn" type="button">접기 ▴</button>
+                <button class="job-fold-btn" id="fold-saved-btn" type="button">펼치기 ▾</button>
               </div>
             </div>
-            <div id="jobs-saved-list"></div>
+            <div id="jobs-saved-list" style="display:none;"></div>
 
             <div class="sec-head" id="head-rec" style="margin-top:14px;cursor:pointer;">
               <h2>💡 추천 채용</h2>
               <div style="display:flex;align-items:center;gap:8px;">
                 <span class="sec-note" id="job-rec-cnt">0건</span>
-                <button class="job-fold-btn" id="fold-rec-btn" type="button">접기 ▴</button>
+                <button class="job-fold-btn" id="fold-rec-btn" type="button">펼치기 ▾</button>
               </div>
             </div>
-            <div id="jobs-rec-list"></div>
+            <div id="jobs-rec-list" style="display:none;"></div>
           </section>
         </main>
       </div>
@@ -1522,7 +1522,7 @@
       const btn = document.getElementById(btnId);
       const list = document.getElementById(listId);
       if (!head || !btn || !list) return;
-      let open = true;
+      let open = false;
       function toggle() {
         open = !open;
         list.style.display = open ? "" : "none";
