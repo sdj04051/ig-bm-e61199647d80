@@ -1558,7 +1558,7 @@
     badges.appendChild(srcTag);
 
     const statusLabelMap = { planned: "지원예정", applied: "지원완료", review: "검토", skip: "미지원" };
-    const showStatus = (section === "rec" && statusLabelMap[st]) ? statusLabelMap[st] : (section === "applied" ? j.status : "");
+    const showStatus = (statusLabelMap[st] && (section === "rec" || section === "bm")) ? statusLabelMap[st] : (section === "applied" ? j.status : "");
     if (showStatus) {
       const bd = document.createElement("span");
       bd.className = "job-badge" + (st === "applied" || j.status === "진행중" ? " applied" : "");
@@ -1645,6 +1645,17 @@
     const aCnt = document.getElementById("job-applied-cnt");
     const bCnt = document.getElementById("job-bm-cnt");
     const rCnt = document.getElementById("job-rec-cnt");
+    const statuses = loadStatuses();
+    const promotedFromRec = REC_JOBS.filter(j => {
+      const st = statuses[j.id] || "";
+      return st === "review" || st === "planned" || st === "applied";
+    });
+    const remainingRec = REC_JOBS.filter(j => {
+      const st = statuses[j.id] || "";
+      return !(st === "review" || st === "planned" || st === "applied");
+    });
+    const allBookmarks = promotedFromRec.concat(BOOKMARK_JOBS);
+
     if (appHost) {
       appHost.innerHTML = "";
       APPLIED_JOBS.forEach(j => appHost.appendChild(makeJobCard(j, "applied")));
@@ -1652,13 +1663,13 @@
     }
     if (bmHost) {
       bmHost.innerHTML = "";
-      BOOKMARK_JOBS.forEach(j => bmHost.appendChild(makeJobCard(j, "bm")));
-      if (bCnt) bCnt.textContent = `${BOOKMARK_JOBS.length}건`;
+      allBookmarks.forEach(j => bmHost.appendChild(makeJobCard(j, "bm")));
+      if (bCnt) bCnt.textContent = `${allBookmarks.length}건`;
     }
     if (recHost) {
       recHost.innerHTML = "";
-      REC_JOBS.forEach(j => recHost.appendChild(makeJobCard(j, "rec")));
-      if (rCnt) rCnt.textContent = `${REC_JOBS.length}건`;
+      remainingRec.forEach(j => recHost.appendChild(makeJobCard(j, "rec")));
+      if (rCnt) rCnt.textContent = `${remainingRec.length}건`;
     }
   }
   renderJobs();
