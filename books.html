@@ -1388,6 +1388,56 @@
     }
   }
 
+
+  /* === REAL COVER VERTICAL SPINES (별책 스타일 입체 책등) === */
+  .bk-spine.has-cover {
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    border-top: 2px solid rgba(255,255,255,0.75) !important;
+    border-left: 1px solid rgba(255,255,255,0.45) !important;
+    border-right: 1px solid rgba(45,27,36,0.24) !important;
+    box-shadow:
+      inset 4px 0 6px rgba(255,255,255,0.22),
+      inset -5px 0 8px rgba(0,0,0,0.22),
+      2px 0 5px rgba(45,27,36,0.14) !important;
+    overflow: hidden;
+  }
+  .bk-spine.has-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(255,255,255,0.22) 0%,
+      rgba(255,255,255,0.03) 18%,
+      rgba(0,0,0,0.0) 68%,
+      rgba(0,0,0,0.24) 100%
+    );
+    pointer-events: none;
+  }
+  .bk-spine.has-cover .bk-spine-title {
+    position: relative;
+    z-index: 1;
+    color: #FFFFFF !important;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.78), 0 0 2px rgba(0,0,0,0.65);
+    background: rgba(35,20,28,0.34);
+    border-radius: 3px;
+    padding: 4px 1px;
+    font-size: 10.5px;
+    max-height: 118px;
+  }
+  .bk-spine.has-cover .bk-spine-dot {
+    position: relative;
+    z-index: 1;
+    background: rgba(255,255,255,0.9);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  }
+  .bk-spine.has-cover .bk-spine-ribbon { z-index: 2; }
+  .bk-shelf-plank {
+    box-shadow: 0 4px 10px rgba(186,74,119,0.16), inset 0 2px 3px rgba(255,255,255,0.55) !important;
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
@@ -2111,8 +2161,14 @@
       const h = Math.max(128, Math.min(156, 128 + ((b.title.length * 7) % 28)));
       sp.style.width = w + "px";
       sp.style.height = h + "px";
-      sp.style.background = b.color || "#F7DCE6";
-      sp.style.color = fgFor(b.color);
+      if (b.cover) {
+        sp.classList.add("has-cover");
+        sp.style.backgroundImage = 'url("' + b.cover.replace(/"/g, '%22') + '")';
+        sp.style.backgroundColor = b.color || "#F7DCE6";
+      } else {
+        sp.style.background = b.color || "#F7DCE6";
+        sp.style.color = fgFor(b.color);
+      }
       if (b.status === "reading") {
         const rb = document.createElement("div");
         rb.className = "bk-spine-ribbon";
