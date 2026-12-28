@@ -1744,7 +1744,7 @@
       { id: "witty_20261231", type: "공모전", title: "위티배너 · 현수막 디자인 공모전", sub: "총 180만 원 + 참가상 아메리카노 · 레터박스 EPS", badge: "~12/31", due: "2026-12-31", url: "http://wittybanner.com", urlLabel: "샘플·신청서 ↗" }
     ];
     const MANUAL_SURVEYS = [
-      { id: "samchully_20261227", type: "설문", title: "삼천리그룹 설문", sub: "AI 응답 금지 문구로 자동 응모 보류 (직접 제출 필요)", badge: "수기", due: "2026-12-31", url: "", urlLabel: "" }
+      { id: "samchully_20261227", type: "설문", title: "삼천리그룹 온라인 사보 12월호 퀴즈·설문", sub: "오늘(12/28) 23:59 마감 · 메가MGC커피 20명 · 정답: ① 누빈다, 코일즈 (AI 응답 금지로 직접 제출)", badge: "수기", due: "2026-12-28", url: "https://moaform.com/q/0X8bTc", urlLabel: "모아폼 바로가기 ↗" }
     ];
 
     let store = {};
@@ -1849,6 +1849,19 @@
         const mark = st === "reviewing" ? " [캘린더 추가됨]" : "";
         txt.textContent = "• " + it.title + " — " + it.sub + mark;
         row.appendChild(txt);
+        if (it.url) {
+          const lnkWrap = document.createElement("div");
+          lnkWrap.className = "job-actions";
+          lnkWrap.style.marginTop = "2px";
+          const a = document.createElement("a");
+          a.className = "job-link";
+          a.href = it.url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = it.urlLabel || "바로가기 ↗";
+          lnkWrap.appendChild(a);
+          row.appendChild(lnkWrap);
+        }
         row.appendChild(buildBtns(it));
         listEl.appendChild(row);
       });
