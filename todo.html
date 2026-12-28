@@ -772,26 +772,18 @@
 
         <!-- Right Main Content Sheet -->
         <main class="cy-right">
-          <!-- TO-DO LIST (daily routine) -->
+          <!-- TO-DO LIST (unified daily + custom) -->
           <section id="todo-sec">
             <div class="sec-head">
               <h2>TO-DO LIST</h2>
-              <span class="sec-note">누르면 저장돼요</span>
-            </div>
-            <div class="check-list" id="daily-list"></div>
-          </section>
-
-          <!-- MY TO-DO (add / check / delete) -->
-          <section>
-            <div class="sec-head">
-              <h2>MY TO-DO</h2>
-              <span class="sec-note" id="todo-count">0/0</span>
+              <span class="sec-note" id="todo-count">0/3</span>
             </div>
             <form class="todo-form" id="todo-form">
               <input class="todo-input" id="todo-input" type="text" placeholder="" aria-label="할 일 입력" autocomplete="off" />
               <button class="todo-add-btn" type="submit">추가</button>
             </form>
-            <div class="check-list" id="todo-list"></div>
+            <div class="check-list" id="daily-list"></div>
+            <div class="check-list" id="todo-list" style="margin-top:8px;"></div>
           </section>
         </main>
       </div>
