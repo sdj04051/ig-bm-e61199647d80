@@ -695,6 +695,77 @@
   }
 
   .hero h1 { font-size: clamp(18px, 5vw, 24px); white-space: nowrap; }
+
+  /* --- Cyworld cool-pink unified skin --- */
+  :root {
+    --ground: #F6DCE7;
+    --ground-deep: #F0CBD9;
+    --surface: #FFFFFF;
+    --surface-soft: #FFF4F8;
+    --line: #E09BB8;
+    --ink: #422533;
+    --ink-muted: #7C5868;
+    --berry: #E0709C;
+    --berry-dark: #BA4A77;
+    --berry-soft: #FDE5EE;
+  }
+  html, body {
+    background-color: #F6DCE7 !important;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.58) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.58) 1px, transparent 1px) !important;
+    background-size: 16px 16px !important;
+  }
+  .wrap {
+    background: #FBEBF1;
+    border: 2px solid #E09BB8;
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: 0 4px 16px rgba(186, 74, 119, 0.14);
+  }
+  .hero {
+    border: 1.5px dashed #E3A7C1 !important;
+    border-radius: 10px !important;
+    background: #FFFFFF !important;
+    box-shadow: none !important;
+  }
+  .hero h1 {
+    color: #BA4A77 !important;
+    font-size: clamp(18px, 5vw, 22px) !important;
+    white-space: nowrap !important;
+  }
+  .card {
+    border: 1.5px dashed #E3A7C1 !important;
+    border-radius: 10px !important;
+    background: #FFFFFF !important;
+    box-shadow: none !important;
+  }
+  .home-back {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #111111 !important;
+  }
+  .tab {
+    border-radius: 8px 8px 0 0 !important;
+    border-color: #E09BB8 !important;
+  }
+  .tab.active {
+    background: #E0709C !important;
+    border-color: #BA4A77 !important;
+    color: #FFFFFF !important;
+  }
+  .count-pill {
+    background: #FDE5EE !important;
+    color: #BA4A77 !important;
+    border: 1px dashed #E09BB8 !important;
+  }
+  .search, .sort-select {
+    border-color: #E09BB8 !important;
+    border-radius: 8px !important;
+    background: #FFF4F8 !important;
+  }
+
 </style>
 </head>
 <body>
