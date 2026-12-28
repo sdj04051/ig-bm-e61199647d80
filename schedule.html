@@ -918,6 +918,9 @@
     display: inline-flex; align-items: center; justify-content: center; line-height: 1; cursor: pointer;
   }
   .cal-ev-act.del { color: #C4526D; }
+  .cal-ev-row { cursor: pointer; }
+  .cal-ev-row.done { opacity: 0.6; }
+  .cal-ev-row.done .cal-ev-txt { text-decoration: line-through; color: #9A7485; }
 
 
   /* === SUBPAGES: hide repeated profile sidebar & expand main content full width === */
@@ -1663,7 +1666,19 @@
       row.appendChild(del);
       row.addEventListener("click", () => {
         const arr = loadCustomTodos();
-        if (arr[idx]) { arr[idx].done = !arr[idx].done; saveCustomTodos(arr); renderCustomTodos(); updateTodoCount(); }
+        if (arr[idx]) {
+          const nextDone = !arr[idx].done;
+          arr[idx].done = nextDone;
+          saveCustomTodos(arr);
+          if (String(arr[idx].text || "").includes("지샘터")) {
+            const cd = loadCalDone();
+            cd["2026-12-30::[반납] 지샘터 도서관 책 3권 마감"] = nextDone;
+            saveCalDone(cd);
+            if (typeof renderCalDay === "function") renderCalDay();
+          }
+          renderCustomTodos();
+          updateTodoCount();
+        }
       });
       host.appendChild(row);
     });
@@ -1748,6 +1763,20 @@
   function saveCalMap(obj) {
     try { localStorage.setItem(CAL_KEY_V2, JSON.stringify(obj)); } catch {}
   }
+  const CAL_DONE_KEY = "sohee_cal_done_v1";
+  function loadCalDone() {
+    try { return JSON.parse(localStorage.getItem(CAL_DONE_KEY) || "{}") || {}; } catch { return {}; }
+  }
+  function saveCalDone(obj) {
+    try { localStorage.setItem(CAL_DONE_KEY, JSON.stringify(obj)); } catch {}
+  }
+  function isJisaemteoTodoDone() {
+    try {
+      const arr = loadCustomTodos();
+      const hit = arr.find(t => String(t.text || "").includes("지샘터"));
+      return hit ? !!hit.done : false;
+    } catch { return false; }
+  }
   function renderCalDay() {
     const head = document.getElementById("cal-day-head");
     const host = document.getElementById("cal-day-list");
@@ -1756,6 +1785,7 @@
     head.textContent = `${Number(mm)}월 ${Number(dd)}일 일정`;
     const map = loadCalMap();
     const list = Array.isArray(map[calSelected]) ? map[calSelected] : [];
+    const doneMap = loadCalDone();
     host.innerHTML = "";
     if (!list.length) {
       const emp = document.createElement("div");
@@ -1765,13 +1795,37 @@
       return;
     }
     list.forEach((txt, idx) => {
+      const evKey = `${calSelected}::${txt}`;
+      const isLib = String(txt).includes("지샘터");
+      const isDone = isLib ? (doneMap[evKey] === true || isJisaemteoTodoDone()) : !!doneMap[evKey];
       const r = document.createElement("div");
-      r.className = "cal-ev-row";
+      r.className = "cal-ev-row" + (isDone ? " done" : "");
       const sp = document.createElement("span");
+      sp.className = "cal-ev-txt";
       sp.style.flex = "1";
       sp.style.minWidth = "0";
       sp.textContent = txt.includes("당첨발표") ? "💛 " + txt : "🩷 " + txt;
       r.appendChild(sp);
+      r.addEventListener("click", (e) => {
+        if (e.target && e.target.closest(".cal-ev-acts")) return;
+        const nextDone = !isDone;
+        const cd = loadCalDone();
+        cd[evKey] = nextDone;
+        saveCalDone(cd);
+        if (isLib) {
+          const arr = loadCustomTodos();
+          let changed = false;
+          arr.forEach(t => {
+            if (String(t.text || "").includes("지샘터")) { t.done = nextDone; changed = true; }
+          });
+          if (changed) {
+            saveCustomTodos(arr);
+            renderCustomTodos();
+            updateTodoCount();
+          }
+        }
+        renderCalDay();
+      });
       if (calEditMode) {
         const acts = document.createElement("span");
         acts.className = "cal-ev-acts";
