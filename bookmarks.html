@@ -752,8 +752,10 @@
   .toolbar {
     background: transparent !important;
     border: 0 !important;
-    padding: 0 0 10px !important;
+    padding: 0 0 0 0 !important;
     margin: 0 !important;
+    position: relative !important;
+    z-index: 3 !important;
     box-shadow: none !important;
   }
   .search, .sort-select {
@@ -763,11 +765,12 @@
   }
   /* Folder tabs seamlessly joined to top of the white #grid sheet */
   .tabs {
-    padding: 0 8px !important;
-    margin: 0 0 -1.5px 0 !important;
-    position: relative;
-    z-index: 3;
+    padding: 0 8px 0 8px !important;
+    margin: 0 0 -2px 0 !important;
+    position: relative !important;
+    z-index: 3 !important;
     gap: 3px !important;
+    align-items: flex-end !important;
   }
   .tab {
     border-radius: 8px 8px 0 0 !important;
@@ -782,7 +785,7 @@
   .tab.active {
     background: #FFFFFF !important;
     border-color: #E09BB8 !important;
-    border-bottom-color: #FFFFFF !important;
+    border-bottom: 2px solid #FFFFFF !important;
     color: #BA4A77 !important;
   }
   /* ONE clean white sheet containing all cards, separated by crisp full-width thin dashed lines */
@@ -795,6 +798,7 @@
     border-radius: 10px !important;
     padding: 6px 14px !important;
     margin: 0 !important;
+    margin-top: 0 !important;
     gap: 0 !important;
     box-shadow: none !important;
     position: relative;
