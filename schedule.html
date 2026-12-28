@@ -1297,6 +1297,45 @@
     .cy-body, .cy-book { gap: 10px !important; }
   }
 
+
+  /* === FIX RIGHTMOST ACTIVE TAB (프로필) FLUSH ALIGNMENT ON 7-TAB MOBILE BAR === */
+  @media (max-width: 719px) {
+    .cy-tabs-mobile {
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+      gap: 2px !important;
+      padding: 0 2px !important;
+      margin: 0 0 -1.5px !important;
+      overflow: hidden !important;
+    }
+    .cy-tabs-mobile .cy-tab,
+    .cy-tabs-mobile .cy-tab.active {
+      flex: 1 1 0 !important;
+      min-width: 0 !important;
+      width: auto !important;
+      font-size: 11.5px !important;
+      padding: 0 1px !important;
+      letter-spacing: -0.02em !important;
+      box-sizing: border-box !important;
+      white-space: nowrap !important;
+      text-align: center !important;
+      margin: 0 !important;
+    }
+    .cy-tabs-mobile .cy-tab[href="./index.html"],
+    .cy-tabs-mobile .cy-tab[href="./index.html"].active {
+      flex: 0 0 34px !important;
+      width: 34px !important;
+      min-width: 34px !important;
+      max-width: 34px !important;
+    }
+    .cy-tabs-mobile .cy-tab.active {
+      position: relative !important;
+      z-index: 2 !important;
+      border-bottom-color: #FFFFFF !important;
+    }
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 </head>
