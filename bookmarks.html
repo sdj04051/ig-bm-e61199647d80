@@ -2003,7 +2003,7 @@
   }
 
 
-  /* === UNIFIED 방문완료 BUTTON DESIGN (MOBILE + PC) === */
+  /* === UNIFIED 완료 BUTTON DESIGN (MOBILE + PC) === */
   .visit-btn, .bm-visit-btn, button.visited-toggle {
     height: 34px !important;
     min-height: 34px !important;
@@ -2244,7 +2244,7 @@
   }
 
 
-  /* === RESTORE UNIFIED 방문완료 BUTTON BOX ON bookmarks.html === */
+  /* === RESTORE UNIFIED 완료 BUTTON BOX ON bookmarks.html === */
   .card .visit-btn, .card .btn-visit, .card .card-visit, .card button.visit,
   .card .card-top button, .card-head button, button[data-visit], .visited-btn {
     height: 34px !important;
@@ -3283,7 +3283,7 @@
   .badges .cat[data-cat="레시피"] { background: #FFECDB !important; color: #AD6122 !important; }
   .badges .cat[data-cat="밈"] { background: #E3E8FF !important; color: #4658A6 !important; }
   .badges .cat[data-cat="유튜브 레퍼"] { background: #FFE0E3 !important; color: #A63641 !important; }
-  .badges .cat[data-cat="방문완료"] { background: #DEF5E6 !important; color: #2E734B !important; }
+  .badges .cat[data-cat="완료"] { background: #DEF5E6 !important; color: #2E734B !important; }
 
   /* M3/HIG cleanup: static counts are plain text, NOT pill buttons */
   .count-pill {
@@ -5156,7 +5156,7 @@
       <button class="tab" data-cat="레시피" type="button">레시피</button>
       <button class="tab" data-cat="밈" type="button">밈</button>
       <button class="tab" data-cat="유튜브 레퍼" type="button">유튜브 레퍼</button>
-      <button class="tab" data-cat="방문완료" type="button">방문완료</button>
+      <button class="tab" data-cat="완료" type="button">완료</button>
     </div>
   </section>
 
@@ -23959,7 +23959,7 @@ function makePlaceHtml(item, p, origIdx, showCheck) {
     <div class="place${done ? " checked" : ""}">
       <div class="place-head">
         <div class="place-name">${p.name}${p.price ? `<span class="price-tag">${p.price}</span>` : ""}</div>
-        ${showCheck ? `<button class="pcheck${done ? " done" : ""}" type="button" data-card="${item.id}" data-idx="${origIdx}">${done ? "방문완료 ✓" : "체크"}</button>` : ""}
+        ${showCheck ? `<button class="pcheck${done ? " done" : ""}" type="button" data-card="${item.id}" data-idx="${origIdx}">${done ? "완료 ✓" : "체크"}</button>` : ""}
       </div>
       <div class="place-info">${p.addr}</div>
       <div class="place-info">${p.hours} · ${p.note}</div>
@@ -24040,8 +24040,8 @@ function render() {
     const cat = getCat(item);
     const visited = isVisited(item.id);
     const hasCheckedPlace = Array.isArray(item.places) && item.places.some((_, i) => isPlaceDone(item.id, i));
-    if (activeCat === "방문완료" && !visited && !hasCheckedPlace) return false;
-    if (activeCat !== "전체" && activeCat !== "방문완료" && cat !== activeCat) return false;
+    if (activeCat === "완료" && !visited && !hasCheckedPlace) return false;
+    if (activeCat !== "전체" && activeCat !== "완료" && cat !== activeCat) return false;
     if (regionMode !== "전체") {
       const rinfo = getRegionInfo(item);
       if (rinfo.region !== regionMode) return false;
@@ -24081,7 +24081,7 @@ function render() {
     const card = document.createElement("article");
     card.className = "card" + (noteKind ? " cat-" + noteKind : "");
     const hasCheckedPlace = places.some((_, i) => isPlaceDone(item.id, i));
-    const isExpanded = !editMode && (!!q || !!openCardById[item.id] || (activeCat === "방문완료" && hasCheckedPlace));
+    const isExpanded = !editMode && (!!q || !!openCardById[item.id] || (activeCat === "완료" && hasCheckedPlace));
     const isGroupedCourse = places.length >= 4 && places.some(p => p.group);
 
     let bodyHtml = "";
@@ -24097,7 +24097,7 @@ function render() {
       });
 
       const doneTotal = places.filter((_, i) => isPlaceDone(item.id, i)).length;
-      const onlyDoneMode = activeCat === "방문완료" && !q && !openGroupByCard[item.id] && doneTotal > 0;
+      const onlyDoneMode = activeCat === "완료" && !q && !openGroupByCard[item.id] && doneTotal > 0;
       const selectedGroup = q ? "전체" : (openGroupByCard[item.id] || null);
 
       const chipsHtml = groupOrder.map(g =>
@@ -24126,7 +24126,7 @@ function render() {
       bodyHtml = `
         <div class="course-bar">
           <div class="course-meta">
-            <span>총 ${places.length}곳 · 방문완료 ${doneTotal}/${places.length}</span>
+            <span>총 ${places.length}곳 · 완료 ${doneTotal}/${places.length}</span>
             ${selectedGroup && !q ? `<button class="gchip" type="button" data-g="__close__" style="min-height:30px;padding:0 9px;font-size:11.5px;display:inline-flex;align-items:center;gap:2px;">접기<svg class="md-chevron up" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15.375 6 9.375 7.4 7.975 12 12.575 16.6 7.975 18 9.375Z"/></svg></button>` : ""}
           </div>
           <div class="group-chips">${chipsHtml}</div>
@@ -24160,7 +24160,7 @@ function render() {
         <div class="meta">
           <div class="badges">
             <span class="cat${noteKind ? " cat-" + noteKind : ""}" data-cat="${cat}">${cat}</span>
-            ${editMode && !noteKind ? `<button class="save-btn${visited ? " done" : ""}" type="button" data-id="${item.id}">${visited ? "방문완료 ✓" : "방문완료"}</button>` : ""}
+            ${editMode && !noteKind ? `<button class="save-btn${visited ? " done" : ""}" type="button" data-id="${item.id}">${visited ? "완료 ✓" : "완료"}</button>` : ""}
           </div>
           <h2 class="card-title">${item.ig ? `<a class="card-title-link" href="${item.ig}" target="_blank" rel="noopener">${item.title}</a>` : item.title}</h2>
           <p class="summary${isExpanded ? "" : " clamped"}">${item.summary}</p>
@@ -24237,7 +24237,7 @@ document.getElementById("search-input").addEventListener("input", e => {
 (function applyHash() {
   const h = decodeURIComponent(location.hash || "");
   let target = null;
-  if (h === "#done") target = "방문완료";
+  if (h === "#done") target = "완료";
   else if (h.startsWith("#cat=")) target = h.slice(5);
   if (target) {
     const btn = Array.from(document.querySelectorAll(".tab")).find(b => b.dataset.cat === target);
