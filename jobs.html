@@ -2503,15 +2503,18 @@
     const badges = document.createElement("span");
     badges.className = "job-badges";
     const srcTag = document.createElement("span");
-    srcTag.className = "src-tag " + (j.src === "원티드" ? "wt" : "jk");
+    const srcCls = j.src === "원티드" ? "wt" : (j.src === "사람인" ? "sr" : "jk");
+    srcTag.className = "src-tag " + srcCls;
     srcTag.textContent = j.src;
     badges.appendChild(srcTag);
 
-    const statusLabelMap = { planned: "지원예정", applied: "지원완료", review: "검토", skip: "미지원" };
-    const showStatus = (statusLabelMap[st] && (section === "rec" || section === "bm")) ? statusLabelMap[st] : (section === "applied" ? j.status : "");
+    const statusLabelMap = { planned: "지원예정", applied: "지원완료", skip: "미지원" };
+    const showStatus = (section === "applied") ? (j.status || "") : ((statusLabelMap[st] && (section === "rec" || section === "bm")) ? statusLabelMap[st] : "");
     if (showStatus) {
       const bd = document.createElement("span");
-      bd.className = "job-badge" + (st === "applied" || j.status === "진행중" ? " applied" : "");
+      const isClosed = showStatus.includes("마감");
+      const isOpen = showStatus.includes("진행");
+      bd.className = "job-badge" + (isClosed ? " st-closed" : (isOpen ? " st-open" : (st === "applied" ? " applied" : "")));
       bd.textContent = showStatus;
       badges.appendChild(bd);
     }
@@ -2862,6 +2865,33 @@ document.addEventListener("DOMContentLoaded", () => {
   @media (min-width: 720px) {
     html body .kao-mo { display: none !important; }
     html body .kao-pc { display: inline !important; }
+  }
+
+  /* === DISTINCT PLATFORM & STATUS BADGE COLORS === */
+  .src-tag.jk {
+    background: #E0F2FE !important;
+    color: #0369A1 !important;
+    border: 1px solid #BAE6FD !important;
+  }
+  .src-tag.sr {
+    background: #EEF2FF !important;
+    color: #3730A3 !important;
+    border: 1px solid #C7D2FE !important;
+  }
+  .src-tag.wt {
+    background: #F3EFFF !important;
+    color: #6D28D9 !important;
+    border: 1px solid #DDD6FE !important;
+  }
+  .job-badge.st-open {
+    background: #ECFDF3 !important;
+    color: #15803D !important;
+    border: 1px solid #BBF7D0 !important;
+  }
+  .job-badge.st-closed {
+    background: #FEF2F2 !important;
+    color: #DC2626 !important;
+    border: 1px solid #FECACA !important;
   }
 </style>
 
