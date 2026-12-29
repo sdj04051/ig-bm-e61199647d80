@@ -23959,7 +23959,7 @@ function makePlaceHtml(item, p, origIdx, showCheck) {
     <div class="place${done ? " checked" : ""}">
       <div class="place-head">
         <div class="place-name">${p.name}${p.price ? `<span class="price-tag">${p.price}</span>` : ""}</div>
-        ${showCheck ? `<button class="pcheck${done ? " done" : ""}" type="button" data-card="${item.id}" data-idx="${origIdx}">${done ? "완료 ✓" : "체크"}</button>` : ""}
+        ${showCheck ? `<button class="pcheck${done ? " done" : ""}" type="button" data-card="${item.id}" data-idx="${origIdx}">${done ? "취소" : "완료"}</button>` : ""}
       </div>
       <div class="place-info">${p.addr}</div>
       <div class="place-info">${p.hours} · ${p.note}</div>
@@ -24160,7 +24160,7 @@ function render() {
         <div class="meta">
           <div class="badges">
             <span class="cat${noteKind ? " cat-" + noteKind : ""}" data-cat="${cat}">${cat}</span>
-            ${editMode && !noteKind ? `<button class="save-btn${visited ? " done" : ""}" type="button" data-id="${item.id}">${visited ? "완료 ✓" : "완료"}</button>` : ""}
+            ${editMode && !noteKind ? `<button class="save-btn${visited ? " done" : ""}" type="button" data-id="${item.id}">${visited ? "취소" : "완료"}</button>` : ""}
           </div>
           <h2 class="card-title">${item.ig ? `<a class="card-title-link" href="${item.ig}" target="_blank" rel="noopener">${item.title}</a>` : item.title}</h2>
           <p class="summary${isExpanded ? "" : " clamped"}">${item.summary}</p>
