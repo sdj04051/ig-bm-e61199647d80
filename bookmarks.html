@@ -24062,13 +24062,7 @@ function render() {
   document.getElementById("count-pill").textContent = `${filtered.length}건`;
   host.innerHTML = "";
 
-  if (editMode && deletedCount > 0) {
-    const bar = document.createElement("div");
-    bar.className = "deleted-bar";
-    bar.innerHTML = `<span>삭제한 카드 <strong>${deletedCount}건</strong>이 숨겨져 있어요.</span><button class="restore-btn" type="button">모두 복원</button>`;
-    bar.querySelector(".restore-btn").addEventListener("click", restoreAllDeleted);
-    host.appendChild(bar);
-  }
+
 
   if (!filtered.length) {
     const empty = document.createElement("div");
@@ -24150,9 +24144,7 @@ function render() {
     const editBarHtml = editMode ? `
       <div class="edit-bar">
         <span class="edit-label">카테고리</span>
-        <select class="edit-cat-select" data-id="${item.id}" aria-label="카테고리 선택">
-          ${ALL_CATS.map(c => `<option value="${c}"${c === cat ? " selected" : ""}>${c}</option>`).join("")}
-        </select>
+        <button class="edit-cat-btn" type="button" data-cat-pick="${item.id}" data-cur-cat="${cat}">${cat} ▾</button>
         <span class="edit-spacer"></span>
         ${pendingDeleteId === item.id
           ? `<button class="del-cancel" type="button" data-cancel="${item.id}">취소</button><button class="del-btn confirm" type="button" data-confirm-del="${item.id}">삭제 확인</button>`
@@ -24168,7 +24160,7 @@ function render() {
         <div class="meta">
           <div class="badges">
             <span class="cat${noteKind ? " cat-" + noteKind : ""}" data-cat="${cat}">${cat}</span>
-            ${noteKind ? "" : `<button class="save-btn${visited ? " done" : ""}" type="button" data-id="${item.id}">${visited ? "방문완료 ✓" : "방문완료"}</button>`}
+            ${editMode && !noteKind ? `<button class="save-btn${visited ? " done" : ""}" type="button" data-id="${item.id}">${visited ? "방문완료 ✓" : "방문완료"}</button>` : ""}
           </div>
           <h2 class="card-title">${item.ig ? `<a class="card-title-link" href="${item.ig}" target="_blank" rel="noopener">${item.title}</a>` : item.title}</h2>
           <p class="summary${isExpanded ? "" : " clamped"}">${item.summary}</p>
@@ -24189,8 +24181,8 @@ function render() {
     });
     const saveBtn = card.querySelector(".save-btn");
     if (saveBtn) saveBtn.addEventListener("click", () => toggleVisited(item.id));
-    const catSelect = card.querySelector(".edit-cat-select");
-    if (catSelect) catSelect.addEventListener("change", e => setCat(item.id, e.target.value));
+    const catPickBtn = card.querySelector("[data-cat-pick]");
+    if (catPickBtn) catPickBtn.addEventListener("click", () => openCatPicker(item.id, cat));
     const delBtn = card.querySelector("[data-del]");
     if (delBtn) delBtn.addEventListener("click", () => { pendingDeleteId = item.id; render(); });
     const delCancel = card.querySelector("[data-cancel]");
@@ -24388,6 +24380,115 @@ render();
     padding-left: 0 !important;
   }
 </style>
+
+
+<style>
+  .edit-cat-btn {
+    height: 34px !important;
+    padding: 0 12px !important;
+    border-radius: 8px !important;
+    border: 1.5px solid #C95E89 !important;
+    background: #FFFFFF !important;
+    color: #422533 !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+  }
+  .cat-pick-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(45, 27, 36, 0.48);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  .cat-pick-bg.open { display: flex; }
+  .cat-pick-box {
+    width: 100%;
+    max-width: 320px;
+    background: #FFFFFF !important;
+    border: 2px solid #E09BB8 !important;
+    border-radius: 16px !important;
+    padding: 16px !important;
+    box-shadow: 0 12px 32px rgba(66, 37, 51, 0.25) !important;
+    box-sizing: border-box !important;
+  }
+  .cat-pick-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #BA4A77;
+  }
+  .cat-pick-close {
+    width: 30px; height: 30px; border: 0; background: transparent;
+    color: #BA4A77; font-size: 20px; line-height: 1; cursor: pointer;
+  }
+  .cat-pick-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .cat-pick-item {
+    height: 40px;
+    border-radius: 10px;
+    border: 1.5px solid #E8B5C9;
+    background: #FFF7FA;
+    color: #422533;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .cat-pick-item.active {
+    background: #E682A9;
+    border-color: #C95E89;
+    color: #FFFFFF;
+  }
+</style>
+<div class="cat-pick-bg" id="cat-pick-bg" role="dialog" aria-modal="true" aria-label="카테고리 선택">
+  <div class="cat-pick-box">
+    <div class="cat-pick-head">
+      <span>카테고리 변경</span>
+      <button class="cat-pick-close" id="cat-pick-close" type="button" aria-label="닫기">×</button>
+    </div>
+    <div class="cat-pick-grid" id="cat-pick-grid"></div>
+  </div>
+</div>
+<script>
+  window.openCatPicker = function(itemId, curCat) {
+    const bg = document.getElementById("cat-pick-bg");
+    const grid = document.getElementById("cat-pick-grid");
+    if (!bg || !grid) return;
+    grid.innerHTML = "";
+    const cats = (typeof ALL_CATS !== "undefined" && Array.isArray(ALL_CATS)) ? ALL_CATS : ["코스","맛집","뷰티","쇼핑","포토","놀거리","레시피","밈","유튜브 레퍼"];
+    cats.forEach(c => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "cat-pick-item" + (c === curCat ? " active" : "");
+      b.textContent = c;
+      b.addEventListener("click", () => {
+        if (typeof setCat === "function") setCat(itemId, c);
+        bg.classList.remove("open");
+      });
+      grid.appendChild(b);
+    });
+    bg.classList.add("open");
+  };
+  document.addEventListener("DOMContentLoaded", () => {
+    const bg = document.getElementById("cat-pick-bg");
+    const cl = document.getElementById("cat-pick-close");
+    if (cl && bg) cl.addEventListener("click", () => bg.classList.remove("open"));
+    if (bg) bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+  });
+</script>
 
 </body>
 </html>
