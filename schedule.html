@@ -2779,13 +2779,24 @@
       const evKey = `${calSelected}::${txt}`;
       const isLib = String(txt).includes("지샘터");
       const isDone = isLib ? (doneMap[evKey] === true || isJisaemteoTodoDone()) : !!doneMap[evKey];
+      const _t = String(txt || "");
+      const evCat = /공모전/.test(_t) ? "contest"
+        : /면접|공고|채용|지원|넥스트빌더/.test(_t) ? "job"
+        : /발표|당첨|설문|퀴즈|추첨|기프티콘/.test(_t) ? "survey"
+        : /도서관|반납|지샘터|북마크/.test(_t) ? "pink"
+        : "custom";
+      const evHeart = evCat === "contest" ? "💜 "
+        : evCat === "job" ? "🩵 "
+        : evCat === "survey" ? "💚 "
+        : evCat === "pink" ? "🩷 "
+        : "🧡 ";
       const r = document.createElement("div");
-      r.className = "cal-ev-row" + (isDone ? " done" : "");
+      r.className = "cal-ev-row cat-" + evCat + (isDone ? " done" : "");
       const sp = document.createElement("span");
       sp.className = "cal-ev-txt";
       sp.style.flex = "1";
       sp.style.minWidth = "0";
-      sp.textContent = txt.includes("당첨발표") ? "💛 " + txt : "🩷 " + txt;
+      sp.textContent = evHeart + txt;
       r.appendChild(sp);
       r.addEventListener("click", (e) => {
         if (e.target && e.target.closest(".cal-ev-acts")) return;
@@ -2948,7 +2959,7 @@
 <script>
 (function(){
   function colorEvRows(){
-    const list = document.getElementById("cal-ev-list") || document.querySelector(".cal-events, .ev-list");
+    const list = document.getElementById("cal-day-list") || document.getElementById("cal-ev-list") || document.querySelector(".cal-events, .ev-list");
     if (!list) return;
     list.querySelectorAll("div, li").forEach(el => {
       if (el.children.length > 3) return;
