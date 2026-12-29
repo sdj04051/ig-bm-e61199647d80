@@ -2891,6 +2891,40 @@ document.addEventListener("DOMContentLoaded", () => {
         const el = document.getElementById(cntId);
         if (el) new MutationObserver(checkAll).observe(el, { childList: true, characterData: true, subtree: true });
       });
+
+      const HASH_MAP = {
+        "#applied": ["head-applied", "fold-applied-btn", "jobs-applied-list"],
+        "#bm": ["head-bm", "fold-bm-btn", "jobs-bm-list"],
+        "#rec": ["head-rec", "fold-rec-btn", "jobs-rec-list"],
+        "#contest": ["head-contest", "fold-contest-btn", "contest-list"],
+        "#survey": ["head-survey", "fold-survey-btn", "survey-list"]
+      };
+      function openHashSection() {
+        const target = HASH_MAP[location.hash];
+        if (!target) return;
+        const [headId, btnId, listId] = target;
+        Object.values(HASH_MAP).forEach(([, bId, lId]) => {
+          const b = document.getElementById(bId);
+          const l = document.getElementById(lId);
+          if (!b || !l) return;
+          if (lId === listId) {
+            l.style.display = "block";
+            b.classList.add("is-open");
+            b.innerHTML = "접기" + SVG;
+          } else {
+            l.style.display = "none";
+            b.classList.remove("is-open");
+            b.innerHTML = "펼치기" + SVG;
+          }
+        });
+        const h = document.getElementById(headId);
+        if (h) h.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      if (HASH_MAP[location.hash]) {
+        setTimeout(openHashSection, 180);
+        setTimeout(openHashSection, 550);
+      }
+      window.addEventListener("hashchange", openHashSection);
     });
   })();
 </script>
