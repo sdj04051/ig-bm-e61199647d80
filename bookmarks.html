@@ -24144,7 +24144,7 @@ function render() {
     const editBarHtml = editMode ? `
       <div class="edit-bar">
         <span class="edit-label">카테고리</span>
-        <button class="edit-cat-btn" type="button" data-cat-pick="${item.id}" data-cur-cat="${cat}">${cat} ▾</button>
+        <button class="edit-cat-btn" type="button" data-cat-pick="${item.id}" data-cur-cat="${cat}">${cat}<svg class="md-chevron" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15.375 6 9.375 7.4 7.975 12 12.575 16.6 7.975 18 9.375Z"/></svg></button>
         <span class="edit-spacer"></span>
         ${pendingDeleteId === item.id
           ? `<button class="del-cancel" type="button" data-cancel="${item.id}">취소</button><button class="del-btn confirm" type="button" data-confirm-del="${item.id}">삭제 확인</button>`
@@ -24457,16 +24457,21 @@ render();
   <div class="cat-pick-box">
     <div class="cat-pick-head">
       <span>카테고리 변경</span>
-      <button class="cat-pick-close" id="cat-pick-close" type="button" aria-label="닫기">×</button>
+      <button class="cat-pick-close" id="cat-pick-close" type="button" aria-label="닫기"><svg class="md-close-icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M6.4 19 5 17.6 10.6 12 5 6.4 6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4Z"/></svg></button>
     </div>
     <div class="cat-pick-grid" id="cat-pick-grid"></div>
+    <div class="cat-pick-acts"><button class="cat-pick-done" id="cat-pick-done" type="button">완료</button></div>
   </div>
 </div>
 <script>
+  let _cpItemId = null;
+  let _cpSelected = null;
   window.openCatPicker = function(itemId, curCat) {
     const bg = document.getElementById("cat-pick-bg");
     const grid = document.getElementById("cat-pick-grid");
     if (!bg || !grid) return;
+    _cpItemId = itemId;
+    _cpSelected = curCat;
     grid.innerHTML = "";
     const cats = (typeof ALL_CATS !== "undefined" && Array.isArray(ALL_CATS)) ? ALL_CATS : ["코스","맛집","뷰티","쇼핑","포토","놀거리","레시피","밈","유튜브 레퍼"];
     cats.forEach(c => {
@@ -24475,8 +24480,8 @@ render();
       b.className = "cat-pick-item" + (c === curCat ? " active" : "");
       b.textContent = c;
       b.addEventListener("click", () => {
-        if (typeof setCat === "function") setCat(itemId, c);
-        bg.classList.remove("open");
+        _cpSelected = c;
+        grid.querySelectorAll(".cat-pick-item").forEach(el => el.classList.toggle("active", el.textContent === c));
       });
       grid.appendChild(b);
     });
@@ -24485,7 +24490,12 @@ render();
   document.addEventListener("DOMContentLoaded", () => {
     const bg = document.getElementById("cat-pick-bg");
     const cl = document.getElementById("cat-pick-close");
+    const done = document.getElementById("cat-pick-done");
     if (cl && bg) cl.addEventListener("click", () => bg.classList.remove("open"));
+    if (done && bg) done.addEventListener("click", () => {
+      if (_cpItemId !== null && _cpSelected && typeof setCat === "function") setCat(_cpItemId, _cpSelected);
+      bg.classList.remove("open");
+    });
     if (bg) bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
   });
 </script>
@@ -24507,6 +24517,52 @@ render();
   }
   .cy-right .card .badges {
     padding-right: 2px !important;
+  }
+</style>
+
+
+<style>
+  /* === UNIFIED GOOGLE MATERIAL CLOSE (×) BUTTON ACROSS ALL MODALS === */
+  .cat-pick-close, .wm-close, .bk-close-btn, .bk-modal-close, .bk-close, #bk-modal-close, #bk-close-btn {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #BA4A77 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 999px !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+    flex-shrink: 0 !important;
+  }
+  .cat-pick-close:active, .wm-close:active, .bk-close-btn:active, .bk-modal-close:active, .bk-close:active {
+    background: rgba(201, 94, 137, 0.12) !important;
+  }
+  .cat-pick-close svg, .wm-close svg, .bk-close-btn svg, .bk-modal-close svg, .bk-close svg {
+    width: 24px !important;
+    height: 24px !important;
+    display: block !important;
+  }
+  .cat-pick-acts {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 14px;
+  }
+  .cat-pick-done {
+    height: 38px;
+    padding: 0 22px;
+    border-radius: 10px;
+    border: 1.5px solid #C95E89;
+    background: #E682A9;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
   }
 </style>
 

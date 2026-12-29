@@ -3010,7 +3010,7 @@
   <div class="wm-box">
     <div class="wm-head">
       <h3 id="wm-title-head">상품 추가</h3>
-      <button class="wm-close" id="wm-close" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      <button class="wm-close" id="wm-close" type="button" aria-label="닫기"><svg class="md-close-icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M6.4 19 5 17.6 10.6 12 5 6.4 6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4Z"/></svg></button>
     </div>
 
     <label class="wm-label" for="wm-url">상품 링크</label>
@@ -3285,6 +3285,52 @@ document.addEventListener("DOMContentLoaded", () => {
   .cal-ev-row.cat-survey { border-left: 3px solid #5AB892 !important; }
   .cal-ev-row.cat-mine { border-left: 3px solid #F29A63 !important; }
   .cal-ev-row.cat-lib { border-left: 3px solid #E682A9 !important; }
+</style>
+
+
+<style>
+  /* === UNIFIED GOOGLE MATERIAL CLOSE (×) BUTTON ACROSS ALL MODALS === */
+  .cat-pick-close, .wm-close, .bk-close-btn, .bk-modal-close, .bk-close, #bk-modal-close, #bk-close-btn {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #BA4A77 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 999px !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+    flex-shrink: 0 !important;
+  }
+  .cat-pick-close:active, .wm-close:active, .bk-close-btn:active, .bk-modal-close:active, .bk-close:active {
+    background: rgba(201, 94, 137, 0.12) !important;
+  }
+  .cat-pick-close svg, .wm-close svg, .bk-close-btn svg, .bk-modal-close svg, .bk-close svg {
+    width: 24px !important;
+    height: 24px !important;
+    display: block !important;
+  }
+  .cat-pick-acts {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 14px;
+  }
+  .cat-pick-done {
+    height: 38px;
+    padding: 0 22px;
+    border-radius: 10px;
+    border: 1.5px solid #C95E89;
+    background: #E682A9;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
 </style>
 
 </body>
