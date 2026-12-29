@@ -3020,26 +3020,26 @@
     </div>
     <div class="wm-status" id="wm-status"></div>
 
-    <div class="wm-row" style="align-items:flex-start;">
+    <div class="wm-row wm-title-row">
       <img class="wm-preview" id="wm-preview" alt="상품 사진 미리보기" />
-      <div style="flex:1;min-width:0;">
+      <div class="wm-title-col">
         <label class="wm-label" for="wm-title">상품명</label>
-        <input class="wm-input" id="wm-title" type="text" placeholder="상품명" autocomplete="off" style="margin-bottom:8px;" />
-        <div class="wm-grid-2" style="margin-bottom:0;">
-          <div>
-            <label class="wm-label" for="wm-price">가격</label>
-            <input class="wm-input" id="wm-price" type="text" placeholder="예: 26,000원" autocomplete="off" />
-          </div>
-          <div>
-            <label class="wm-label" for="wm-cat">카테고리</label>
-            <select class="wm-select" id="wm-cat">
+        <input class="wm-input" id="wm-title" type="text" placeholder="상품명" autocomplete="off" />
+      </div>
+    </div>
+    <div class="wm-grid-2">
+      <div>
+        <label class="wm-label" for="wm-price">가격</label>
+        <input class="wm-input" id="wm-price" type="text" placeholder="예: 26,000원" autocomplete="off" />
+      </div>
+      <div>
+        <label class="wm-label" for="wm-cat">카테고리</label>
+        <select class="wm-select" id="wm-cat">
               <option value="패션">패션</option>
               <option value="뷰티">뷰티</option>
               <option value="리빙">리빙</option>
               <option value="기타">기타</option>
             </select>
-          </div>
-        </div>
       </div>
     </div>
 
@@ -3229,6 +3229,40 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 </script>
+
+
+<style>
+  /* === CLEAN WISH MODAL ALIGNMENT (THUMB + TITLE, FULL-WIDTH PRICE/CAT) === */
+  .wm-title-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin-bottom: 10px !important;
+  }
+  .wm-title-col {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+  }
+  .wm-preview {
+    width: 64px !important;
+    height: 64px !important;
+    border-radius: 10px !important;
+    object-fit: cover !important;
+    border: 1.5px solid #E8B5C9 !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+  }
+  .wm-input, .wm-select, .wm-fetch-btn {
+    height: 40px !important;
+    box-sizing: border-box !important;
+  }
+  .wm-grid-2 {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) !important;
+    gap: 10px !important;
+    margin-bottom: 10px !important;
+  }
+</style>
 
 </body>
 </html>
