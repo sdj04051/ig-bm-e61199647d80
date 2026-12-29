@@ -3237,7 +3237,7 @@
     list.innerHTML = "";
 
     if (!filtered.length) {
-      row.innerHTML = '<div class="bk-empty-shelf">아직 책이 없어요. 위 [+ 책 추가]로 채워 보세요 ♡</div>';
+      row.innerHTML = '<div class="bk-empty-shelf">아직 담긴 책이 없어요 ♡</div>';
       return;
     }
 
@@ -3590,6 +3590,27 @@
   renderAll();
 })();
 </script>
+
+
+<style>
+  /* === SINGLE-LINE CENTERED EMPTY SHELF MESSAGE (MOBILE + PC) === */
+  .bk-shelf-row:has(.bk-empty-shelf), #bk-shelf-row:has(.bk-empty-shelf) {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-height: 120px !important;
+  }
+  .bk-empty-shelf {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    padding: 24px 8px !important;
+    box-sizing: border-box !important;
+    font-size: 13.5px !important;
+  }
+</style>
 
 </body>
 </html>
