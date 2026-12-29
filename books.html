@@ -3659,5 +3659,24 @@
   .cal-ev-row.cat-lib { border-left: 3px solid #E682A9 !important; }
 </style>
 
+
+<style>
+  /* === FIX BOOKSHELF PLANK GAP & DOUBLE PADDING === */
+  .bk-shelf-box {
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+  .bk-shelf-row, .bk-shelf {
+    padding: 16px 14px 14px !important;
+    gap: 14px !important;
+  }
+  @media (min-width: 720px) {
+    .bk-shelf-row, .bk-shelf {
+      padding: 20px 20px 16px !important;
+      gap: 20px !important;
+    }
+  }
+</style>
+
 </body>
 </html>
