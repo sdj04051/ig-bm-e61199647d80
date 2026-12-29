@@ -2349,7 +2349,7 @@
       del.className = "todo-del-btn";
       del.textContent = "×";
       del.setAttribute("aria-label", "삭제");
-      del.addEventListener("click", () => { todos.splice(idx, 1); saveTodos(); renderTodos(); });
+      del.addEventListener("click", () => { if (!confirm("이 할 일을 삭제할까요?")) return; todos.splice(idx, 1); saveTodos(); renderTodos(); });
       row.appendChild(btn);
       row.appendChild(del);
       host.appendChild(row);
@@ -2724,7 +2724,7 @@
       bDel.type = "button";
       bDel.className = "ms-btn del-btn";
       bDel.textContent = "삭제";
-      bDel.addEventListener("click", () => setItemStatus(item, "deleted"));
+      bDel.addEventListener("click", () => { if (!confirm("이 항목을 삭제할까요?")) return; setItemStatus(item, "deleted"); });
 
       wrap.appendChild(bAct);
       wrap.appendChild(bDel);

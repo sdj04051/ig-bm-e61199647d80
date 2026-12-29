@@ -2458,7 +2458,7 @@
       del.className = "todo-del-btn";
       del.textContent = "×";
       del.setAttribute("aria-label", "삭제");
-      del.addEventListener("click", () => { todos.splice(idx, 1); saveTodos(); renderTodos(); });
+      del.addEventListener("click", () => { if (!confirm("이 할 일을 삭제할까요?")) return; todos.splice(idx, 1); saveTodos(); renderTodos(); });
       row.appendChild(btn);
       row.appendChild(del);
       host.appendChild(row);
@@ -2626,6 +2626,7 @@
       del.textContent = "삭제";
       del.addEventListener("click", (e) => {
         e.stopPropagation();
+        if (!confirm("이 할 일을 삭제할까요?")) return;
         const arr = loadCustomTodos();
         arr.splice(idx, 1);
         saveCustomTodos(arr);
@@ -2842,6 +2843,7 @@
         del.type = "button";
         del.textContent = "삭제";
         del.addEventListener("click", () => {
+          if (!confirm("이 일정을 삭제할까요?")) return;
           const m = loadCalMap();
           const a = Array.isArray(m[calSelected]) ? m[calSelected] : [];
           a.splice(idx, 1);
