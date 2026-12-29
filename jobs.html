@@ -2598,19 +2598,28 @@
     const statuses = loadStatuses();
     const promotedFromRec = REC_JOBS.filter(j => {
       const st = statuses[j.id] || "";
-      return st === "review" || st === "planned" || st === "applied";
+      return st === "review" || st === "planned";
     });
     const remainingRec = REC_JOBS.filter(j => {
       const st = statuses[j.id] || "";
-      return !(st === "review" || st === "planned" || st === "applied");
+      return !(st === "review" || st === "planned" || st === "applied" || st === "skip");
     });
-    const undecidedRecCount = REC_JOBS.filter(j => !(statuses[j.id] || "")).length;
-    const allBookmarks = promotedFromRec.concat(BOOKMARK_JOBS);
+    const undecidedRecCount = remainingRec.filter(j => !(statuses[j.id] || "")).length;
+    const activeBookmarks = BOOKMARK_JOBS.filter(j => {
+      const st = statuses[j.id] || "";
+      return !(st === "applied" || st === "skip");
+    });
+    const promotedApplied = REC_JOBS.concat(BOOKMARK_JOBS).filter((j, idx, arr) => {
+      const st = statuses[j.id] || "";
+      return st === "applied" && arr.findIndex(x => x.id === j.id) === idx;
+    });
+    const allApplied = promotedApplied.concat(APPLIED_JOBS);
+    const allBookmarks = promotedFromRec.concat(activeBookmarks);
 
     if (appHost) {
       appHost.innerHTML = "";
-      APPLIED_JOBS.forEach(j => appHost.appendChild(makeJobCard(j, "applied")));
-      if (aCnt) aCnt.textContent = `${APPLIED_JOBS.length}건`;
+      allApplied.forEach(j => appHost.appendChild(makeJobCard(j, "applied")));
+      if (aCnt) aCnt.textContent = `${allApplied.length}건`;
     }
     if (bmHost) {
       bmHost.innerHTML = "";
@@ -2725,7 +2734,10 @@
       const listEl = document.getElementById("contest-list");
       const badgeEl = document.getElementById("contest-cnt-badge");
       if (!listEl || !badgeEl) return;
-      const visible = CONTESTS.filter(it => getStatus(it.id) !== "deleted" && getStatus(it.id) !== "submitted");
+      const visible = CONTESTS.filter(it => {
+        const s = getStatus(it.id);
+        return s !== "deleted" && s !== "submitted" && s !== "done";
+      });
       const activeCnt = visible.filter(it => getStatus(it.id) !== "done").length;
       badgeEl.textContent = activeCnt + "건";
       listEl.innerHTML = "";
@@ -2756,7 +2768,10 @@
       const listEl = document.getElementById("manual-survey-list");
       const badgeEl = document.getElementById("manual-cnt-badge");
       if (!listEl || !badgeEl) return;
-      const visible = MANUAL_SURVEYS.filter(it => getStatus(it.id) !== "deleted" && getStatus(it.id) !== "submitted");
+      const visible = MANUAL_SURVEYS.filter(it => {
+        const s = getStatus(it.id);
+        return s !== "deleted" && s !== "submitted" && s !== "done";
+      });
       const activeCnt = visible.filter(it => getStatus(it.id) !== "done").length;
       badgeEl.textContent = activeCnt + "건";
       listEl.innerHTML = "";
