@@ -5,26 +5,52 @@
     const st = document.createElement("style");
     st.id = STYLE_ID;
     st.textContent = `
-      .cy-head .cy-refresh-btn { right: 32px !important; }
-      .cy-url { padding-right: 64px !important; }
-      .cy-bell-btn {
+      .cy-head { position: relative !important; }
+      .cy-url { padding-right: 68px !important; }
+      .cy-head-actions {
         position: absolute !important;
         top: 50% !important;
         right: 2px !important;
         transform: translateY(-50%) !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 4px !important;
+        z-index: 20 !important;
+        height: 28px !important;
+      }
+      .cy-head-actions .cy-refresh-btn,
+      .cy-head-actions .cy-bell-btn {
+        position: relative !important;
+        top: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        left: auto !important;
+        transform: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 28px !important;
+        height: 28px !important;
+        min-width: 28px !important;
+        min-height: 28px !important;
         border: 0 !important;
         background: transparent !important;
         color: #BA4A77 !important;
-        width: 28px !important;
-        height: 28px !important;
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
         cursor: pointer !important;
         border-radius: 50% !important;
-        padding: 0 !important;
+        flex-shrink: 0 !important;
+        line-height: 1 !important;
       }
-      .cy-bell-btn:active { background: rgba(186,74,119,0.1) !important; }
+      .cy-head-actions .cy-refresh-btn svg,
+      .cy-head-actions .cy-bell-btn svg {
+        width: 20px !important;
+        height: 20px !important;
+        display: block !important;
+      }
+      .cy-head-actions .cy-refresh-btn:active,
+      .cy-head-actions .cy-bell-btn:active { background: rgba(186,74,119,0.1) !important; }
       .cy-bell-badge {
         position: absolute;
         top: 1px;
@@ -293,6 +319,16 @@
   function ensureUI() {
     const head = document.querySelector(".cy-head");
     if (head && !head.querySelector(".cy-bell-btn")) {
+      let actions = head.querySelector(".cy-head-actions");
+      if (!actions) {
+        actions = document.createElement("div");
+        actions.className = "cy-head-actions";
+        head.appendChild(actions);
+      }
+      const refreshBtn = head.querySelector(".cy-refresh-btn");
+      if (refreshBtn && refreshBtn.parentElement !== actions) {
+        actions.appendChild(refreshBtn);
+      }
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "cy-bell-btn";
@@ -307,7 +343,7 @@
         renderModalList();
         modalBg.classList.add("open");
       });
-      head.appendChild(btn);
+      actions.appendChild(btn);
     }
 
     if (!modalBg) {
