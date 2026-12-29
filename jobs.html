@@ -2826,5 +2826,44 @@ document.addEventListener("DOMContentLoaded", () => {
   .cal-ev-row.cat-lib { border-left: 3px solid #E682A9 !important; }
 </style>
 
+
+<script>
+  // === AUTO-COLLAPSE ANY 0건 SECTION IN JOBS.HTML ===
+  (function autoCollapseZeroSections() {
+    const SVG = '<svg class="md-chevron" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15.375 6 9.375 7.4 7.975 12 12.575 16.6 7.975 18 9.375Z"/></svg>';
+    const PAIRS = [
+      ["job-applied-cnt", "fold-applied-btn", "jobs-applied-list"],
+      ["job-bm-cnt", "fold-bm-btn", "jobs-bm-list"],
+      ["job-rec-cnt", "fold-rec-btn", "jobs-rec-list"],
+      ["contest-cnt", "fold-contest-btn", "contest-list"],
+      ["survey-cnt", "fold-survey-btn", "survey-list"]
+    ];
+    function checkAll() {
+      PAIRS.forEach(([cntId, btnId, listId]) => {
+        const cntEl = document.getElementById(cntId);
+        const btn = document.getElementById(btnId);
+        const list = document.getElementById(listId);
+        if (!btn || !list) return;
+        const txt = cntEl ? (cntEl.textContent || "").trim() : "";
+        const isZero = txt === "0건" || txt.startsWith("0건") || (!txt && list.children.length === 0);
+        if (isZero) {
+          list.style.display = "none";
+          btn.classList.remove("is-open");
+          btn.innerHTML = "펼치기" + SVG;
+        }
+      });
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+      checkAll();
+      setTimeout(checkAll, 150);
+      setTimeout(checkAll, 500);
+      PAIRS.forEach(([cntId]) => {
+        const el = document.getElementById(cntId);
+        if (el) new MutationObserver(checkAll).observe(el, { childList: true, characterData: true, subtree: true });
+      });
+    });
+  })();
+</script>
+
 </body>
 </html>
