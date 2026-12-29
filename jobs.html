@@ -2718,7 +2718,7 @@
       const listEl = document.getElementById("contest-list");
       const badgeEl = document.getElementById("contest-cnt-badge");
       if (!listEl || !badgeEl) return;
-      const visible = CONTESTS.filter(it => getStatus(it.id) !== "deleted");
+      const visible = CONTESTS.filter(it => getStatus(it.id) !== "deleted" && getStatus(it.id) !== "submitted");
       const activeCnt = visible.filter(it => getStatus(it.id) !== "done").length;
       badgeEl.textContent = activeCnt + "건";
       listEl.innerHTML = "";
@@ -2749,7 +2749,7 @@
       const listEl = document.getElementById("manual-survey-list");
       const badgeEl = document.getElementById("manual-cnt-badge");
       if (!listEl || !badgeEl) return;
-      const visible = MANUAL_SURVEYS.filter(it => getStatus(it.id) !== "deleted");
+      const visible = MANUAL_SURVEYS.filter(it => getStatus(it.id) !== "deleted" && getStatus(it.id) !== "submitted");
       const activeCnt = visible.filter(it => getStatus(it.id) !== "done").length;
       badgeEl.textContent = activeCnt + "건";
       listEl.innerHTML = "";
