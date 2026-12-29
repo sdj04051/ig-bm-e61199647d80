@@ -2,6 +2,7 @@
   const API = "https://script.google.com/macros/s/AKfycbwSEVD3i0d5p9AGCz6ZowpfKOsOOCgahvdJyKFd4eKXT9a8Mdop2PWIdC1oG8QC6C3Q8Q/exec";
   const SYNC_PREFIXES = ["sohee_", "igbm_", "daily_"];
   const SKIP = new Set(["sohee_vid_v1", "sohee_visit_date", "sohee_visit_today", "sohee_visit_total", "sohee_guestbook_v1"]);
+  const LOCK_MS = 12000;
 
   function shouldSync(k) {
     if (!k || SKIP.has(k)) return false;
@@ -25,16 +26,32 @@
   let timer = null;
   let applyingRemote = false;
   let lastLocalWriteAt = {};
+  let inFlight = false;
 
-  function pushData(dataObj) {
+  function pushData(dataObj, useKeepalive) {
     if (!dataObj || !Object.keys(dataObj).length) return;
+    const body = JSON.stringify({ action: "sync_set", data: dataObj });
     try {
+      inFlight = true;
       fetch(API, {
         method: "POST",
+        keepalive: !!useKeepalive,
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "sync_set", data: dataObj })
-      }).catch(() => {});
-    } catch {}
+        body
+      }).catch(() => {}).finally(() => {
+        inFlight = false;
+      });
+    } catch {
+      inFlight = false;
+    }
+  }
+
+  function flushPending(useKeepalive) {
+    clearTimeout(timer);
+    if (!Object.keys(pending).length) return;
+    const payload = pending;
+    pending = {};
+    pushData(payload, useKeepalive);
   }
 
   function schedulePush(k, v) {
@@ -42,11 +59,7 @@
     lastLocalWriteAt[k] = Date.now();
     pending[k] = v;
     clearTimeout(timer);
-    timer = setTimeout(() => {
-      const payload = pending;
-      pending = {};
-      pushData(payload);
-    }, 250);
+    timer = setTimeout(() => flushPending(false), 180);
   }
 
   Storage.prototype.setItem = function (k, v) {
@@ -58,7 +71,14 @@
     if (this === localStorage) schedulePush(k, null);
   };
 
+  function isLocallyProtected(k) {
+    if (Object.prototype.hasOwnProperty.call(pending, k)) return true;
+    const ts = lastLocalWriteAt[k] || 0;
+    return ts > 0 && (Date.now() - ts) < LOCK_MS;
+  }
+
   function pullNow() {
+    if (Object.keys(pending).length || inFlight) return;
     fetch(API + "?action=sync_get&t=" + Date.now())
       .then(r => r.ok ? r.json() : null)
       .then(d => {
@@ -72,6 +92,7 @@
         try {
           Object.keys(remote).forEach(k => {
             if (!shouldSync(k)) return;
+            if (isLocallyProtected(k)) return;
             const rv = remote[k];
             if (rv == null || rv === "") return;
             if (local[k] !== rv) {
@@ -89,10 +110,9 @@
             toPush[k] = local[k];
           }
         });
-        if (Object.keys(toPush).length) pushData(toPush);
+        if (Object.keys(toPush).length) pushData(toPush, false);
 
         if (pulled) {
-          // Reload cleanly once per changed snapshot (prevents infinite loops via hash of pulled data)
           const sig = String(JSON.stringify(remote).length) + "_" + (remote.sohee_books_v1 || "").length + "_" + (remote.sohee_todos_v1 || "").length + "_" + (remote.sohee_wishlist_v1 || "").length;
           if (sessionStorage.getItem("sohee_sync_sig") !== sig) {
             sessionStorage.setItem("sohee_sync_sig", sig);
@@ -104,8 +124,9 @@
   }
 
   pullNow();
-  // Re-check whenever user switches back to this tab / phone app
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") pullNow();
+    if (document.visibilityState === "hidden") flushPending(true);
+    else if (document.visibilityState === "visible") pullNow();
   });
+  window.addEventListener("pagehide", () => flushPending(true));
 })();
