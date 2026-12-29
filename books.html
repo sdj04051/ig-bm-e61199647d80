@@ -3319,6 +3319,10 @@
     if (rp > 0) return { txt: rp + "p", cls: "pages" };
     return { txt: "읽는중", cls: "reading" };
   }
+  // 책등 세로 제목 표시용: 쉼표(, ，)는 저장 데이터는 그대로 두고 화면 표시에서만 공백으로 바꾼다.
+  function spineDisplayTitle(t) {
+    return String(t || "").replace(/\s*[,，]\s*/g, " ").replace(/\s+/g, " ").trim();
+  }
   function buildSpineBook(b) {
     const pal = resolveSpinePalette(b);
     const w = spineWidthOf(b), h = spineHeightOf(b);
@@ -3344,14 +3348,7 @@
     const band = document.createElement("div"); band.className = "sp-band"; body.appendChild(band);
     const tw = document.createElement("div"); tw.className = "sp-title-wrap";
     const tt = document.createElement("div"); tt.className = "sp-title";
-    String(b.title || "").split(/([,，])/).forEach(part => {
-      if (!part) return;
-      if (/^[,，]$/.test(part)) {
-        const c = document.createElement("span"); c.className = "sp-comma"; c.textContent = part; tt.appendChild(c);
-      } else {
-        tt.appendChild(document.createTextNode(part));
-      }
-    });
+    tt.textContent = spineDisplayTitle(b.title);
     tw.appendChild(tt); body.appendChild(tw);
     if (b.author) {
       const aw = document.createElement("div"); aw.className = "sp-author-wrap";
@@ -3610,7 +3607,7 @@
       }
       const tt = document.createElement("div");
       tt.className = "bk-spine-title";
-      tt.textContent = b.title;
+      tt.textContent = spineDisplayTitle(b.title);
       sp.appendChild(tt);
       const dot = document.createElement("div");
       dot.className = "bk-spine-dot";
@@ -4231,9 +4228,6 @@
     max-height: 100%; max-width: 100%; overflow: hidden;
     white-space: normal; word-break: keep-all; overflow-wrap: anywhere;
     -webkit-font-smoothing: antialiased;
-  }
-  .sp-comma {
-    text-orientation: upright; letter-spacing: 0;
   }
   .sp-author-wrap {
     flex-shrink: 0; width: 100%; height: 54px; display: flex; align-items: center; justify-content: center;
