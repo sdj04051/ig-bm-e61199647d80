@@ -2561,12 +2561,18 @@
       acts.appendChild(bPlan);
 
       const bRev = document.createElement("button");
+      const isRevActive = (st === "review") || (section === "bm" && st === "");
       bRev.type = "button";
-      bRev.className = "job-btn" + (st === "review" ? " st-review" : "");
-      bRev.textContent = st === "review" ? "검토 ✓" : "검토";
+      bRev.className = "job-btn" + (isRevActive ? " st-review" : "");
+      bRev.textContent = isRevActive ? "검토 ✓" : "검토";
       bRev.addEventListener("click", () => {
         const s = loadStatuses();
-        s[j.id] = (s[j.id] === "review") ? "" : "review";
+        const isRec = REC_JOBS.some(r => r.id === j.id);
+        if (section === "bm" && isRec && (s[j.id] === "review")) {
+          s[j.id] = "";
+        } else {
+          s[j.id] = "review";
+        }
         saveStatuses(s);
         renderJobs();
       });
@@ -2577,8 +2583,9 @@
       bSkip.className = "job-btn" + (st === "skip" ? " st-skip" : "");
       bSkip.textContent = st === "skip" ? "미지원 ✓" : "미지원";
       bSkip.addEventListener("click", () => {
+        if (!confirm("이 공고를 미지원 처리하고 목록에서 숨길까요?")) return;
         const s = loadStatuses();
-        s[j.id] = (s[j.id] === "skip") ? "" : "skip";
+        s[j.id] = "skip";
         saveStatuses(s);
         renderJobs();
       });
