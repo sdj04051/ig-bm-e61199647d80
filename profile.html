@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2" />
 <link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon.png?v=2" />
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=2" />
-<title>소희의 미니홈피 ( ⸝⸝•ᴗ•⸝⸝ )</title>
+<title>소희의 미니홈피 🩷</title>
 <style>
 @font-face {
   font-family: 'Ownglyph_ParkDaHyun';
@@ -2088,7 +2088,7 @@
         <h1 class="sub-page-title">내 프로필</h1>
         
         <div class="cy-counts">TODAY <b id="cy-today">1</b> &nbsp;|&nbsp; TOTAL <b id="cy-total">1</b></div>
-        <h1 class="cy-title">소희의 미니홈피 <span class="kao-mo">꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</span><span class="kao-pc">( ⸝⸝•ᴗ•⸝⸝ )</span></h1>
+        <h1 class="cy-title">소희의 미니홈피 <span class="kao-mo">꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</span><span class="kao-pc">🩷</span></h1>
         <div class="cy-url">sdj04051.github.io/my-minihome</div>
       </div>
 
@@ -2113,7 +2113,7 @@
           <div class="cy-profile-row">
             <img class="cy-photo" src="./icon-512.png?v=2" alt="소희 프로필" />
             <div class="cy-bio">
-              <strong>소희의 미니홈피 <span class="kao-mo">꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</span><span class="kao-pc">( ⸝⸝•ᴗ•⸝⸝ )</span></strong>
+              <strong>소희의 미니홈피 <span class="kao-mo">꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</span><span class="kao-pc">🩷</span></strong>
               <div class="cy-ddays">
                 <div class="cy-dday-pill"><span>🐶 도그</span><b id="dday-love">D+866</b></div>
                 <div class="cy-dday-pill"><span>🐱 딸기</span><b id="dday-cat">D+1943</b></div>
@@ -2141,8 +2141,18 @@
             
 
             <div class="prof-field">
-              <label class="prof-label" for="prof-bio">소개 문구 (프로필 제목)</label>
-              <input class="prof-input" id="prof-bio" type="text" maxlength="40" placeholder="소희의 미니홈피 ꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱" />
+              <label class="prof-label" for="prof-bio-pc">소개 문구 (PC용)</label>
+              <input class="prof-input" id="prof-bio-pc" type="text" maxlength="40" placeholder="소희의 미니홈피 🩷" />
+            </div>
+
+            <div class="prof-field">
+              <label class="prof-label" for="prof-bio-mo">소개 문구 (모바일용)</label>
+              <input class="prof-input" id="prof-bio-mo" type="text" maxlength="40" placeholder="소희의 미니홈피 ꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱" />
+            </div>
+
+            <div class="prof-field">
+              <label class="prof-label" for="prof-status-msg">상태 메시지 (이름·디데이 사이 · 비워두면 숨김)</label>
+              <input class="prof-input" id="prof-status-msg" type="text" maxlength="80" placeholder="비워 두면 지금처럼 안 보여요" />
             </div>
 
             <div class="prof-field">
@@ -2381,7 +2391,9 @@
   // === PROFILE EDITOR (localStorage: sohee_profile_v1) ===
   (function initProfileEditor() {
     const KEY = "sohee_profile_v1";
-    const bioEl = document.getElementById("prof-bio");
+    const bioPcEl = document.getElementById("prof-bio-pc");
+    const bioMoEl = document.getElementById("prof-bio-mo");
+    const msgEl = document.getElementById("prof-status-msg");
     const prevPhoto = document.getElementById("prof-prev-photo");
     const prevRoom = document.getElementById("prof-prev-room");
     const filePhoto = document.getElementById("prof-file-photo");
@@ -2389,14 +2401,18 @@
     const saveBtn = document.getElementById("prof-save");
     const resetBtn = document.getElementById("prof-reset");
     const statusEl = document.getElementById("prof-status");
-    if (!bioEl || !saveBtn) return;
+    if (!bioPcEl || !bioMoEl || !saveBtn) return;
 
     let draft = {};
     try {
       const raw = localStorage.getItem(KEY);
       if (raw) draft = JSON.parse(raw) || {};
     } catch {}
-    if (draft.bio) bioEl.value = draft.bio;
+    if (draft.bioPc) bioPcEl.value = draft.bioPc;
+    else if (draft.bio && !draft.bio.includes("꒰")) bioPcEl.value = draft.bio;
+    if (draft.bioMo) bioMoEl.value = draft.bioMo;
+    else if (draft.bio) bioMoEl.value = draft.bio;
+    if (draft.statusMsg && msgEl) msgEl.value = draft.statusMsg;
     if (draft.photo) prevPhoto.src = draft.photo;
     if (draft.miniroom) prevRoom.src = draft.miniroom;
 
@@ -2445,11 +2461,13 @@
     });
 
     saveBtn.addEventListener("click", () => {
-      draft.bio = bioEl.value.trim();
+      draft.bioPc = bioPcEl.value.trim();
+      draft.bioMo = bioMoEl.value.trim();
+      draft.statusMsg = msgEl ? msgEl.value.trim() : "";
+      draft.bio = "";
       try {
         localStorage.setItem(KEY, JSON.stringify(draft));
         if (draft.photo) document.querySelectorAll(".cy-photo").forEach(el => { el.src = draft.photo; });
-        if (draft.bio) document.querySelectorAll(".cy-bio strong").forEach(el => { el.textContent = draft.bio; });
         statusEl.textContent = "저장 완료! 모든 탭에 바로 적용됐어요 ♡";
       } catch {
         statusEl.textContent = "사진 용량이 너무 커서 저장에 실패했어요. 더 작은 사진으로 해 주세요!";
@@ -2464,7 +2482,7 @@
       prevPhoto.src = "./icon-512.png?v=2";
       prevRoom.src = "./miniroom.gif?v=3";
       document.querySelectorAll(".cy-photo").forEach(el => { el.src = "./icon-512.png?v=2"; });
-      document.querySelectorAll(".cy-bio strong").forEach(el => { el.textContent = "소희의 미니홈피 <span class="kao-mo">꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</span><span class="kao-pc">( ⸝⸝•ᴗ•⸝⸝ )</span>"; });
+      document.querySelectorAll(".cy-bio strong").forEach(el => { el.textContent = "소희의 미니홈피 <span class="kao-mo">꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</span><span class="kao-pc">🩷</span>"; });
       statusEl.textContent = "기본값으로 복원했어요!";
     });
   })();

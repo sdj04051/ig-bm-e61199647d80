@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2" />
 <link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon.png?v=2" />
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=2" />
-<title>소희의 미니홈피 ( ⸝⸝•ᴗ•⸝⸝ )</title>
+<title>소희의 미니홈피 🩷</title>
 <style>
 @font-face {
   font-family: 'Ownglyph_ParkDaHyun';
@@ -1945,6 +1945,18 @@
     html body .kao-mo { display: none !important; }
     html body .kao-pc { display: inline !important; }
   }
+  .cy-status-msg {
+    font-size: 12px;
+    line-height: 1.45;
+    color: #5C4350;
+    text-align: center;
+    margin: 4px 0 6px;
+    padding: 4px 8px;
+    background: #FFF8FB;
+    border: 1px solid #EED0DC;
+    border-radius: 8px;
+    word-break: break-word;
+  }
 
 
   /* === MOBILE ACTIVE TAB: SEAMLESS SOFT-PINK FILL, NO MAGENTA BOTTOM LINE === */
@@ -2212,7 +2224,7 @@
       <div class="cy-head">
         <button class="cy-refresh-btn" type="button" aria-label="새로고침" onclick="this.classList.add('spin');const u=new URL(location.href);u.searchParams.set('r',Date.now());location.replace(u.toString());"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button>
         <div class="cy-counts">TODAY <b id="cy-today">1</b> &nbsp;|&nbsp; TOTAL <b id="cy-total">1</b></div>
-        <h1 class="cy-title">소희의 미니홈피 <span class="kao-mo">꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</span><span class="kao-pc">( ⸝⸝•ᴗ•⸝⸝ )</span></h1>
+        <h1 class="cy-title">소희의 미니홈피 <span class="kao-mo">꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</span><span class="kao-pc">🩷</span></h1>
         <div class="cy-url">sdj04051.github.io/my-minihome</div>
       </div>
 
@@ -2240,7 +2252,8 @@
           <div class="cy-profile-row">
             <img class="cy-photo" src="./icon-512.png?v=2" alt="소희 프로필" />
             <div class="cy-bio">
-              <strong>소희의 미니홈피 <span class="kao-mo">꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</span><span class="kao-pc">( ⸝⸝•ᴗ•⸝⸝ )</span></strong>
+              <strong>소희의 미니홈피 <span class="kao-mo">꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</span><span class="kao-pc">🩷</span></strong>
+              <div class="cy-status-msg" id="cy-status-msg" style="display:none;"></div>
               <div class="cy-ddays">
                 <div class="cy-dday-pill"><span>🐶 도그</span><b id="dday-love">D+866</b></div>
                 <div class="cy-dday-pill"><span>🐱 딸기</span><b id="dday-cat">D+1943</b></div>
@@ -2718,11 +2731,26 @@
       if (p.miniroom) {
         document.querySelectorAll(".cy-miniroom-img").forEach(el => { el.src = p.miniroom; });
       }
-      if (p.bio && String(p.bio).trim()) {
-        const safeBio = String(p.bio)
-          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-          .replace(/꒰[^꒱]*꒱/g, '<span class="kao-mo">꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</span><span class="kao-pc">( ⸝⸝•ᴗ•⸝⸝ )</span>');
-        document.querySelectorAll(".cy-bio strong").forEach(el => { el.innerHTML = safeBio; });
+      const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const moText = (p.bioMo && String(p.bioMo).trim()) || (p.bio && String(p.bio).trim()) || "";
+      const pcText = (p.bioPc && String(p.bioPc).trim()) || "";
+      if (moText || pcText) {
+        const finalMo = moText || "소희의 미니홈피 ꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱";
+        const finalPc = pcText || "소희의 미니홈피 🩷";
+        document.querySelectorAll(".cy-bio strong").forEach(el => {
+          el.innerHTML = `<span class="kao-mo">${esc(finalMo)}</span><span class="kao-pc">${esc(finalPc)}</span>`;
+        });
+      }
+      const msgBox = document.getElementById("cy-status-msg");
+      if (msgBox) {
+        const msg = (p.statusMsg && String(p.statusMsg).trim()) || "";
+        if (msg) {
+          msgBox.textContent = msg;
+          msgBox.style.display = "block";
+        } else {
+          msgBox.textContent = "";
+          msgBox.style.display = "none";
+        }
       }
     } catch {}
   })();
