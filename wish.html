@@ -3143,9 +3143,22 @@
     } else {
       arr.unshift({ id: Date.now(), url, title, price, cat, img, image: img, bought: false });
     }
+    const saveBtn = document.getElementById("wm-save");
+    const st = document.getElementById("wm-status");
+    const raw = JSON.stringify(arr);
+    if (saveBtn) saveBtn.disabled = true;
+    if (st) st.textContent = "저장 중...";
     saveItems(arr);
-    closeWishModal();
-    setTimeout(() => location.reload(), 200);
+    fetch(META_API, {
+      method: "POST",
+      keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "sync_set", data: { sohee_wishlist_v1: raw } })
+    }).catch(() => {}).finally(() => {
+      if (saveBtn) saveBtn.disabled = false;
+      closeWishModal();
+      location.reload();
+    });
   }
 
   function injectEditButtons() {
@@ -3182,9 +3195,17 @@
     document.getElementById("wm-img").addEventListener("input", (e) => setPreview(e.target.value.trim()));
     document.getElementById("wm-del").addEventListener("click", () => {
       if (editId === null) return;
-      saveItems(loadItems().filter(x => String(x.id) !== String(editId)));
-      closeWishModal();
-      setTimeout(() => location.reload(), 200);
+      const nextArr = loadItems().filter(x => String(x.id) !== String(editId));
+      saveItems(nextArr);
+      fetch(META_API, {
+        method: "POST",
+        keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "sync_set", data: { sohee_wishlist_v1: JSON.stringify(nextArr) } })
+      }).catch(() => {}).finally(() => {
+        closeWishModal();
+        location.reload();
+      });
     });
     document.getElementById("wm-bg").addEventListener("click", (e) => {
       if (e.target.id === "wm-bg") closeWishModal();
