@@ -24490,5 +24490,25 @@ render();
   });
 </script>
 
+
+<style>
+  /* === FIX 1-2PX RIGHT BORDER CLIPPING ON 최신순 & 완료 BUTTONS === */
+  .cy-right .grid-sheet {
+    overflow: visible !important;
+    padding: 0 2px !important;
+    box-sizing: border-box !important;
+  }
+  .cy-right .grid-sort-bar {
+    padding-right: 2px !important;
+    box-sizing: border-box !important;
+  }
+  .cy-right .sort-select-inline {
+    margin-right: 1px !important;
+  }
+  .cy-right .card .badges {
+    padding-right: 2px !important;
+  }
+</style>
+
 </body>
 </html>
