@@ -5,9 +5,9 @@
     const st = document.createElement("style");
     st.id = STYLE_ID;
     st.textContent = `
-      .cy-head { position: relative !important; }
-      .cy-url { padding-right: 68px !important; }
-      .cy-head-actions {
+      body .cy-head { position: relative !important; }
+      body .cy-url { padding-right: 68px !important; }
+      body .cy-head .cy-head-actions {
         position: absolute !important;
         top: 50% !important;
         right: 2px !important;
@@ -15,11 +15,11 @@
         display: inline-flex !important;
         align-items: center !important;
         gap: 4px !important;
-        z-index: 20 !important;
+        z-index: 99 !important;
         height: 28px !important;
       }
-      .cy-head-actions .cy-refresh-btn,
-      .cy-head-actions .cy-bell-btn {
+      body .cy-head .cy-head-actions .cy-refresh-btn,
+      body .cy-head .cy-head-actions .cy-bell-btn {
         position: relative !important;
         top: auto !important;
         right: auto !important;
@@ -43,14 +43,14 @@
         flex-shrink: 0 !important;
         line-height: 1 !important;
       }
-      .cy-head-actions .cy-refresh-btn svg,
-      .cy-head-actions .cy-bell-btn svg {
+      body .cy-head .cy-head-actions .cy-refresh-btn svg,
+      body .cy-head .cy-head-actions .cy-bell-btn svg {
         width: 20px !important;
         height: 20px !important;
         display: block !important;
       }
-      .cy-head-actions .cy-refresh-btn:active,
-      .cy-head-actions .cy-bell-btn:active { background: rgba(186,74,119,0.1) !important; }
+      body .cy-head .cy-head-actions .cy-refresh-btn:active,
+      body .cy-head .cy-head-actions .cy-bell-btn:active { background: rgba(186,74,119,0.1) !important; }
       .cy-bell-badge {
         position: absolute;
         top: 1px;
