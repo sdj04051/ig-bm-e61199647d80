@@ -2614,7 +2614,8 @@
           <section id="books-sec">
             <div class="bk-top-controls">
               <div class="bk-view-seg" role="tablist" aria-label="보기 방식">
-                <button class="bk-seg-btn active" id="view-shelf-btn" type="button">책장형</button>
+                <button class="bk-seg-btn active" id="view-spine-btn" type="button">책등 보기</button>
+                <button class="bk-seg-btn" id="view-shelf-btn" type="button">표지 보기</button>
                 <button class="bk-seg-btn" id="view-cal-btn" type="button">캘린더형</button>
               </div>
               <button class="bk-add-btn" id="open-add-book" type="button">+ 책 추가</button>
@@ -2627,7 +2628,13 @@
               <button class="bk-pill" data-st="wish" type="button">관심 <b id="cnt-wish">0</b></button>
             </div>
 
-            <div id="bk-shelf-wrap">
+            <div id="bk-spine-wrap">
+              <div class="sp-shelf" id="sp-shelf">
+                <div id="sp-rows"></div>
+              </div>
+            </div>
+
+            <div id="bk-shelf-wrap" style="display:none;">
               <div class="bk-shelf-box">
                 <div class="bk-shelf-row" id="bk-shelf-row"></div>
                 <div class="bk-shelf-plank"></div>
@@ -3079,6 +3086,284 @@
     { id: "bk_emotion", title: "원하는 것이 있다면 감정을 흔들어라", author: "로저 피셔·다니엘 샤피로", pub: "한국경제신문사", totalPages: 288, readPages: 0, status: "reading", date: "2026-12-15", rating: 0, memo: "지샘터 대출 · 협상·설득", cover: "https://contents.kyobobook.co.kr/sih/fit-in/400x0/pdt/9788947529129.jpg", color: "#EAE2FA" }
   ];
 
+  /* === 책등 책장(Spine Shelf) — 표지 색 자동 추출 === */
+  const VIEW_KEY = "sohee_books_view_v1";
+  const SPINE_PRESETS = [
+    { ids: ["bk_gosu"], bg: "#1E4B8A", accent: "#7CC0F7" },
+    { ids: ["bk_cocktail"], bg: "#E94A6C", accent: "#2A1219" },
+    { ids: ["bk_emotion"], bg: "#FFFFFF", accent: "#E6B422" },
+    { titles: ["홍학의 자리"], bg: "#9B2335", accent: "#F6D5DA" }
+  ];
+  const spineExtractCache = new Map();
+
+  function normalizeHex(c) {
+    let s = String(c || "").trim();
+    if (/^#[0-9a-f]{3}$/i.test(s)) s = "#" + s[1]+s[1] + s[2]+s[2] + s[3]+s[3];
+    return /^#[0-9a-f]{6}$/i.test(s) ? s.toUpperCase() : "";
+  }
+  function hexToRgb(hex) {
+    const h = normalizeHex(hex) || "#F7DCE6";
+    return [parseInt(h.slice(1,3), 16), parseInt(h.slice(3,5), 16), parseInt(h.slice(5,7), 16)];
+  }
+  function rgbToHex(r, g, b) {
+    const t = v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0").toUpperCase();
+    return "#" + t(r) + t(g) + t(b);
+  }
+  function rgbLuminance(r, g, b) {
+    const f = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  }
+  function luminanceOf(hex) { const p = hexToRgb(hex); return rgbLuminance(p[0], p[1], p[2]); }
+  function contrastTextOn(hex) {
+    const L = luminanceOf(hex);
+    const onWhite = 1.05 / (L + 0.05);
+    const onDark = (L + 0.05) / 0.0646; // #2D1B24 대비
+    return onDark >= onWhite ? "#2D1B24" : "#FFFFFF";
+  }
+  function rgbToHsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+    let h = 0, s = 0; const l = (mx + mn) / 2;
+    if (mx !== mn) {
+      const d = mx - mn;
+      s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+      if (mx === r) h = (g - b) / d + (g < b ? 6 : 0);
+      else if (mx === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h /= 6;
+    }
+    return [h * 360, s, l];
+  }
+  function hslToHex(h, s, l) {
+    h = ((h % 360) + 360) % 360 / 360;
+    const hue2rgb = (p, q, t) => {
+      if (t < 0) t += 1; if (t > 1) t -= 1;
+      if (t < 1/6) return p + (q - p) * 6 * t;
+      if (t < 1/2) return q;
+      if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+      return p;
+    };
+    let r, g, b;
+    if (s === 0) { r = g = b = l; }
+    else {
+      const q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+      r = hue2rgb(p, q, h + 1/3); g = hue2rgb(p, q, h); b = hue2rgb(p, q, h - 1/3);
+    }
+    return rgbToHex(r * 255, g * 255, b * 255);
+  }
+  function deriveAccent(bgHex) {
+    const p = hexToRgb(bgHex);
+    let hsl = rgbToHsl(p[0], p[1], p[2]);
+    const L = luminanceOf(bgHex);
+    let h = hsl[0], s = hsl[1];
+    if (s < 0.08) h = 45; // 무채색은 골드 계열 포인트로
+    if (L > 0.55) { s = Math.max(s, 0.55); hsl = [h, s, 0.45]; }
+    else { s = Math.max(s, 0.55); hsl = [h, s, 0.82]; }
+    return hslToHex(hsl[0], hsl[1], hsl[2]);
+  }
+  function spinePreset(book) {
+    for (const p of SPINE_PRESETS) {
+      if (p.ids && p.ids.includes(book.id)) return p;
+      if (p.titles && p.titles.some(t => String(book.title || "").includes(t))) return p;
+    }
+    return null;
+  }
+  function resolveSpinePalette(book) {
+    let bg = normalizeHex(book.spineBg), accent = normalizeHex(book.spineAccent);
+    if (!bg || !accent) {
+      const p = spinePreset(book);
+      if (p) { bg = p.bg; accent = p.accent; }
+      else {
+        bg = normalizeHex(book.color) || "#F7DCE6";
+        accent = deriveAccent(bg);
+      }
+    }
+    return { bg, accent, fg: contrastTextOn(bg), accentFg: contrastTextOn(accent) };
+  }
+  function extractSpinePalette(img) {
+    const W = 40, H = 60;
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const ctx = cv.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, W, H);
+    const data = ctx.getImageData(0, 0, W, H).data;
+    const map = new Map();
+    let total = 0;
+    for (let y = 1; y < H - 1; y++) {
+      for (let x = 1; x < W - 1; x++) {
+        const i = (y * W + x) * 4;
+        if (data[i + 3] < 200) continue;
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        const key = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4);
+        let bk = map.get(key);
+        if (!bk) { bk = { n: 0, r: 0, g: 0, b: 0 }; map.set(key, bk); }
+        bk.n++; bk.r += r; bk.g += g; bk.b += b; total++;
+      }
+    }
+    if (!total) return null;
+    const info = [];
+    map.forEach(bk => {
+      const r = bk.r / bk.n, g = bk.g / bk.n, b = bk.b / bk.n;
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+      const sat = mx === 0 ? 0 : (mx - mn) / mx;
+      const L = rgbLuminance(r, g, b);
+      const neutral = sat < 0.12 || L > 0.92 || L < 0.05;
+      info.push({ n: bk.n, r, g, b, sat, L, neutral });
+    });
+    let bg0 = info[0], bestScore = -1;
+    info.forEach(x => {
+      const sc = x.n * (x.neutral ? 0.25 : (0.55 + x.sat * 1.1)) * (0.35 + x.L);
+      if (sc > bestScore) { bestScore = sc; bg0 = x; }
+    });
+    let nn = 0, sr = 0, sg = 0, sb = 0;
+    info.forEach(x => {
+      const d = Math.sqrt((x.r - bg0.r) ** 2 + (x.g - bg0.g) ** 2 + (x.b - bg0.b) ** 2);
+      if (d < 46) { nn += x.n; sr += x.r * x.n; sg += x.g * x.n; sb += x.b * x.n; }
+    });
+    const bg = { r: sr / nn, g: sg / nn, b: sb / nn };
+    let ac = null, acScore = -1;
+    info.forEach(x => {
+      const dist = Math.sqrt((x.r - bg.r) ** 2 + (x.g - bg.g) ** 2 + (x.b - bg.b) ** 2) / 441.67;
+      if (dist < 0.08) return;
+      const sc = x.n * (0.3 + dist) * (x.neutral ? 0.75 : 1) * (0.55 + x.sat);
+      if (sc > acScore) { acScore = sc; ac = x; }
+    });
+    const bgHex = rgbToHex(bg.r, bg.g, bg.b);
+    const acHex = ac ? rgbToHex(ac.r, ac.g, ac.b) : deriveAccent(bgHex);
+    return { bg: bgHex, accent: acHex };
+  }
+  function ensureSpineColors(book) {
+    if (!book || !book.cover) return;
+    const src = book.cover;
+    if (book.spineSrc === src && normalizeHex(book.spineBg) && normalizeHex(book.spineAccent)) return;
+    if (!/^data:image\//i.test(src) && !/^https?:\/\//i.test(src)) return;
+    let job = spineExtractCache.get(src);
+    if (job === undefined) {
+      job = new Promise(resolve => {
+        const img = new Image();
+        let done = false;
+        const finish = res => { if (done) return; done = true; resolve(res); };
+        const timer = setTimeout(() => finish(null), 9000);
+        if (!/^data:/i.test(src)) img.crossOrigin = "anonymous";
+        img.onload = () => {
+          clearTimeout(timer);
+          try { finish(extractSpinePalette(img)); } catch (e) { finish(null); }
+        };
+        img.onerror = () => { clearTimeout(timer); finish(null); };
+        img.src = src;
+      });
+      spineExtractCache.set(src, job);
+    }
+    job.then(pal => {
+      if (!pal) return;
+      const books = loadBooks();
+      const target = books.find(x => x.id === book.id);
+      if (!target || target.cover !== src) return;
+      if (target.spineBg === pal.bg && target.spineAccent === pal.accent && target.spineSrc === src) return;
+      target.spineBg = pal.bg; target.spineAccent = pal.accent; target.spineSrc = src;
+      saveBooks(books);
+      if (curView === "spine") renderSpines();
+    });
+  }
+  function spineWidthOf(b) {
+    const pages = parseInt(b.totalPages, 10) || 0;
+    if (!pages) return 42;
+    const p = Math.min(460, Math.max(120, pages));
+    return Math.round(Math.max(38, Math.min(68, 38 + ((p - 150) * 30 / 250))));
+  }
+  function spineHeightOf(b) {
+    const s = String(b.title || "");
+    let h = 0;
+    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    const desktop = window.matchMedia && window.matchMedia("(min-width: 720px)").matches;
+    return (desktop ? 248 : 212) + (h % (desktop ? 34 : 28));
+  }
+  function spinePillOf(b) {
+    const r = parseFloat(b.rating) || 0;
+    if (r > 0) return { txt: "★" + r.toFixed(1), cls: "rating" };
+    if (b.status === "done") return { txt: "완독", cls: "done" };
+    if (b.status === "wish") return { txt: "관심", cls: "wish" };
+    const rp = parseInt(b.readPages, 10) || 0;
+    if (rp > 0) return { txt: rp + "p", cls: "pages" };
+    return { txt: "읽는중", cls: "reading" };
+  }
+  function buildSpineBook(b) {
+    const pal = resolveSpinePalette(b);
+    const w = spineWidthOf(b), h = spineHeightOf(b);
+    const card = document.createElement("div");
+    card.className = "sp-book";
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", [b.title, b.author, b.pub].filter(Boolean).join(" · "));
+    const pillInfo = spinePillOf(b);
+    const pill = document.createElement("div");
+    pill.className = "sp-pill " + pillInfo.cls;
+    pill.textContent = pillInfo.txt;
+    card.appendChild(pill);
+
+    const body = document.createElement("div");
+    body.className = "sp-body";
+    body.style.width = w + "px";
+    body.style.height = h + "px";
+    body.style.setProperty("--sp-bg", pal.bg);
+    body.style.setProperty("--sp-fg", pal.fg);
+    body.style.setProperty("--sp-accent", pal.accent);
+    body.style.setProperty("--sp-accent-fg", pal.accentFg);
+    const band = document.createElement("div"); band.className = "sp-band"; body.appendChild(band);
+    const tw = document.createElement("div"); tw.className = "sp-title-wrap";
+    const tt = document.createElement("div"); tt.className = "sp-title"; tt.textContent = b.title || "";
+    tw.appendChild(tt); body.appendChild(tw);
+    if (b.author) {
+      const aw = document.createElement("div"); aw.className = "sp-author-wrap";
+      const au = document.createElement("div"); au.className = "sp-author"; au.textContent = b.author;
+      aw.appendChild(au); body.appendChild(aw);
+    }
+    if (b.pub) {
+      const pub = document.createElement("div"); pub.className = "sp-pub"; pub.textContent = b.pub; body.appendChild(pub);
+    }
+    card.appendChild(body);
+    card.addEventListener("click", () => openModal(b));
+    card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(b); } });
+    ensureSpineColors(b);
+    return { el: card, w: Math.max(w, 46) };
+  }
+  function renderSpines() {
+    const books = loadBooks();
+    updateCounts(books);
+    const filtered = books.filter(b => curFilter === "all" || b.status === curFilter)
+      .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+    const host = document.getElementById("sp-rows");
+    host.innerHTML = "";
+    if (!filtered.length) {
+      const row = document.createElement("div"); row.className = "sp-row";
+      const empty = document.createElement("div"); empty.className = "sp-empty"; empty.textContent = "아직 담긴 책이 없어요 ♡";
+      const ledge = document.createElement("div"); ledge.className = "sp-ledge";
+      row.appendChild(empty); row.appendChild(ledge); host.appendChild(row);
+      return;
+    }
+    const desktop = window.matchMedia && window.matchMedia("(min-width: 720px)").matches;
+    const gap = desktop ? 18 : 12;
+    const shelf = document.getElementById("sp-shelf");
+    const avail = Math.max(180, (shelf ? shelf.clientWidth : 340) - (desktop ? 40 : 28) - 4);
+    const items = filtered.map(buildSpineBook);
+    let row, booksEl, used;
+    const newRow = () => {
+      row = document.createElement("div"); row.className = "sp-row";
+      booksEl = document.createElement("div"); booksEl.className = "sp-books";
+      row.appendChild(booksEl);
+      const ledge = document.createElement("div"); ledge.className = "sp-ledge";
+      row.appendChild(ledge); host.appendChild(row);
+      used = 0;
+    };
+    newRow();
+    items.forEach(it => {
+      const need = it.w + (used > 0 ? gap : 0);
+      if (used > 0 && used + need > avail) newRow();
+      if (booksEl.children.length) used += gap;
+      booksEl.appendChild(it.el);
+      used += it.w;
+    });
+  }
+
   function loadBooks() {
     try {
       const raw = localStorage.getItem(KEY);
@@ -3124,7 +3409,11 @@
     return Math.min(100, Math.round((r / t) * 100));
   }
 
-  let curView = "shelf";
+  let curView = "spine";
+  try {
+    const savedView = localStorage.getItem(VIEW_KEY);
+    if (savedView === "shelf" || savedView === "spine" || savedView === "cal") curView = savedView;
+  } catch {}
   let curFilter = "all";
   let calYear = 2026, calMonth = 11;
   let calSel = fmtToday();
@@ -3347,11 +3636,15 @@
   }
 
   function renderAll() {
+    document.getElementById("bk-spine-wrap").style.display = curView === "spine" ? "" : "none";
     document.getElementById("bk-shelf-wrap").style.display = curView === "shelf" ? "" : "none";
     document.getElementById("bk-cal-wrap").style.display = curView === "cal" ? "" : "none";
+    document.getElementById("view-spine-btn").classList.toggle("active", curView === "spine");
     document.getElementById("view-shelf-btn").classList.toggle("active", curView === "shelf");
     document.getElementById("view-cal-btn").classList.toggle("active", curView === "cal");
-    if (curView === "shelf") renderShelf(); else renderCal();
+    if (curView === "spine") renderSpines();
+    else if (curView === "shelf") renderShelf();
+    else renderCal();
   }
 
   function updateModalPreview(title, color) {
@@ -3547,6 +3840,10 @@
     const books = loadBooks();
     if (editingId) {
       const idx = books.findIndex(b => b.id === editingId);
+      const prev = idx >= 0 ? books[idx] : null;
+      if (prev && prev.cover === entry.cover && prev.spineBg && prev.spineAccent) {
+        entry.spineBg = prev.spineBg; entry.spineAccent = prev.spineAccent; entry.spineSrc = prev.spineSrc || prev.cover;
+      }
       if (idx >= 0) books[idx] = entry; else books.unshift(entry);
     } else {
       books.unshift(entry);
@@ -3566,8 +3863,20 @@
     renderAll();
   });
 
-  document.getElementById("view-shelf-btn").addEventListener("click", () => { curView = "shelf"; renderAll(); });
-  document.getElementById("view-cal-btn").addEventListener("click", () => { curView = "cal"; renderAll(); });
+  function setBookView(v) {
+    curView = v;
+    try { localStorage.setItem(VIEW_KEY, v); } catch {}
+    renderAll();
+  }
+  document.getElementById("view-spine-btn").addEventListener("click", () => setBookView("spine"));
+  document.getElementById("view-shelf-btn").addEventListener("click", () => setBookView("shelf"));
+  document.getElementById("view-cal-btn").addEventListener("click", () => setBookView("cal"));
+  let spineResizeTimer = null;
+  window.addEventListener("resize", () => {
+    if (curView !== "spine") return;
+    clearTimeout(spineResizeTimer);
+    spineResizeTimer = setTimeout(() => { if (curView === "spine") renderSpines(); }, 140);
+  });
   document.getElementById("open-add-book").addEventListener("click", () => openModal(null));
   document.getElementById("bk-day-add-btn").addEventListener("click", () => openModal(null, calSel));
   document.getElementById("bk-close-btn").addEventListener("click", closeModal);
@@ -3788,6 +4097,119 @@
   @media (min-width: 720px) {
     html body .kao-mo { display: none !important; }
     html body .kao-pc { display: inline !important; }
+  }
+</style>
+
+<style>
+  /* === 책등 책장(Spine Shelf) VIEW — 표지 색 자동 추출 === */
+  #bk-spine-wrap { margin-bottom: 14px; }
+  .sp-shelf {
+    background: linear-gradient(180deg, #FFF9F7 0%, #FDEEF4 100%);
+    border: 1px solid #EED0DC; border-radius: 12px;
+    padding: 18px 14px 0; overflow: hidden;
+  }
+  .sp-row { padding: 0; }
+  .sp-row + .sp-row { margin-top: 24px; }
+  .sp-books {
+    display: flex; align-items: flex-end; justify-content: center;
+    gap: 12px; padding: 0 2px; min-height: 30px;
+  }
+  .sp-book {
+    display: flex; flex-direction: column; align-items: center;
+    flex: 0 0 auto; cursor: pointer; position: relative;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .sp-book:focus-visible { outline: 2px solid #BA4A77; outline-offset: 3px; border-radius: 6px; }
+  .sp-pill {
+    font-family: var(--font); font-size: 9.5px; font-weight: 800; line-height: 1;
+    letter-spacing: 0.01em; padding: 3px 6px; border-radius: 999px; margin-bottom: 7px;
+    white-space: nowrap; border: 1px solid #F0C6D8; background: #FCE5EE; color: #BA4A77;
+    box-shadow: 0 1px 2px rgba(120,60,85,0.08);
+  }
+  .sp-pill.pages { background: #DDEEFB; border-color: #C2DCF4; color: #2A6DA8; }
+  .sp-pill.rating { background: #FDE9F0; border-color: #F0C4D6; color: #C2416E; }
+  .sp-pill.done { background: #EFE8FC; border-color: #DCCDF7; color: #6B46B5; }
+  .sp-pill.wish { background: #FDEBF2; border-color: #F0C6D8; color: #B83B6E; }
+  .sp-body {
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center;
+    border-radius: 4px 4px 0 0;
+    background-color: var(--sp-bg, #F7DCE6);
+    background-image: linear-gradient(90deg,
+      rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.05) 16%,
+      rgba(255,255,255,0) 34%, rgba(0,0,0,0.05) 74%, rgba(0,0,0,0.24) 100%);
+    color: var(--sp-fg, #2D1B24);
+    border: 1px solid rgba(66,37,51,0.18); border-bottom: 0;
+    box-shadow: 0 5px 10px -4px rgba(84,45,65,0.28), inset 0 1px 0 rgba(255,255,255,0.25);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .sp-book:hover .sp-body, .sp-book:active .sp-body {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 16px -6px rgba(84,45,65,0.34), inset 0 1px 0 rgba(255,255,255,0.25);
+  }
+  .sp-book:active .sp-body { transform: translateY(-3px); }
+  .sp-band {
+    width: 100%; height: 13px; flex-shrink: 0; position: relative; z-index: 1;
+    background: var(--sp-accent, #E682A9);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.20), 0 -1px 0 rgba(255,255,255,0.28);
+  }
+  .sp-band::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 2px;
+    border-top: 1px solid rgba(255,255,255,0.22);
+    border-bottom: 1px solid rgba(0,0,0,0.10);
+    pointer-events: none;
+  }
+  .sp-title-wrap {
+    flex: 1 1 auto; min-height: 0; width: 100%;
+    display: flex; align-items: center; justify-content: center;
+    padding: 6px 2px 2px; position: relative; z-index: 1;
+  }
+  .sp-title {
+    writing-mode: vertical-rl; text-orientation: mixed;
+    font-family: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", "Batang", "Book Antiqua", Georgia, serif;
+    font-size: 15px; font-weight: 800; letter-spacing: 0.04em; line-height: 1.15;
+    max-height: 100%; max-width: 100%; overflow: hidden;
+    white-space: normal; word-break: keep-all; overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+  }
+  .sp-author-wrap {
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    max-height: 52px; overflow: hidden; padding: 0 0 3px; position: relative; z-index: 1;
+  }
+  .sp-author {
+    writing-mode: vertical-rl; text-orientation: mixed;
+    font-family: var(--font); font-size: 9.5px; font-weight: 600;
+    letter-spacing: 0.02em; line-height: 1.05; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; max-height: 50px; opacity: 0.86;
+  }
+  .sp-pub {
+    flex-shrink: 0; max-width: calc(100% - 6px); height: 15px; margin: 0 auto 6px;
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0 3px; border-radius: 3px;
+    background: var(--sp-accent, #E682A9); color: var(--sp-accent-fg, #FFFFFF);
+    font-family: var(--font); font-size: 8px; font-weight: 800; letter-spacing: -0.02em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.18);
+    position: relative; z-index: 1; box-sizing: border-box;
+  }
+  .sp-ledge {
+    height: 12px; margin: 0 -14px; position: relative;
+    background: linear-gradient(180deg, #F7DCE6 0%, #EDBACD 45%, #DD9FB8 100%);
+    border-top: 2px solid #FCEBF1;
+    box-shadow: 0 5px 9px rgba(186,74,119,0.20), inset 0 -2px 3px rgba(150,75,105,0.22);
+  }
+  .sp-empty {
+    font-family: var(--font); font-size: 13px; color: #9A6E82;
+    padding: 40px 12px 46px; text-align: center; width: 100%;
+  }
+  @media (min-width: 720px) {
+    .sp-shelf { padding: 22px 20px 0; }
+    .sp-books { gap: 18px; }
+    .sp-ledge { margin: 0 -20px; height: 14px; }
+    .sp-title { font-size: 17px; }
+    .sp-author { font-size: 10.5px; }
+    .sp-pub { font-size: 9px; height: 16px; }
+    .sp-pill { font-size: 10.5px; padding: 3px 7px; }
   }
 </style>
 
