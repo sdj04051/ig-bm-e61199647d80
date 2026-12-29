@@ -2371,6 +2371,34 @@
     }
   }
 
+
+  /* === PINK NAVER MAP BUTTON + TITLE LINK TO IG === */
+  .chip-link.chip-naver {
+    background: #E682A9 !important;
+    border: 1.5px solid #C95E89 !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    border-radius: 8px !important;
+    padding: 0 12px !important;
+    min-height: 32px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-decoration: none !important;
+  }
+  .chip-link.chip-naver:active {
+    background: #C95E89 !important;
+  }
+  .card-title-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .card-title-link:hover {
+    color: #BA4A77;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 <script src="./sync.js?v=20261229v4"></script>
@@ -23895,7 +23923,6 @@ function makePlaceHtml(item, p, origIdx, showCheck) {
   const placeLinksHeader = manyPlaces ? "" : `<div class="place-links">
         ${p.product ? `<a class="chip-link chip-product" href="${p.product}">${p.productLabel || "제품 바로가기"}</a>` : ""}
         ${p.naver ? `<a class="chip-link chip-naver" href="${p.naver}">네이버 지도</a>` : ""}
-        <a class="chip-link chip-ig" href="${p.ig || item.ig}">인스타 원문</a>
       </div>`;
   return `
     <div class="place${done ? " checked" : ""}">
@@ -23924,7 +23951,6 @@ function makeNoteHtml(item) {
     <div class="note-body">
       ${item.src ? `<p class="note-src">${item.src}</p>` : ""}
       ${blocks}
-      <div class="note-links"><a class="chip-link chip-ig" href="${item.ig}">인스타 원문</a></div>
     </div>
   `;
 }
@@ -24081,14 +24107,13 @@ function render() {
           <div class="group-chips">${chipsHtml}</div>
         </div>
         ${listHtml}
-        ${places.length > 20 && item.id !== "namdaemun-course" ? `<div class="note-links" style="padding:0 14px 12px;"><a class="chip-link chip-ig" href="${item.ig}">인스타 원문</a></div>` : ""}
       `;
     } else if (places.length > 0) {
-      bodyHtml = `<div class="places">${places.map((p, idx) => makePlaceHtml(item, p, idx, false)).join("")}</div>${places.length > 20 && item.id !== "namdaemun-course" ? `<div class="note-links" style="padding:0 14px 12px;"><a class="chip-link chip-ig" href="${item.ig}">인스타 원문</a></div>` : ""}`;
+      bodyHtml = `<div class="places">${places.map((p, idx) => makePlaceHtml(item, p, idx, false)).join("")}</div>`;
     } else if (hasBlocks) {
       bodyHtml = makeNoteHtml(item);
     } else {
-      bodyHtml = `<div class="note-body"><div class="note-links"><a class="chip-link chip-ig" href="${item.ig}">인스타 원문</a></div></div>`;
+      bodyHtml = "";
     }
 
     const editBarHtml = editMode ? `
@@ -24114,7 +24139,7 @@ function render() {
             <span class="cat${noteKind ? " cat-" + noteKind : ""}" data-cat="${cat}">${cat}</span>
             ${noteKind ? "" : `<button class="save-btn${visited ? " done" : ""}" type="button" data-id="${item.id}">${visited ? "방문완료 ✓" : "방문완료"}</button>`}
           </div>
-          <h2 class="card-title">${item.title}</h2>
+          <h2 class="card-title">${item.ig ? `<a class="card-title-link" href="${item.ig}" target="_blank" rel="noopener">${item.title}</a>` : item.title}</h2>
           <p class="summary${isExpanded ? "" : " clamped"}">${item.summary}</p>
         </div>
       </div>
