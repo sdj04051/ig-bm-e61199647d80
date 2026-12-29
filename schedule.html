@@ -2252,7 +2252,7 @@
         <h1 class="sub-page-title">캘린더</h1>
         
         <div class="cy-counts">TODAY <b id="cy-today">1</b> &nbsp;|&nbsp; TOTAL <b id="cy-total">1</b></div>
-        <h1 class="cy-title">소희의 미니홈피 <span class="kaomoji">꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</span></h1>
+        <h1 class="cy-title">소희의 미니홈피 <span class="kao-mo">꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</span><span class="kao-pc">( ⸝⸝•ᴗ•⸝⸝ )</span></h1>
         <div class="cy-url">sdj04051.github.io/my-minihome</div>
       </div>
 
@@ -2277,7 +2277,7 @@
           <div class="cy-profile-row">
             <img class="cy-photo" src="./icon-512.png?v=2" alt="소희 프로필" />
             <div class="cy-bio">
-              <strong>소희의 미니홈피 <span class="kaomoji">꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</span></strong>
+              <strong>소희의 미니홈피 <span class="kao-mo">꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</span><span class="kao-pc">( ⸝⸝•ᴗ•⸝⸝ )</span></strong>
               <div class="cy-ddays">
                 <div class="cy-dday-pill"><span>🐶 도그</span><b id="dday-love">D+866</b></div>
                 <div class="cy-dday-pill"><span>🐱 딸기</span><b id="dday-cat">D+1943</b></div>
@@ -2998,6 +2998,15 @@
   .cal-ev-row.cat-survey { border-left: 3px solid #5AB892 !important; }
   .cal-ev-row.cat-mine { border-left: 3px solid #F29A63 !important; }
   .cal-ev-row.cat-lib { border-left: 3px solid #E682A9 !important; }
+
+  /* === RESPONSIVE KAOMOJI === */
+  html body .kao-mo, html body .kao-pc { font-family: inherit !important; }
+  html body .kao-mo { display: inline !important; }
+  html body .kao-pc { display: none !important; }
+  @media (min-width: 720px) {
+    html body .kao-mo { display: none !important; }
+    html body .kao-pc { display: inline !important; }
+  }
 </style>
 
 <script src="./notices.js?v=20261229v3" defer></script>
