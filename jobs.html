@@ -2068,6 +2068,37 @@
     }
   }
 
+
+  /* === GOOGLE MATERIAL EXPAND_MORE CHEVRON (M3 20px) === */
+  .md-chevron {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    vertical-align: middle;
+    transition: transform 0.16s ease;
+  }
+  .md-chevron.up {
+    width: 18px;
+    height: 18px;
+    transform: rotate(180deg);
+  }
+  .card-fold-icon {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 20px !important;
+    height: 20px !important;
+  }
+  .job-fold-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+  }
+  .job-fold-btn.is-open .md-chevron {
+    transform: rotate(180deg);
+  }
+
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
 <script src="./sync.js?v=20261229v4"></script>
@@ -2158,7 +2189,7 @@
               <h2>지원한 채용</h2>
               <div style="display:flex;align-items:center;gap:8px;">
                 <span class="sec-note" id="job-applied-cnt">0건</span>
-                <button class="job-fold-btn" id="fold-applied-btn" type="button">펼치기 ▾</button>
+                <button class="job-fold-btn" id="fold-applied-btn" type="button">펼치기<svg class="md-chevron" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15.375 6 9.375 7.4 7.975 12 12.575 16.6 7.975 18 9.375Z"/></svg></button>
               </div>
             </div>
             <div id="jobs-applied-list" style="display:none;"></div>
@@ -2167,7 +2198,7 @@
               <h2>북마크한 채용</h2>
               <div style="display:flex;align-items:center;gap:8px;">
                 <span class="sec-note" id="job-bm-cnt">0건</span>
-                <button class="job-fold-btn" id="fold-bm-btn" type="button">펼치기 ▾</button>
+                <button class="job-fold-btn" id="fold-bm-btn" type="button">펼치기<svg class="md-chevron" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15.375 6 9.375 7.4 7.975 12 12.575 16.6 7.975 18 9.375Z"/></svg></button>
               </div>
             </div>
             <div id="jobs-bm-list" style="display:none;"></div>
@@ -2176,7 +2207,7 @@
               <h2>추천 채용</h2>
               <div style="display:flex;align-items:center;gap:8px;">
                 <span class="sec-note" id="job-rec-cnt">0건</span>
-                <button class="job-fold-btn" id="fold-rec-btn" type="button">펼치기 ▾</button>
+                <button class="job-fold-btn" id="fold-rec-btn" type="button">펼치기<svg class="md-chevron" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15.375 6 9.375 7.4 7.975 12 12.575 16.6 7.975 18 9.375Z"/></svg></button>
               </div>
             </div>
             <div id="jobs-rec-list" style="display:none;"></div>
@@ -2185,7 +2216,7 @@
               <h2>공모전</h2>
               <div style="display:flex;align-items:center;gap:8px;">
                 <span class="sec-note" id="contest-cnt-badge">6건</span>
-                <button class="job-fold-btn" id="fold-contest-btn" type="button">펼치기 ▾</button>
+                <button class="job-fold-btn" id="fold-contest-btn" type="button">펼치기<svg class="md-chevron" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15.375 6 9.375 7.4 7.975 12 12.575 16.6 7.975 18 9.375Z"/></svg></button>
               </div>
             </div>
             <div id="contest-list" style="display:none;"></div>
@@ -2194,7 +2225,7 @@
               <h2>설문 · 이벤트</h2>
               <div style="display:flex;align-items:center;gap:8px;">
                 <span class="sec-note">누적 141건</span>
-                <button class="job-fold-btn" id="fold-survey-btn" type="button">펼치기 ▾</button>
+                <button class="job-fold-btn" id="fold-survey-btn" type="button">펼치기<svg class="md-chevron" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15.375 6 9.375 7.4 7.975 12 12.575 16.6 7.975 18 9.375Z"/></svg></button>
               </div>
             </div>
             <div id="survey-list" style="display:none;">
@@ -2605,8 +2636,8 @@
       let open = false;
       function toggle() {
         open = !open;
-        list.style.display = open ? "" : "none";
-        btn.textContent = open ? "접기 ▴" : "펼치기 ▾";
+        list.style.display = open ? "" : "none"; btn.classList.toggle("is-open", open);
+        btn.classList.toggle("is-open", open); btn.innerHTML = (open ? "접기" : "펼치기") + '<svg class="md-chevron" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15.375 6 9.375 7.4 7.975 12 12.575 16.6 7.975 18 9.375Z"/></svg>';
       }
       head.addEventListener("click", (e) => {
         if (e.target && e.target.id === btnId) { toggle(); return; }
