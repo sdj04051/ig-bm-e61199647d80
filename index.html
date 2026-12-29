@@ -1938,11 +1938,12 @@
 
 
   /* === RESPONSIVE KAOMOJI (MOBILE ORIGINAL / PC #5) IN SITE DEFAULT FONT === */
-  .kao-mo, .kao-pc { font-family: inherit !important; }
-  .kao-pc { display: none !important; }
+  html body .kao-mo, html body .kao-pc { font-family: inherit !important; }
+  html body .kao-mo { display: inline !important; }
+  html body .kao-pc { display: none !important; }
   @media (min-width: 720px) {
-    .kao-mo { display: none !important; }
-    .kao-pc { display: inline !important; }
+    html body .kao-mo { display: none !important; }
+    html body .kao-pc { display: inline !important; }
   }
 
 
@@ -2718,7 +2719,10 @@
         document.querySelectorAll(".cy-miniroom-img").forEach(el => { el.src = p.miniroom; });
       }
       if (p.bio && String(p.bio).trim()) {
-        document.querySelectorAll(".cy-bio strong").forEach(el => { el.textContent = p.bio; });
+        const safeBio = String(p.bio)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/꒰[^꒱]*꒱/g, '<span class="kao-mo">꒰ ⸝⸝ɞ̴̶̷ ·̮ ɞ̴̶̷⸝⸝꒱</span><span class="kao-pc">( ⸝⸝•ᴗ•⸝⸝ )</span>');
+        document.querySelectorAll(".cy-bio strong").forEach(el => { el.innerHTML = safeBio; });
       }
     } catch {}
   })();
