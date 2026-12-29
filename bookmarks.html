@@ -24354,5 +24354,40 @@ render();
   .cal-ev-row.cat-lib { border-left: 3px solid #E682A9 !important; }
 </style>
 
+
+<style>
+  /* === BOOKMARKS: CLEAN FULL-WIDTH CARDS (NO SIDE BORDERS) + FLUSH 최신순 === */
+  .cy-right .grid .card,
+  #grid .card {
+    border: 0 !important;
+    border-bottom: 1px solid #EED0DC !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .cy-right .grid .card:last-child,
+  #grid .card:last-child {
+    border-bottom: 0 !important;
+  }
+  .cy-right .grid-sort-bar {
+    padding-right: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .cy-right .sort-select-inline {
+    margin-right: 0 !important;
+    max-width: 100% !important;
+  }
+  .cy-right .grid-sheet {
+    overflow: hidden !important;
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+  }
+</style>
+
 </body>
 </html>
