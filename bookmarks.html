@@ -2930,6 +2930,17 @@
   .card.cat-recipe .note-label { color: var(--recipe); }
   .card.cat-meme .note-label { color: var(--meme); }
   .card.cat-yt .note-label { color: var(--yt); }
+
+  /* ── 추가 카테고리: 여행 · 디지털 ── */
+  .tab[data-cat="여행"] { border-color: #6FBED0; color: #1A6F86; }
+  .tab[data-cat="디지털"] { border-color: #8C9CD0; color: #3B4A78; }
+  .tab[data-cat="여행"].active { background: #6FBED0; border-color: #6FBED0; color: #fff; }
+  .tab[data-cat="디지털"].active { background: #8C9CD0; border-color: #8C9CD0; color: #fff; }
+  .card.cat-travel { border-color: #8ED0DD; }
+  .card.cat-digital { border-color: #A3B0DE; }
+  .cat.cat-travel { background: #D4F1F7; color: #1A6F86; }
+  .cat.cat-digital { background: #DCE1F2; color: #3B4A78; }
+  .card.cat-digital .note-label { color: #3B4A78; }
   .ing-chips { display: flex; flex-wrap: wrap; gap: 5px; }
   .ing { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 12px; }
   .note-steps { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
@@ -3293,6 +3304,8 @@
   .badges .cat[data-cat="레시피"] { background: #FFECDB !important; color: #AD6122 !important; }
   .badges .cat[data-cat="밈"] { background: #E3E8FF !important; color: #4658A6 !important; }
   .badges .cat[data-cat="유튜브 레퍼"] { background: #FFE0E3 !important; color: #A63641 !important; }
+  .badges .cat[data-cat="여행"] { background: #D4F1F7 !important; color: #1A6F86 !important; }
+  .badges .cat[data-cat="디지털"] { background: #DCE1F2 !important; color: #3B4A78 !important; }
   .badges .cat[data-cat="완료"] { background: #DEF5E6 !important; color: #2E734B !important; }
 
   /* M3/HIG cleanup: static counts are plain text, NOT pill buttons */
@@ -5166,6 +5179,8 @@
       <button class="tab" data-cat="레시피" type="button">레시피</button>
       <button class="tab" data-cat="밈" type="button">밈</button>
       <button class="tab" data-cat="유튜브 레퍼" type="button">유튜브 레퍼</button>
+      <button class="tab" data-cat="여행" type="button">여행</button>
+      <button class="tab" data-cat="디지털" type="button">디지털</button>
       <button class="tab" data-cat="완료" type="button">완료</button>
     </div>
   </section>
@@ -5849,7 +5864,7 @@ const ITEMS = [
   },
 {
     "id": "DhUPZpBsen8",
-    "cat": "놀거리",
+    "cat": "여행",
     "title": "하나투어 상하이 밍글링 투어 (혼자 가도 또래끼리)",
     "summary": "혼자 신청해도 또래(2030) 여행객과 함께 — 상하이 필수 코스 · 전문 투어 매니저 동행 · 상하이 디즈니랜드 포함 · 게시물은 @hanatour_official·@everymoment_writer 광고",
     "ig": "https://www.instagram.com/p/DhUPZpBsen8/",
@@ -5926,7 +5941,7 @@ const ITEMS = [
   },
 {
     "id": "DhK03v2x1BC",
-    "cat": "놀거리",
+    "cat": "여행",
     "title": "선샤인스튜디오 (논산 · 100일의 거짓말 촬영지)",
     "summary": "「100日の嘘」 속 경성은 서울이 아니라 논산에 — 1930년대 경성 거리·경성역·희원·한성한의원 세트장을 그대로 걸어볼 수 있는 드라마 테마파크 · 개화기 의상 대여 가능 · 성인 15,000원 · 10:00–18:00 · 수요일 휴무",
     "ig": "https://www.instagram.com/p/DhK03v2x1BC/",
@@ -6243,7 +6258,7 @@ const ITEMS = [
   },
 {
     "id": "DgrBNvGN097",
-    "cat": "유튜브 레퍼",
+    "cat": "디지털",
     "title": "CapCut 내 목소리 TTS (에덤 목소리 대신)",
     "summary": "CapCut에서 '에덤' 같은 기본 TTS 대신 내 목소리로 TTS를 만들어 쓰는 팁 — yeji_runge 릴스 (2026-12-07, 좋아요 3,612·댓글 9,420) · #CapCutDidThat · 방법은 영상과 프로필 링크(고정 댓글) 참고",
     "src": "yeji_runge · 2026-12-07 릴스 · 좋아요 3,612 · 댓글 9,420 · #CapCutDidThat",
@@ -6297,7 +6312,7 @@ const ITEMS = [
   },
 {
     "id": "DhD3Fyyycv5",
-    "cat": "유튜브 레퍼",
+    "cat": "디지털",
     "title": "캡컷·프리미어 없이 클로드로만 릴스 편집하는 법",
     "summary": "클로드 데스크톱(Pro 이상)의 클로드 코드로 영상 편집 자동화 — ① 클로드 앱+Pro ② 폴더 열기 ③ 편집 프로그램 설치(FFmpeg·faster-whisper 등 7개) ④ 내 편집 스타일 문서 ⑤ 말로 고치기 · '1번 스타일로 편집해줘' 식으로 호출",
     "src": "designer.nowb · 2026-12-17 릴스 · 좋아요 947 · 댓글 78",
@@ -6346,7 +6361,7 @@ const ITEMS = [
   },
 {
     "id": "Dgwi7-FTMaz",
-    "cat": "놀거리",
+    "cat": "여행",
     "title": "상하이 가성비 호텔 — 如家精选酒店 (1박 1인 22,000원)",
     "summary": "내돈내산 상하이 가성비 호텔 — 如家精选酒店(上海儿童医学中心浦建路店) · 1박 1인 22,000원(2인 기준) · 캐리어 펼쳐도 넓음 · 배달로봇·1층 택배존(타오바오 수령) · 와이탄까지 택시 15~20분 · 지하철역이 멀어 택시 필수",
     "ig": "https://www.instagram.com/p/Dgwi7-FTMaz/",
@@ -7745,7 +7760,7 @@ const ITEMS = [
   },
 {
     "id": "DgZf60dj6xF",
-    "cat": "밈",
+    "cat": "디지털",
     "title": "데스노트 (윈도우·맥) — 내 컴퓨터에는 사신이 살아요",
     "summary": "회사에서 혼났을 때 조용히 데스노트를 꺼내 쓰는 윈도우·맥 프로그램 · '내 컴퓨터에는 사신이 살아요' · talktorii 2026-11-30 · 좋아요 4,757 · 댓글 3,204",
     "src": "talktorii · 2026-11-30 릴스 · 좋아요 4,757 · 댓글 3,204",
@@ -8149,7 +8164,7 @@ const ITEMS = [
   },
 {
     "id": "DgpXJ_LBqSt",
-    "cat": "코스",
+    "cat": "여행",
     "title": "대전 꿈돌이 덕질 여행 코스 (5곳 · 미션투어 12/1~2/28)",
     "summary": "꿈돌이 덕질하러 떠난 대전 여행 코스 — 인더시티 키친(꿈돌이 뇨끼) · 로크 하우스(카페) · 더프렐류드샵(꿈돌이 공식 라이선스 매장) · 유니클로 대전 둔산점(꿈돌이 티셔츠·스탬프) · 유성온천역 트래블 라운지(꿈돌이 꾸밈·굿즈) · 미션투어 '꿈돌이의 대전 빵 탐험대' 2026-12-01~2027-02-28 · _lee_nuyhij 2026-12-07 · 좋아요 1,051 · 댓글 27 · #제작지원",
     "ig": "https://www.instagram.com/p/DgpXJ_LBqSt/",
@@ -8258,7 +8273,7 @@ const ITEMS = [
   },
 {
     "id": "DgxNfipqwU2",
-    "cat": "코스",
+    "cat": "여행",
     "title": "선전(深圳) 2박3일 미래도시 여행 코스 (무인택시·드론배달)",
     "summary": "2050년 같은 미래도시 선전 여행 — 2박3일 또는 3박4일 코스 · 푸톈 CBD 줘위에센터·선전만 문화광장(inno100·시공터널, 월 휴관)·완샹톈디(코끼리 조형물·HAUS NOWHERE)·난산 인재공원(무인택시·드론배달·라이트쇼)·환러강완(중수거 서점·대관람차) · 가이드북은 댓글 '정보' · 1amny 2026-12-10 · 좋아요 5.4만 · 댓글 5,309",
     "src": "1amny · 2026-12-10 릴스 · 좋아요 5.4만 · 댓글 5,309",
@@ -8610,7 +8625,7 @@ const ITEMS = [
   },
 {
     "id": "DgwrdN1FVXK",
-    "cat": "코스",
+    "cat": "여행",
     "title": "상하이 여행 코스 — 한국인 무비자 30일이 2028년 말까지 연장",
     "summary": "다음 여행은 상해 어때 — 한국인 무비자 30일 입국이 2028년 말까지 연장 · 출장 메이크업부터 꼭 찍어야 하는 사진까지 친구랑 하면 더 재밌는 것들 모음 · igotshe.place 2026-12-10 · 좋아요 1,477 · 댓글 8",
     "src": "igotshe.place (아가씨 플레이스) · 2026-12-10 · 좋아요 1,477 · 댓글 8",
@@ -8771,7 +8786,7 @@ const ITEMS = [
   },
 {
     "id": "DgrNQkaSVTO",
-    "cat": "포토",
+    "cat": "여행",
     "title": "상하이 외탄 스냅 촬영 — 여성 사진가 (장당 30위안 · 보정 포함)",
     "summary": "상하이 외탄 여성 사진가 — 저녁 6시~10시 촬영 가능 · 장당 30위안 (보정 포함) · 포즈 지도·디테일 보정 · '상하이 스냅 촬영 원하시면 저장해주세요' · aynixil.1205 2026-12-07 · 좋아요 1.3만 · 댓글 58",
     "src": "aynixil.1205 · 2026-12-07 · 좋아요 1.3만 · 댓글 58",
@@ -8908,7 +8923,7 @@ const ITEMS = [
   },
 {
     "id": "DgUe6zuk_Rq",
-    "cat": "놀거리",
+    "cat": "디지털",
     "title": "연말 한정 공짜 기프티콘 받는 법 — 설문조사 사이트 5곳",
     "summary": "공공기관 설문조사 참여하고 공짜 기프티콘 받기 — ① 국민생각함 ② 모두의 광장 ③ 서울시 엠보팅 ④ 정책브리핑 ⑤ 이벤트 하우스 · 사이트 링크는 댓글 · zister.on 2026-11-29 · 좋아요 1,331 · 댓글 3,108",
     "src": "zister.on · 2026-11-29 릴스 · 좋아요 1,331 · 댓글 3,108",
@@ -8933,7 +8948,7 @@ const ITEMS = [
   },
 {
     "id": "DgUcfEKzcp8",
-    "cat": "코스",
+    "cat": "여행",
     "title": "5만원으로 상하이 여행 200% 즐기기 — 치파오 구매·촬영 팁",
     "summary": "상하이 가면 하늘색 치파오 구매 — 티엔즈팡 거리에서 230위안에 부채 포함 구매(예산 200위안) · 치파오 199~699위안·흥정 가능 · 예원·난징동루·우캉루에도 매장 많음 · 촬영 99위안(원본 10장+보정 3장) · 수향마을 青浦区蟠鼎路123弄8号 · leegy_beauty 2026-11-29 · 좋아요 508 · 댓글 10",
     "src": "leegy_beauty · 2026-11-29 릴스 · 좋아요 508 · 댓글 10",
@@ -9458,7 +9473,7 @@ const ITEMS = [
   },
 {
     "id": "DghV1c0hmDt",
-    "cat": "놀거리",
+    "cat": "여행",
     "title": "상하이 야생동물원 (Shanghai Wild Animal Park) — 레서판다 먹이주기",
     "summary": "상하이 여행, 디즈니랜드 대신 상하이 야생동물원 — 레서판다 손에서 직접 먹이 받아먹기 · 울타리 없는 산책 코스(여우원숭이·홍학) · 호랑이 뷰 창가 레스토랑 · 자이언트 판다·큰 곰 존 · 편한 신발 필수·반나절~하루 코스 · 맑은 날 오전 추천 · s001234 2026-12-04 · 좋아요 3,114 · 댓글 1,195",
     "ig": "https://www.instagram.com/p/DghV1c0hmDt/",
@@ -9689,7 +9704,7 @@ const ITEMS = [
   },
 {
     "id": "DgKW5XcNVbE",
-    "cat": "유튜브 레퍼",
+    "cat": "디지털",
     "title": "큐빅 레터링 사이트 — 글자 치면 손으로 붙인 것처럼 (무료·GIF)",
     "summary": "(일단저장) 해외 디자이너들 사이에서 난리 난 큐빅 레터링 사이트 — 글자만 치면 큐빅이 손으로 붙인 것처럼 박힘 · 무료 + 반짝이는 GIF · 투명 PNG로 받아 사진·브이로그에 포인트 · @paintsolvent · n2chwi 2026-11-25 · 좋아요 2,133 · 댓글 40",
     "src": "n2chwi · 2026-11-25 릴스 · 좋아요 2,133 · 댓글 40",
@@ -10131,7 +10146,7 @@ const ITEMS = [
   },
 {
     "id": "DgHe6GyFkCQ",
-    "cat": "놀거리",
+    "cat": "여행",
     "title": "리락쿠마와 취침을..♪ — 코코 하우스 #307 (에어비앤비)",
     "summary": "'리락쿠마와 취침을..♪' — 리락쿠마 테마 숙소 코코 하우스 #307 (에어비앤비) · 0izhgom 2026-11-24 · 좋아요 1.5만 · 댓글 43",
     "src": "0izhgom · 2026-11-24 릴스 · 좋아요 1.5만 · 댓글 43",
@@ -10495,7 +10510,7 @@ const ITEMS = [
   },
 {
     "id": "DgC6SPhgpgU",
-    "cat": "코스",
+    "cat": "여행",
     "title": "강화도 도장깨기 — 볼거리·맛집·카페 (39곳 지도)",
     "summary": "국내 도장깨기 두 번째, 강화도 — ① 볼거리·체험: 전등사·온수리성공회·금풍양조장·보문사·석모도미네랄스파(9천원)·소창체험관&고려한복(3천원) ② 맛집: 전등사 남문식당 젓국갈비·춘하추동 꽃게탕·강화풍물시장·만복정 밴댕이회 ③ 카페·소품샵: 소창커피·초니 · '강화도' 댓글 → 39곳 지도 DM · (제작지원) · k_aoni._ 2026-11-22 · 좋아요 2,957 · 댓글 353",
     "ig": "https://www.instagram.com/p/DgC6SPhgpgU/",
@@ -10763,7 +10778,7 @@ const ITEMS = [
   },
 {
     "id": "DgThjmAnbr7",
-    "cat": "놀거리",
+    "cat": "디지털",
     "title": "EBS AI 이솦 — 무료로 쓰는 AI 학습 (초·중학생)",
     "summary": "'#EBS 에서 결국 터졌네요' — 누구는 매달 10만원씩 내면서 쓰고 누구는 무료로 쓰는 그 서비스 · 댓글 없이도 모두 볼 수 있음 · #ai이솦 #ai #초등학생 #중학생 · hyorin_papa2 2026-11-28 · 좋아요 9.7만 · 댓글 5,791",
     "src": "hyorin_papa2 · 2026-11-28 릴스 · 좋아요 9.7만 · 댓글 5,791",
@@ -11207,7 +11222,7 @@ const ITEMS = [
   },
 {
     "id": "DfyXhiUhZKo",
-    "cat": "놀거리",
+    "cat": "디지털",
     "title": "미아핑 찍는 법 — 롤 안 켜도 바탕화면에서 Alt+드래그 (핑·감정표현)",
     "summary": "컴퓨터가 말 안 들으면 '미아핑' — 롤 안 켜도 바탕화면에서 Alt+드래그 한 번이면 핑·감정표현 · 롤 하는 친구 태그 · 링크 프로필/댓글 DM(팔로우 불필요) · mari.lolck 2026-11-15 · 좋아요 1,230 · 댓글 355",
     "src": "mari.lolck · 2026-11-15 릴스 · 좋아요 1,230 · 댓글 355",
@@ -11406,7 +11421,7 @@ const ITEMS = [
   },
 {
     "id": "DfzMvF-mn2m",
-    "cat": "놀거리",
+    "cat": "디지털",
     "title": "월루 가능한 앱·웹 서비스 5개 — 하입바이브(hypevibe) 큐레이션",
     "summary": "[Vol.91] 출근하고 내가 도착한 곳: 사무실(X) 월루 완전 가능한 앱/웹 서비스(O) — 에디터가 고른 재미·힐링 서비스 5개 (댓글 '월루' 남기면 링크) · 웹·앱 발견 플랫폼 hypevibe(@hype.vibe_official) · 동아일보 막내들 @morethan.look · morethan.look 2026-11-16 · 좋아요 657 · 댓글 188",
     "src": "morethan.look · 2026-11-16 · 좋아요 657 · 댓글 188",
@@ -11583,7 +11598,7 @@ const ITEMS = [
   },
 {
     "id": "DdVmH8vAPlG",
-    "cat": "유튜브 레퍼",
+    "cat": "디지털",
     "title": "Music Scroll Tutorial — 브이로그용 음악 스크롤 편집 (81.7만)",
     "summary": "'the highly requested music scroll tutorial is here !!' — 브이로그·다음 여행 영상에 쓰기 좋은 간단하고 효과적인 편집 · #editing #capcuttutorial #vlog · celfstudies 2026-09-15 · 좋아요 81.7만 · 댓글 1,152",
     "src": "celfstudies · 2026-09-15 릴스 · 좋아요 81.7만 · 댓글 1,152",
@@ -11888,7 +11903,7 @@ const ITEMS = [
   },
 {
     "id": "DfMa1Ygh7a6",
-    "cat": "놀거리",
+    "cat": "디지털",
     "title": "fureverdockapp — 모니터에 우리 집 고양이가 돌아다니는 앱",
     "summary": "컴퓨터 할 때마다 모니터에 우리 집 고양이가 있는 것만 봐도 힐링 — 화면 구석에서 쪼르르 돌아다니는 모습 · 집사님들도 꼭 해보기 · @fureverdockapp #fureverdockapp · kkaman_bal 2026-11-01 · 좋아요 2,015 · 댓글 1,408",
     "src": "kkaman_bal · 2026-11-01 릴스 · 좋아요 2,015 · 댓글 1,408",
@@ -11907,7 +11922,7 @@ const ITEMS = [
   },
 {
     "id": "DelekOxgpj3",
-    "cat": "유튜브 레퍼",
+    "cat": "디지털",
     "title": "Paper Grab Tutorial — 종이를 잡아 끌어오는 인트로 편집 (22.7만)",
     "summary": "'the paper grab tutorial is finally here !!' — 종이를 잡아 끌어오는 인트로 편집 (physical media effect) · #edits #editingtutorial #visualhook #capcuttutorial · celfstudies 2026-10-16 · 좋아요 22.7만 · 댓글 624",
     "src": "celfstudies · 2026-10-16 릴스 · 좋아요 22.7만 · 댓글 624",
@@ -11926,7 +11941,7 @@ const ITEMS = [
   },
 {
     "id": "DfZAqQUH4cH",
-    "cat": "유튜브 레퍼",
+    "cat": "디지털",
     "title": "상업용 무료 한글 폰트 5종 — 그리운 프롬솔·스텔라체·히피체·cafe24 pro slim·야옹이엄마 손글씨",
     "summary": "(저장) 당장 쓰자 상업용 무료 한글 폰트 — ① 그리운 프롬솔 ② 스텔라체 ③ 히피체 ④ cafe24 pro slim ⑤ 그리운 야옹이엄마 손글씨 · 영상 자막·썸네일·홍보물에 좋음 · 눈누 사이트 > 폰트명 검색 > 무료 다운 (라이선스 확인) · tuisy.design 2026-11-05 · 좋아요 850 · 댓글 32",
     "src": "tuisy.design · 2026-11-05 · 좋아요 850 · 댓글 32",
@@ -11951,7 +11966,7 @@ const ITEMS = [
   },
 {
     "id": "De6FQ8HJNad",
-    "cat": "유튜브 레퍼",
+    "cat": "디지털",
     "title": "Manus AI로 일러스트 모션그래픽 만들기 — 폭닥 뽀얀 에어브러시 질감",
     "summary": "#ManusAI 제작지원 — AI로 만든 일러스트 모션그래픽 · 폭닥폭닥 뽀얀 에어브러시 질감 · 장면이 바뀌어도 그림체 유지 · 푸딩·크림 모션까지 마누스와 대화하며 완성 · #Manuspartner #motiongraphic #alchemymode #manusvideoeditor · tuisy.design 2026-10-24 · 좋아요 2,430 · 댓글 923",
     "src": "tuisy.design · 2026-10-24 · 좋아요 2,430 · 댓글 923",
@@ -12140,7 +12155,7 @@ const ITEMS = [
   },
 {
     "id": "DeRhpFRv5Li",
-    "cat": "놀거리",
+    "cat": "여행",
     "title": "후지큐 하이랜드 '산엑스 파라다이스' — 리락쿠마·후지산 뷰 (카와구치코)",
     "summary": "카와구치코 산엑스 파라다이스 — 후지산 뷰 + 리락쿠마 가득 · 놀이기구 안 탈 거면 매표소에서 무료 입장권 발급 후 식당·기프트숍·포토존 무료 입장 · 기프트숍에 마메고마 쌓여 있음 · 식당 리락쿠마 메뉴는 조기 품절 → 오픈런 추천 · 1일 자유이용권 6,000~7,900엔 · 오후권 4,100~6,000엔 · 제2주차장 최초 90분 무료 · soneejung 2026-10-09 · 좋아요 2.2만 · 댓글 34",
     "ig": "https://www.instagram.com/p/DeRhpFRv5Li/",
@@ -12158,7 +12173,7 @@ const ITEMS = [
   },
 {
     "id": "DelPsq5hYZV",
-    "cat": "놀거리",
+    "cat": "여행",
     "title": "나가시마 스파랜드 — 롤러코스터 13개·세계 2위 2,479m (미에현 · 나고야역 버스 50분)",
     "summary": "일본에서 가장 많은 롤러코스터를 보유한 놀이공원 — 정확히는 나고야가 아니라 나고야역에서 버스 50분 거리 미에현 · 총길이 2,479m 세계 2번째로 긴 롤러코스터 · 롤러코스터 13개·대기 30분 내외 · 온천과 이어져 당일치기 코스 · 경주월드 한수 접음 · henriuniverse 2026-10-16 · 좋아요 1.9만 · 댓글 408",
     "ig": "https://www.instagram.com/p/DelPsq5hYZV/",
@@ -13054,7 +13069,7 @@ const ITEMS = [
   },
 {
     "id": "DeHABH0zI_f",
-    "cat": "코스",
+    "cat": "여행",
     "title": "일본 소도시 요나고·돗토리 — 맑은 바다·사구·바다 앞 온천 (왕복 13만원대)",
     "summary": "일본 소도시 여행 요나고·돗토리 — 맑은 바다부터 사구, 바다 앞 온천까지 · 온천마을이 가까워 좋음 · 왕복 13만원대 항공권 · (자료 배포 종료 · 다음 게시물 예정) · by.kurystal 2026-10-05 · 좋아요 7,565 · 댓글 1.6만",
     "src": "by.kurystal · 2026-10-05 릴스 · 좋아요 7,565 · 댓글 1.6만",
@@ -13274,7 +13289,7 @@ const ITEMS = [
   },
 {
     "id": "DevSPtxjIZx",
-    "cat": "놀거리",
+    "cat": "여행",
     "title": "조식까지 챙겨주는 10만원대 감성 숙소 6곳 — 전주·제주·경주·단양·청도",
     "summary": "조식까지 챙겨주는 10만원대 감성 숙소 6곳 — ① 까사텔 전주한옥마을점 ② 제주 소요 펜션 ③ 스모스 경주 ④ 가곡헌펜션(단양) ⑤ 소어261(제주) ⑥ 청도에사랑 · jijib.daily.mag 2026-10-20 · 좋아요 1,509 · 댓글 7",
     "ig": "https://www.instagram.com/p/DevSPtxjIZx/",
@@ -13457,7 +13472,7 @@ const ITEMS = [
   },
 {
     "id": "DfeQXfwu8z5",
-    "cat": "놀거리",
+    "cat": "여행",
     "title": "논산 선샤인스튜디오 — 드라마 촬영지·개화기 옷 대여·노을 (6,095)",
     "summary": "논산 선샤인스튜디오 — 모든 곳이 촬영 스팟 · 미스터션샤인·100일의 거짓말·구미호뎐 드라마 세트 · 노을 질 시간 추천 · 내부 개화기 옷 대여 · dramming_ 2026-11-07 · 좋아요 6,095 · 댓글 51",
     "ig": "https://www.instagram.com/p/DfeQXfwu8z5/",
@@ -13602,7 +13617,7 @@ const ITEMS = [
   },
 {
     "id": "DfW6wG1RXa-",
-    "cat": "포토",
+    "cat": "여행",
     "title": "상하이 아이폰 스트리트 포토그래퍼 — 시간당 $22에 800장 (40.8만)",
     "summary": "'I hired an iPhone street photographer in Shanghai for $22 USD an hour' — 800장 이상 촬영 · 위치·포즈·앵글 코칭 · 상하이 여행 감성 사진 · 댓글 'PHOTO' → 예약 정보 · #ShanghaiPhotography #iPhonePhotography · imbomme 2026-11-05 · 좋아요 40.8만 · 댓글 5,930",
     "src": "imbomme · 2026-11-05 릴스 · 좋아요 40.8만 · 댓글 5,930",
@@ -16088,7 +16103,7 @@ const ITEMS = [
   },
 {
     "id": "DeyM14Sn9HV",
-    "cat": "놀거리",
+    "cat": "여행",
     "title": "마요르카 오션뷰·조식포함 20만원대 숙소 (스페인 신혼여행 가성비)",
     "summary": "스페인 마요르카 오션뷰·조식 포함 20만원대 숙소 — 오션뷰 아닌 방은 비추(방마다 숙소 컨디션 차이), 5만 원 차이면 무조건 오션뷰 추천 · 조식 퀄리티도 만족 · 신혼여행 가성비 숙소로 추천 · 상세 정보는 게시물 마지막 슬라이드 · onlymytiime 2026-10-21 · 좋아요 521 · 댓글 13",
     "ig": "https://www.instagram.com/p/DeyM14Sn9HV/",
@@ -19642,7 +19657,7 @@ const ITEMS = [
   },
   {
     "id": "DdlT4EvBuMz",
-    "cat": "놀거리",
+    "cat": "디지털",
     "title": "애플워치에 키티 개인비서 — FeelFlow 앱 설정법",
     "summary": "애플워치 페이스에 키티 비서 — FeelFlow 앱에서 다마고치·헬로키티·리락쿠마 등 캐릭터 선택 · 실시간 HRV 측정으로 컨디션·스트레스 확인 · gaeuuuu.l 2026-09-21 · 좋아요 799 · 댓글 71",
     "src": "gaeuuuu.l · 2026-09-21 릴스 · 좋아요 799 · 댓글 71 · #Feelflow #키티 #산리오",
@@ -20437,7 +20452,7 @@ const ITEMS = [
   },
   {
     "id": "DcneP3lxhDv",
-    "cat": "놀거리",
+    "cat": "여행",
     "title": "중국 마링텐관 (马岭天观) — 산 전체가 액티비티 테마파크",
     "summary": "중국 마링텐관(马岭天观) — 산 전체가 액티비티 테마파크 · 액티비티 좋아하는 사람에겐 천국 · *제작지원 · binbin_bbb 2026-08-29 · 좋아요 20K · 댓글 323",
     "ig": "https://www.instagram.com/p/DcneP3lxhDv/",
@@ -21366,7 +21381,7 @@ const ITEMS = [
   },
   {
     "id": "DdV98tSATyX",
-    "cat": "코스",
+    "cat": "여행",
     "title": "부산 당일치기 코스 — 이재모피자 → 카페 네살차이 → 광안리 BCBL → 해운대 → 암소갈비",
     "summary": "today_yellog 부산 당일치기 — 서울역 9:50 → 부산역 12:50 → 이재모피자 → 카페 네살차이 → 광안리 BCBL → 해운대 바다 → 해운대 암소갈비(캐치테이블 원격 웨이팅) → 전통시장 → 부산역 21:30 · today_yellog · 2026-09-16 · 좋아요 27 · 댓글 4",
     "ig": "https://www.instagram.com/p/DdV98tSATyX/",
@@ -21710,7 +21725,7 @@ const ITEMS = [
   },
   {
     "id": "DdQ_ibkT1HK",
-    "cat": "코스",
+    "cat": "여행",
     "title": "광안리 소품샵·카페 코스 10곳 — 코지모지·로이베(키티)·마타타비(고양이)·광안리해수욕장",
     "summary": "hieut_rieul 광안리 소품샵 코스 — ❶ 코지모지(고양이 상주 셀렉샵) ❷ 띵스오브노트 ❸ 프레젠띵 바이 어도르 ❹ 로이베(키티 소품샵) ❺ 수변최고돼지국밥 ❻ 프린터리하우스 ❼ 차하나 ❽ 광안리해수욕장 ❾ 애드하우스 ❿ 마타타비(고양이 소품샵) · 지도·착장 정보는 댓글 '광안리' DM · hieut_rieul · 2026-09-14 · 좋아요 2,815 · 댓글 198",
     "ig": "https://www.instagram.com/p/DdQ_ibkT1HK/",
@@ -22727,7 +22742,7 @@ const ITEMS = [
   },
   {
     "id": "DcibYtWs86w",
-    "cat": "포토",
+    "cat": "디지털",
     "title": "101cam 앱 — 코닥 이지쉐어 느낌 무료 빈티지 카메라 앱 (KDE 적용)",
     "summary": "02._days 101cam 빈티지 카메라 앱 — 코닥 이지쉐어 느낌, 무료·광고 없음 · 101cam 들어가서 KDE 적용 · 자연광·플래시샷이 예쁨 · @101.camera.kr · 02._days · 2026-08-27 · 좋아요 1,080 · 댓글 4",
     "ig": "https://www.instagram.com/p/DcibYtWs86w/",
@@ -23526,7 +23541,7 @@ const ITEMS = [
   },
   {
     "id": "Dc3utBTvPnz",
-    "cat": "포토",
+    "cat": "여행",
     "title": "충칭 연예인 화보st 프로필 사진 — 1컨셉 498위안·2컨셉 798위안",
     "summary": "s001234 중국에서 유행하는 연예인 화보st 프로필 — 꽃+드레스+화보 느낌 · 1컨셉 약 498위안, 2컨셉 약 798위안 · 촬영처·예약 방법은 댓글 안내 · s001234 · 2026-09-04 · 좋아요 655 · 댓글 336",
     "ig": "https://www.instagram.com/p/Dc3utBTvPnz/",
@@ -23903,7 +23918,7 @@ const ITEMS = [
   },
   {
     "id": "Dcz3Ucdn4lc",
-    "cat": "코스",
+    "cat": "여행",
     "title": "판교 호캉스 데이트 — 더블트리 바이 힐튼 서울 판교 → 카페 옥토버 판교",
     "summary": "onlymytiime 내돈내산 판교 호캉스 — 더블트리 바이 힐튼 서울 판교(넓은 객실·숲뷰·레이트 체크아웃) → 현대백화점 저녁 → 다음날 카페 옥토버 판교 브런치 · onlymytiime · 2026-09-02 · 좋아요 257 · 댓글 16",
     "ig": "https://www.instagram.com/p/Dcz3Ucdn4lc/",
@@ -24031,7 +24046,7 @@ const ITEMS = [
   },
   {
     "id": "DcK3SU_g0KR",
-    "cat": "놀거리",
+    "cat": "여행",
     "title": "페티예 드래곤 보트투어 — 지중해 해적선 보트투어 (약 6만 원)",
     "summary": "dreamooong 튀르키예 페티예 해적선 보트투어 — 드래곤 보트투어, 현장 예매(욜루데니즈 바다 파라솔)·온라인 예매 가능 · 식사 1끼 포함 · 구명조끼·수수깡 제공 · 약 6만 원 · dreamooong · 2026-08-17 · 좋아요 37K · 댓글 187",
     "ig": "https://www.instagram.com/p/DcK3SU_g0KR/",
@@ -24918,7 +24933,7 @@ const ITEMS = [
   },
   {
     "id": "Db3GMs7yfCZ",
-    "cat": "포토",
+    "cat": "여행",
     "title": "상하이 와이탄 스냅 — 5장 인당 3만 원 (WeChat w1905471679)",
     "summary": "somsomvely 상하이 스냅 후기 — 보정까지 5장 인당 3만 원 · WeChat ID w1905471679 (와이탄도 출장 촬영) · 단속 심해 예약하고 가는 게 안전 · somsomvely · 2026-08-10 · 좋아요 587 · 댓글 27",
     "ig": "https://www.instagram.com/p/Db3GMs7yfCZ/",
@@ -25225,7 +25240,7 @@ const ITEMS = [
   },
   {
     "id": "DcYtT3pGTOd",
-    "cat": "놀거리",
+    "cat": "여행",
     "title": "몽슈르 (강릉) — 유럽 공주풍 미감 펜션",
     "summary": "igotshe.place 강릉 몽슈르 펜션 — 유럽 공주풍 분위기, 문·러그·티슈케이스까지 미감 디테일 · OTT 시청 가능 · 여자놀이 최적 · igotshe.place · 2026-08-23",
     "ig": "https://www.instagram.com/p/DcYtT3pGTOd/",
@@ -25857,7 +25872,7 @@ const ITEMS = [
   },
   {
     "id": "DcJiLy3JEOh",
-    "cat": "포토",
+    "cat": "여행",
     "title": "상하이 우캉맨션·와이탄 스냅 — 1장 30위안·4장 100위안 (한국어 가능 케빈)",
     "summary": "22.60028900 상하이 우캉맨션·와이탄 스냅 — 포즈 안내·원하는 사진만 구매 · 1장 30위안(~6,000원), 4장 100위안(~22,000원) · 화이트ID 2260028900 DM 예약 · 22.60028900 · 2026-08-17 · 좋아요 12K · 댓글 86",
     "ig": "https://www.instagram.com/p/DcJiLy3JEOh/",
@@ -25988,7 +26003,7 @@ const ITEMS = [
   },
   {
     "id": "Dbx3wKwTgVC",
-    "cat": "유튜브 레퍼",
+    "cat": "디지털",
     "title": "캡컷 편집요소 완전 정리본 — 영상 하나로 끝내는 CapCut (14K)",
     "summary": "lubyoungni \"영상 하나로 끝내는! 캡컷 편집요소 완전 정리본\" — 폰트 해결하면 효과음 고민, 텍스트만 넣으면 어색…을 한 영상에 정리 · 자동디엠 안 오면 프로필 링크 · lubyoungni · 2026-08-08 · 좋아요 14K · 댓글 18K",
     "ig": "https://www.instagram.com/p/Dbx3wKwTgVC/",
@@ -26007,7 +26022,7 @@ const ITEMS = [
   },
   {
     "id": "DcATS-PByCD",
-    "cat": "포토",
+    "cat": "디지털",
     "title": "콘서트용 갤럭시 울트라 카메라 설정 — 직캠 세팅 총정리",
     "summary": "mxngnixc 콘서트용 갤럭시 울트라 전기종 비교 총정리 — 프로 동영상 ST·UHD 60·ISO 사첵 400/본공연 160-250·SPEED 1/60·AF 중앙·WB 3800-4000 · HEVC·손떨림·대상추적 ON, HDR·Log OFF · mxngnixc · 2026-08-13 · 좋아요 19K · 댓글 292",
     "ig": "https://www.instagram.com/p/DcATS-PByCD/",
@@ -26026,7 +26041,7 @@ const ITEMS = [
   },
   {
     "id": "DbxuLkPsOEw",
-    "cat": "놀거리",
+    "cat": "여행",
     "title": "카파도키아 열기구·올드카투어 (튀르키예) — 약 10만 원 (현지 예약)",
     "summary": "seosum 카파도키아 — 수백 개 열기구가 수놓는 아침 풍경 · 열기구와 올드카투어 강추(달릴 때 풍경) · 전날 괴뢰메 마을 현지 여행사에서 예약하면 인터넷보다 저렴(약 10만 원) · seosum · 2026-08-08 · 좋아요 289K · 댓글 367",
     "ig": "https://www.instagram.com/p/DbxuLkPsOEw/",
@@ -26043,7 +26058,7 @@ const ITEMS = [
   },
   {
     "id": "Db68_tvsTCI",
-    "cat": "놀거리",
+    "cat": "여행",
     "title": "스토너리 (강화도) — 스테이폴리오 숲속 갤러리 스테이",
     "summary": "stayfolio 인천 강화도 숲속 스테이 스토너리 — 통창 너머 숲과 오션뷰 · 주말 내내 머물기 좋은 갤러리 같은 공간 · stayfolio · 2026-08-11 · 좋아요 868 · 댓글 0",
     "ig": "https://www.instagram.com/p/Db68_tvsTCI/",
@@ -26391,7 +26406,7 @@ const ITEMS = [
   },
   {
     "id": "DbpxbDPTi0w",
-    "cat": "놀거리",
+    "cat": "여행",
     "title": "양평 외갓집체험마을 — 삼시세끼 해결되는 촌캉스 1박 2일",
     "summary": "gyang_map 양평 외갓집체험마을 — 수확 농작물 무한리필, 떡메·트랙터·계곡·수영장·삼겹살+생맥주까지 포함된 촌캉스 · 경기 양평군 청운면 신론로 344 · gyang_map · 2026-08-05 · 좋아요 9,220 · 댓글 128",
     "ig": "https://www.instagram.com/p/DbpxbDPTi0w/",
@@ -26635,7 +26650,7 @@ const ITEMS = [
   },
   {
     "id": "Dbc8WszTvXO",
-    "cat": "놀거리",
+    "cat": "여행",
     "title": "상하이 곡수란정 — 24시간 스파·뷔페 (클룩 32~35만 원)",
     "summary": "cita_coreana 상하이 곡수란정 — 하루 종일 좋은 음식 먹고 자는 곳 · 클룩 티켓이 제일 저렴(24시간 기준 약 35만 원 → 32만 원대) · cita_coreana · 2026-07-31 · 좋아요 31K · 댓글 143",
     "ig": "https://www.instagram.com/p/Dbc8WszTvXO/",
@@ -26973,7 +26988,7 @@ const ITEMS = [
   },
   {
     "id": "DbX2jaMiX9y",
-    "cat": "놀거리",
+    "cat": "디지털",
     "title": "시간순삭 도파민 웹사이트 4곳 — Every Noise at Once·A little jar of stars·bubble wrap·Jigsaw Explorer",
     "summary": "knewnew.trend 일 스크린타임 12시간 에디터가 찾은 시간순삭 웹사이트 — Every Noise at Once(음악 장르 맵)·A little jar of stars(별 쪽지 유리병)·bubble wrap(뽁뽁이)·Jigsaw Explorer(퍼즐) · knewnew.trend · 2026-07-29 · 좋아요 1,364 · 댓글 8",
     "ig": "https://www.instagram.com/p/DbX2jaMiX9y/",
@@ -26988,7 +27003,7 @@ const ITEMS = [
   },
   {
     "id": "DbXoY5uAeDL",
-    "cat": "놀거리",
+    "cat": "여행",
     "title": "돌코리숲 (제주) — 16m 거대 귤냥이·고양이 테마파크",
     "summary": "dayoff_mag 제주 돌코리숲 — 16m 거대 귤냥이(플로렌타인 호프만 탠저린 캣) · 고양이 주제 전시·야외가든·F&B·굿즈 · 서귀포시 안덕면 중산산간서로 1878 · 10:00-18:00(17시 입장 마감)·화 휴무 · *광고 · dayoff_mag · 2026-07-29 · 좋아요 262 · 댓글 7",
     "ig": "https://www.instagram.com/p/DbXoY5uAeDL/",
@@ -27338,7 +27353,7 @@ const ITEMS = [
   },
   {
     "id": "DXgjyc1DDW7",
-    "cat": "놀거리",
+    "cat": "여행",
     "title": "숲소리공원 (거제) — 양 먹이 체험·모노레일 테마공원",
     "summary": "양이 뛰어노는 낭만 거제 테마공원 — 넓은 들판·놀이터·모노레일·양 먹이 체험 · 거제면 서정1길 97-40 · 09:00–18:00 (월 휴무) · geoje.go · 2026-04-24 · 좋아요 232 · 댓글 4",
     "ig": "https://www.instagram.com/p/DXgjyc1DDW7/",
@@ -27407,7 +27422,7 @@ const ITEMS = [
   },
   {
     "id": "DZKNtXaJMPc",
-    "cat": "놀거리",
+    "cat": "디지털",
     "title": "아이패드로 닌텐도 게임하기 — 집순이 취미 꿀팁",
     "summary": "집에 굴러다니는 아이패드로 닌텐도 게임을 돌릴 수 있다는 팁 — 저장해두고 따라 해보기 · 책상 위 제품은 프로필 링크 · da.hyerin · 2026-06-04 · 좋아요 10K · 댓글 3,965",
     "ig": "https://www.instagram.com/p/DZKNtXaJMPc/",
@@ -27976,7 +27991,7 @@ const ITEMS = [
   },
   {
     "id": "DZTuYf6gPxX",
-    "cat": "놀거리",
+    "cat": "여행",
     "title": "아늑 시그니처 호텔 서울 구로 — 1박 6만원 료칸 호캉스",
     "summary": "ha.liday 1박 6만원 서울 료칸호텔 (주말 10만원대) — 대욕탕+사우나·야식 잔치국수·아이스크림·헬스장·마사지샵·루프탑 · 서울 관악구 남부순환로 1458 (광고) · ha.liday · 2026-06-07 · 좋아요 645 · 댓글 22",
     "ig": "https://www.instagram.com/p/DZTuYf6gPxX/",
@@ -28406,7 +28421,7 @@ const ITEMS = [
   },
   {
     "id": "DZcxs3YvkID",
-    "cat": "코스",
+    "cat": "여행",
     "title": "행궁동 데이트 코스 — 뜸 행궁본점·딩동·봉주르플러스·대왕문구완구·방화수류정·빨간지붕",
     "summary": "rorocouple_trip 행궁동 데이트 동선 — 점심 뜸 행궁본점 → 카페 딩동 → 소품샵 봉주르플러스 → 문구 대왕문구완구 → 산책 방화수류정 → 저녁 빨간지붕 (하쿠·무무옥·류온·달빛행궁·럭희·노체부어도) · rorocouple_trip · 2026-06-11 · 좋아요 1,680 · 댓글 19",
     "ig": "https://www.instagram.com/p/DZcxs3YvkID/",
@@ -28602,7 +28617,7 @@ const ITEMS = [
   },
   {
     "id": "DZ2F5VwmrNf",
-    "cat": "포토",
+    "cat": "여행",
     "title": "일본 여행사진 잘 찍는 법 — 후쿠오카 여행 포즈·앵글 가이드",
     "summary": "jyong2 일본 30번 넘게 간 사람의 여행사진 잘 찍는 법 — 여자친구 사진 예쁘게 찍어주기 · 후쿠오카 여행 · jyong2 · 2026-06-21 · 좋아요 1,153 · 댓글 17",
     "ig": "https://www.instagram.com/p/DZ2F5VwmrNf/",
@@ -28692,7 +28707,7 @@ const ITEMS = [
   },
   {
     "id": "DZxdZCigei3",
-    "cat": "유튜브 레퍼",
+    "cat": "디지털",
     "title": "이모스 소미 브이로그 편집법 — 그린스크린·핑크 자막·폰트 3개",
     "summary": "n2chwi 유튜브 편집 공부 — 그린스크린 전환·반복으로 통일감 · 핑크 추가자막으로 친근함 · 프리텐다드+명조체+손글씨체 3개만 사용 (공유중단) · n2chwi · 2026-06-19 · 좋아요 4,880 · 댓글 2,145",
     "ig": "https://www.instagram.com/p/DZxdZCigei3/",
@@ -28804,7 +28819,7 @@ const ITEMS = [
   },
   {
     "id": "DZKIZmwRXhs",
-    "cat": "코스",
+    "cat": "여행",
     "title": "수원 행궁동 당일치기 8시간 코스 — 타츠미 스시·라부 카레·위크리브·포티엔",
     "summary": "imsosozip 서울에서 30분 거리 수원 행궁동 키티 쇼핑+맛집+카페 8시간 코스 — 타츠미 스시 · 라부 카레(키티 우동은 겨울 시즌) · 위크리브(망고산도) · 포티엔(리락쿠마 디저트) · imsosozip · 2026-06-04 · 좋아요 13K · 댓글 51",
     "ig": "https://www.instagram.com/p/DZKIZmwRXhs/",
@@ -28912,7 +28927,7 @@ const ITEMS = [
   },
   {
     "id": "DZCLzv7Jy2Z",
-    "cat": "유튜브 레퍼",
+    "cat": "디지털",
     "title": "힉스필드 어도비 플러그인 — 프리미어·에펙 영상편집 필수 플러그인",
     "summary": "tuisy.design 프리미어프로·에펙에서 바로 쓰는 힉스필드 어도비 플러그인 — 클릭 한 번으로 비율 변환·배경 제거·업스케일링 (제작지원) · tuisy.design · 2026-06-01 · 좋아요 1,225 · 댓글 940",
     "ig": "https://www.instagram.com/p/DZCLzv7Jy2Z/",
@@ -28942,7 +28957,7 @@ const ITEMS = [
   },
   {
     "id": "DZexSwVAYoP",
-    "cat": "유튜브 레퍼",
+    "cat": "디지털",
     "title": "트렌디한 인트로 영문폰트 9가지 — 다운로드·조합 팁",
     "summary": "n2chwi 인트로에 쓰기 좋은 영문폰트 9가지 — 다운로드 링크·디자인 활용 예시·색조합 팁은 프로필 링크 · n2chwi · 2026-06-12 · 좋아요 7,501 · 댓글 49",
     "ig": "https://www.instagram.com/p/DZexSwVAYoP/",
@@ -29313,7 +29328,7 @@ const ITEMS = [
   },
   {
     "id": "DZSQo5ED15n",
-    "cat": "유튜브 레퍼",
+    "cat": "디지털",
     "title": "느좋 유튜브 자막 폰트 3탄 — Yoon 윤체·Neo둥근모·온글잎 베리려원…",
     "summary": "cupoftea_mag 느좋 폰트 3탄 — Yoon 윤체 · Neo둥근모 · 온글잎 베리려원 · Apple SD Gothic Neo · Rix잇힝 · 이서윤체 · 조선궁서체 · cupoftea_mag · 2026-06-07 · 좋아요 912 · 댓글 7",
     "ig": "https://www.instagram.com/p/DZSQo5ED15n/",
@@ -29562,7 +29577,7 @@ const ITEMS = [
   },
   {
     "id": "DZKqXuKgdoB",
-    "cat": "유튜브 레퍼",
+    "cat": "디지털",
     "title": "코르티스st 자컨 편집법 — 효과음·폰트 통일·글리치 전환",
     "summary": "n2chwi 깔끔의 정석 코르티스st 편집 분석 — 효과음은 적당한 크기로 · 폰트는 흰색·검정·노랑 3색만 · 전환은 단순 컷·디지털 글리치 · 모든 걸 자막화하지 않기 · n2chwi · 2026-06-04 · 좋아요 8,569 · 댓글 1,400",
     "ig": "https://www.instagram.com/p/DZKqXuKgdoB/",
@@ -29595,7 +29610,7 @@ const ITEMS = [
   },
   {
     "id": "DZAXtykD6aX",
-    "cat": "쇼핑",
+    "cat": "디지털",
     "title": "태닝키티 카톡테마 모음 — 여름 감성 카톡 테마",
     "summary": "cupoftea_mag 여름 맞이 태닝키티 카톡테마 모음집 — 다운로드 방법·링크는 이미지 참고 · cupoftea_mag · 2026-05-31 · 좋아요 1,440 · 댓글 31",
     "ig": "https://www.instagram.com/p/DZAXtykD6aX/",
@@ -29610,7 +29625,7 @@ const ITEMS = [
   },
   {
     "id": "DY1mBUIPlFk",
-    "cat": "놀거리",
+    "cat": "여행",
     "title": "포천 허브아일랜드 — 서울근교 초대형 꽃밭·바이킹·모래썰매",
     "summary": "rorocouple_trip 포천 허브아일랜드 — 캐모마일·라벤더 꽃밭, 새로 생긴 바이킹, 핑크뮬리밭 모래썰매, 레트로 골목, 실내 체험관·식물원 · 경기 포천시 신북면 청신로947번길 51 (광고) · rorocouple_trip · 2026-05-27 · 좋아요 1,644 · 댓글 66",
     "ig": "https://www.instagram.com/p/DY1mBUIPlFk/",
@@ -29839,7 +29854,7 @@ const ITEMS = [
   },
   {
     "id": "DYjibovJ1Dc",
-    "cat": "놀거리",
+    "cat": "여행",
     "title": "산리오 퓨로랜드 메르헨 공방 네임택 — 도쿄 (990엔~)",
     "summary": "orntodie 도쿄 산리오 퓨로랜드 꿀팁 — 메르헨 공방에서만 커스텀 가능한 네임택 · 베이스 990엔~ · 파란색 접시 사용·완성 후 10분 만지지 않기 · 타마센터역 도보 5분 · orntodie · 2026-05-20 · 좋아요 2,378 · 댓글 4",
     "ig": "https://www.instagram.com/p/DYjibovJ1Dc/",
@@ -29930,7 +29945,7 @@ const ITEMS = [
   },
   {
     "id": "DhPyc6UnbfK",
-    "cat": "쇼핑",
+    "cat": "디지털",
     "title": "노션 겨울 테마 꾸미기 — 동물의 숲(모동숲) 겨울 세트 (댓글 → DM)",
     "summary": "loraticon 노션 동물의 숲 겨울 테마 — 커버·이모지로 만드는 겨울 꾸미기 세트 · 아무 댓글 남기면 DM으로 전송 · 모동숲 계절 꾸미기 시리즈 마무리 편 · loraticon · 2026-12-22",
     "ig": "https://www.instagram.com/p/DhPyc6UnbfK/",
@@ -29960,7 +29975,7 @@ let editMode = false;
 let pendingDeleteId = null;
 const openGroupByCard = {};
 const openCardById = {}; // id -> true when card details expanded // id -> group name or "전체" or null (collapsed)
-const ALL_CATS = ["코스", "맛집", "뷰티", "쇼핑", "포토", "놀거리", "레시피", "밈", "유튜브 레퍼"];
+const ALL_CATS = ["코스", "맛집", "뷰티", "쇼핑", "포토", "놀거리", "레시피", "밈", "유튜브 레퍼", "여행", "디지털"];
 
 function isVisited(id) {
   try { return localStorage.getItem("igbm_visited_" + id) === "1"; } catch { return false; }
@@ -30028,7 +30043,7 @@ function makePlaceHtml(item, p, origIdx, showCheck) {
   `;
 }
 
-const NOTE_CATS = { "레시피": "recipe", "밈": "meme", "유튜브 레퍼": "yt" };
+const NOTE_CATS = { "레시피": "recipe", "밈": "meme", "유튜브 레퍼": "yt", "디지털": "digital" };
 
 function makeNoteHtml(item) {
   const blocks = (item.blocks || []).map(b => `
@@ -30151,7 +30166,7 @@ function render() {
     const hasBlocks = Array.isArray(item.blocks) && item.blocks.length > 0;
     const places = Array.isArray(item.places) ? item.places : [];
     const card = document.createElement("article");
-    card.className = "card" + (noteKind ? " cat-" + noteKind : "");
+    card.className = "card" + (noteKind ? " cat-" + noteKind : "") + (cat === "여행" ? " cat-travel" : "");
     const hasCheckedPlace = places.some((_, i) => isPlaceDone(item.id, i));
     const isExpanded = !editMode && (!!openCardById[item.id] || (activeCat === "완료" && hasCheckedPlace));
     const isGroupedCourse = places.length >= 4 && places.some(p => p.group);
@@ -30614,7 +30629,7 @@ render();
     _cpItemId = itemId;
     _cpSelected = curCat;
     grid.innerHTML = "";
-    const cats = (typeof ALL_CATS !== "undefined" && Array.isArray(ALL_CATS)) ? ALL_CATS : ["코스","맛집","뷰티","쇼핑","포토","놀거리","레시피","밈","유튜브 레퍼"];
+    const cats = (typeof ALL_CATS !== "undefined" && Array.isArray(ALL_CATS)) ? ALL_CATS : ["코스","맛집","뷰티","쇼핑","포토","놀거리","레시피","밈","유튜브 레퍼","여행","디지털"];
     cats.forEach(c => {
       const b = document.createElement("button");
       b.type = "button";
