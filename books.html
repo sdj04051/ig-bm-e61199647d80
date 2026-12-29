@@ -3343,15 +3343,20 @@
     body.style.setProperty("--sp-accent-fg", pal.accentFg);
     const band = document.createElement("div"); band.className = "sp-band"; body.appendChild(band);
     const tw = document.createElement("div"); tw.className = "sp-title-wrap";
-    const tt = document.createElement("div"); tt.className = "sp-title"; tt.textContent = b.title || "";
+    const tt = document.createElement("div"); tt.className = "sp-title";
+    String(b.title || "").split(/([,，])/).forEach(part => {
+      if (!part) return;
+      if (/^[,，]$/.test(part)) {
+        const c = document.createElement("span"); c.className = "sp-comma"; c.textContent = part; tt.appendChild(c);
+      } else {
+        tt.appendChild(document.createTextNode(part));
+      }
+    });
     tw.appendChild(tt); body.appendChild(tw);
     if (b.author) {
       const aw = document.createElement("div"); aw.className = "sp-author-wrap";
       const au = document.createElement("div"); au.className = "sp-author"; au.textContent = b.author;
       aw.appendChild(au); body.appendChild(aw);
-    }
-    if (b.pub) {
-      const pub = document.createElement("div"); pub.className = "sp-pub"; pub.textContent = b.pub; body.appendChild(pub);
     }
     card.appendChild(body);
     card.addEventListener("click", () => openModal(b));
@@ -4163,18 +4168,21 @@
   .sp-row { padding: 0; }
   .sp-row + .sp-row { margin-top: 24px; }
   .sp-books {
-    display: flex; align-items: flex-end; justify-content: center;
+    display: flex; align-items: stretch; justify-content: center;
     gap: 12px; padding: 0 2px; min-height: 30px;
   }
   .sp-book {
-    display: flex; flex-direction: column; align-items: center;
-    flex: 0 0 auto; cursor: pointer; position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    flex: 0 0 auto; cursor: pointer; position: relative; padding-top: 27px;
     -webkit-tap-highlight-color: transparent;
   }
   .sp-book:focus-visible { outline: 2px solid #BA4A77; outline-offset: 3px; border-radius: 6px; }
   .sp-pill {
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 18px; padding: 0 6px; box-sizing: border-box;
     font-family: "Freesentation", -apple-system, BlinkMacSystemFont, sans-serif !important; font-size: 9.5px; font-weight: 800; line-height: 1;
-    letter-spacing: 0.01em; padding: 3px 6px; border-radius: 999px; margin-bottom: 7px;
+    letter-spacing: 0.01em; border-radius: 999px; margin: 0;
     white-space: nowrap; border: 1px solid #F0C6D8; background: #FCE5EE; color: #BA4A77;
     box-shadow: 0 1px 2px rgba(120,60,85,0.08);
   }
@@ -4219,14 +4227,17 @@
   .sp-title {
     writing-mode: vertical-lr; text-orientation: mixed;
     font-family: "Freesentation", -apple-system, BlinkMacSystemFont, sans-serif !important;
-    font-size: 15px; font-weight: 800; letter-spacing: 0.04em; line-height: 1.15;
+    font-size: 13px; font-weight: 800; letter-spacing: 0.04em; line-height: 1.15;
     max-height: 100%; max-width: 100%; overflow: hidden;
     white-space: normal; word-break: keep-all; overflow-wrap: anywhere;
     -webkit-font-smoothing: antialiased;
   }
+  .sp-comma {
+    text-orientation: upright; letter-spacing: 0;
+  }
   .sp-author-wrap {
     flex-shrink: 0; width: 100%; height: 54px; display: flex; align-items: center; justify-content: center;
-    overflow: hidden; padding: 0 2px 3px; position: relative; z-index: 1;
+    overflow: hidden; padding: 0 2px 7px; position: relative; z-index: 1;
   }
   .sp-author {
     writing-mode: vertical-lr; text-orientation: mixed;
@@ -4234,16 +4245,6 @@
     letter-spacing: 0.02em; line-height: 1.05; height: 100%;
     white-space: normal; word-break: keep-all; overflow-wrap: anywhere;
     overflow: hidden; opacity: 0.86;
-  }
-  .sp-pub {
-    flex-shrink: 0; max-width: calc(100% - 6px); height: 15px; margin: 0 auto 6px;
-    display: inline-flex; align-items: center; justify-content: center;
-    padding: 0 3px; border-radius: 3px;
-    background: var(--sp-accent, #E682A9); color: var(--sp-accent-fg, #FFFFFF);
-    font-family: "Freesentation", -apple-system, BlinkMacSystemFont, sans-serif !important; font-size: 8px; font-weight: 800; letter-spacing: -0.02em;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    box-shadow: 0 1px 1px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.18);
-    position: relative; z-index: 1; box-sizing: border-box;
   }
   .sp-ledge {
     height: 12px; margin: 0 -14px; position: relative;
@@ -4274,11 +4275,11 @@
     .sp-shelf { padding: 22px 20px 0; }
     .sp-books { gap: 18px; }
     .sp-ledge { margin: 0 -20px; height: 14px; }
-    .sp-title { font-size: 16px; }
-    .sp-author-wrap { height: 68px; }
+    .sp-book { padding-top: 29px; }
+    .sp-title { font-size: 14px; }
+    .sp-author-wrap { height: 68px; padding: 0 2px 9px; }
     .sp-author { font-size: 10px; }
-    .sp-pub { font-size: 9px; height: 16px; }
-    .sp-pill { font-size: 10.5px; padding: 3px 7px; }
+    .sp-pill { font-size: 10.5px; height: 20px; padding: 0 7px; }
     .sp-note { display: flex; }
   }
 </style>

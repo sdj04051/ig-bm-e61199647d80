@@ -2691,8 +2691,9 @@
       "[공모전 발표] 재정경제부 양극화 완화 정책제안 공모 (1월 중 확인)"
     ]
   };
-  let calYear = 2026, calMonth = 11;
-  let calSelected = "2026-12-28";
+  const _calNow = new Date();
+  let calYear = _calNow.getFullYear(), calMonth = _calNow.getMonth();
+  let calSelected = `${calYear}-${String(calMonth+1).padStart(2,"0")}-${String(_calNow.getDate()).padStart(2,"0")}`;
   let calEditMode = false;
 
   function fmtDateKey(y, m, d) {
