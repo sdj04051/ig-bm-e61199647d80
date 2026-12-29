@@ -5135,484 +5135,6 @@
 <script>
 const ITEMS = [
 {
-    "id": "namdaemun-course",
-    "cat": "코스",
-    "title": "남대문 코스 (남대문시장·회현)",
-    "summary": "남대문·회현 저장 게시물 32편을 하나로 통합 — 사우나 상회 · 그릇상가 · 키티/캐릭터 · 꽃시장 · 먹거리·카페 · 잠옷·수건 · 가죽·벨트. 팁: 회현역 5번 출구 시작, 평일 5시 전 방문·일요일 휴무 많음, 꽃은 마지막 코스. 사우나템 시세 메모: 때타올 2,000원 · 코끼리타월 대 4,000/소 2,000 · 문어괄사 3,000 · 사우나 모자 3,000~28,000",
-    "ig": "https://www.instagram.com/p/DfRlIQsIFEB/",
-    "thumb": "data:image/jpeg;base64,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",
-    "places": [
-          {
-                "name": "제일상회",
-                "addr": "서울 중구 남대문시장길 20-1 (남창동 34-29)",
-                "hours": "방문 전 확인 권장 · 평일 5시 전 방문 권장(일요일 휴무 많음)",
-                "note": "사우나템 · 코끼리타올·사우나 모자·목욕용품 인기 1순위",
-                "naver": "https://map.naver.com/p/search/%EC%A0%9C%EC%9D%BC%EC%83%81%ED%9A%8C%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
-                "ig": "https://www.instagram.com/p/DfRlIQsIFEB/",
-                "group": "사우나·목욕"
-          },
-          {
-                "name": "부창상회",
-                "addr": "서울 중구 남대문시장4길 9",
-                "hours": "방문 전 확인 권장",
-                "note": "목욕용품 성지 · 비누·입욕제·진실이네 빛소금·구슬 괄사",
-                "naver": "https://map.naver.com/p/search/%EB%B6%80%EC%B0%BD%EC%83%81%ED%9A%8C%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
-                "ig": "https://www.instagram.com/p/DdgMIoShsbv/",
-                "group": "사우나·목욕"
-          },
-          {
-                "name": "크린아로마",
-                "addr": "남대문시장 D동 1층 일대 (정확 주소 미확인)",
-                "hours": "방문 전 확인 권장",
-                "note": "얇은 사우나 모자 종류 가장 많음",
-                "naver": "https://map.naver.com/p/search/%ED%81%AC%EB%A6%B0%EC%95%84%EB%A1%9C%EB%A7%88%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
-                "ig": "https://www.instagram.com/p/DegimthBbTi/",
-                "group": "사우나·목욕"
-          },
-          {
-                "name": "미조타월·미조상사",
-                "addr": "남대문시장 일대 (정확 주소 미확인)",
-                "hours": "방문 전 확인 권장",
-                "note": "사우나 모자 직접 제작·색상 다양·택배 가능",
-                "naver": "https://map.naver.com/p/search/%EB%AF%B8%EC%A1%B0%ED%83%80%EC%9B%94%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
-                "ig": "https://www.instagram.com/p/DdgMIoShsbv/",
-                "group": "사우나·목욕"
-          },
-          {
-                "name": "라팜",
-                "addr": "서울 중구 소월로 9",
-                "hours": "방문 전 확인 권장",
-                "note": "샤워·사우나 용품 · 캐릭터 장바구니(작은 것 2개 5,000원)",
-                "naver": "https://map.naver.com/p/search/%EB%9D%BC%ED%8C%9C%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
-                "ig": "https://www.instagram.com/p/DdgMIoShsbv/",
-                "group": "사우나·목욕"
-          },
-          {
-                "name": "성실사",
-                "addr": "서울 중구 소월로 3 지하수입상가 300",
-                "hours": "방문 전 확인 권장",
-                "note": "수제 때비누 · 때비누 아저씨 꿀팁",
-                "naver": "https://map.naver.com/p/search/%EC%84%B1%EC%8B%A4%EC%82%AC%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
-                "ig": "https://www.instagram.com/p/DetHT4XzgVG/",
-                "group": "사우나·목욕"
-          },
-          {
-                "name": "미래상사",
-                "addr": "남대문시장 일대 (정확 주소 미확인)",
-                "hours": "방문 전 확인 권장",
-                "note": "때타월 용도·세기별로 설명해주심",
-                "naver": "https://map.naver.com/p/search/%EB%AF%B8%EB%9E%98%EC%83%81%EC%82%AC%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
-                "ig": "https://www.instagram.com/p/DegimthBbTi/",
-                "group": "사우나·목욕"
-          },
-          {
-                "name": "티나",
-                "addr": "남대문시장 일대 (정확 주소 미확인)",
-                "hours": "방문 전 확인 권장",
-                "note": "샤워글러브 종류 많음",
-                "naver": "https://map.naver.com/p/search/%ED%8B%B0%EB%82%98%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
-                "ig": "https://www.instagram.com/p/DegimthBbTi/",
-                "group": "사우나·목욕"
-          },
-          {
-                "name": "대훈상회",
-                "addr": "남대문시장 일대 (정확 주소 미확인)",
-                "hours": "방문 전 확인 권장",
-                "note": "목욕·생활잡화",
-                "naver": "https://map.naver.com/p/search/%EB%8C%80%ED%9B%88%EC%83%81%ED%9A%8C%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
-                "ig": "https://www.instagram.com/p/DddradITB2T/",
-                "group": "사우나·목욕"
-          },
-          {
-                "name": "독수리",
-                "addr": "남대문시장 일대 (부창상회 근처)",
-                "hours": "방문 전 확인 권장",
-                "note": "부코 빗 · 개별 포장이라 선물용 좋음",
-                "naver": "https://map.naver.com/p/search/%EB%8F%85%EC%88%98%EB%A6%AC%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
-                "ig": "https://www.instagram.com/p/DdgMIoShsbv/",
-                "group": "사우나·목욕"
-          },
-          {
-                "name": "간판 없는 수세미집",
-                "addr": "신세계 가는 방향, 카페 바로 오른쪽",
-                "hours": "방문 전 확인 권장",
-                "note": "등밀이 긴 타월 1,000원",
-                "naver": "https://map.naver.com/p/search/%EB%82%A8%EB%8C%80%EB%AC%B8%20%EC%88%98%EC%84%B8%EB%AF%B8%EC%A7%91",
-                "ig": "https://www.instagram.com/p/DdgMIoShsbv/",
-                "group": "사우나·목욕"
-          },
-          {
-                "name": "웰니스템 (수입상가)",
-                "addr": "대도종합상가 D동 수입상가",
-                "hours": "방문 전 확인 권장",
-                "note": "목욕템·수영템·영양제",
-                "naver": "https://map.naver.com/p/search/%EC%9B%B0%EB%8B%88%EC%8A%A4%ED%85%9C%20%EB%82%A8%EB%8C%80%EB%AC%B8",
-                "ig": "https://www.instagram.com/p/DbQZEAePvRj/",
-                "group": "사우나·목욕"
-          },
-          {
-                "name": "현대기물 & 박그릇",
-                "addr": "서울 중구 남대문시장4길 3 (남대문 중앙상가 C동 3층)",
-                "hours": "월~토 09:00–18:00 · 일 휴무",
-                "note": "그릇상가 · 규모 최대·품목 최다 (그릇 성지)",
-                "naver": "https://map.naver.com/p/search/%ED%98%84%EB%8C%80%EA%B8%B0%EB%AC%BC%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
-                "ig": "https://www.instagram.com/p/DfRlIQsIFEB/",
-                "group": "그릇·주방"
-          },
-          {
-                "name": "아주키친",
-                "addr": "서울 중구 남대문시장4길 3 (남대문 중앙상가 C동 3층)",
-                "hours": "월~토 09:00–18:00 · 일 휴무",
-                "note": "아기자기한 색감·귀여운 밀크컵, 가격표 표시 · 카드결제 시 부가세 10%",
-                "naver": "https://map.naver.com/p/search/%EC%95%84%EC%A3%BC%ED%82%A4%EC%B9%9C%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
-                "ig": "https://www.instagram.com/p/DdgMIoShsbv/",
-                "group": "그릇·주방"
-          },
-          {
-                "name": "주방사",
-                "addr": "남대문 중앙상가 C동 3층",
-                "hours": "방문 전 확인 권장",
-                "note": "깔끔·고급스러운 디자인",
-                "naver": "https://map.naver.com/p/search/%EC%A3%BC%EB%B0%A9%EC%82%AC%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
-                "ig": "https://www.instagram.com/p/DfRlIQsIFEB/",
-                "group": "그릇·주방"
-          },
-          {
-                "name": "벨키친",
-                "addr": "남대문 중앙상가 C동 3층",
-                "hours": "방문 전 확인 권장",
-                "note": "다양한 컵·키치한 접시",
-                "naver": "https://map.naver.com/p/search/%EB%B2%A8%ED%82%A4%EC%B9%9C%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
-                "ig": "https://www.instagram.com/p/DfRlIQsIFEB/",
-                "group": "그릇·주방"
-          },
-          {
-                "name": "혜지그릇",
-                "addr": "대도종합상가 D동 1-30호 (남창동 33-1)",
-                "hours": "방문 전 확인 권장",
-                "note": "키티 장바구니·캐릭터 주방타올, 저렴",
-                "naver": "https://map.naver.com/p/search/%ED%98%9C%EC%A7%80%EA%B7%B8%EB%A6%87%20%EB%82%A8%EB%8C%80%EB%AC%B8",
-                "ig": "https://www.instagram.com/p/DdJc628p6E2/",
-                "group": "그릇·주방"
-          },
-          {
-                "name": "보물섬",
-                "addr": "서울 중구 남대문시장4길 32",
-                "hours": "방문 전 확인 권장",
-                "note": "귀여운 쪼꼬미 그릇 천지",
-                "naver": "https://map.naver.com/p/search/%EB%B3%B4%EB%AC%BC%EC%84%AC%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
-                "ig": "https://www.instagram.com/p/DbQZEAePvRj/",
-                "group": "그릇·주방"
-          },
-          {
-                "name": "대도종합상가 (D동 수입상가)",
-                "addr": "서울 중구 남대문시장4길 9",
-                "hours": "월~토 06:00–18:00 · 일 휴무",
-                "note": "대창상회·파주상회(일본 식품·간식)·혜지그릇·웰니스템",
-                "naver": "https://map.naver.com/p/search/%EB%8C%80%EB%8F%84%EC%A2%85%ED%95%A9%EC%83%81%EA%B0%80%20%EB%82%A8%EB%8C%80%EB%AC%B8",
-                "ig": "https://www.instagram.com/p/Dbs8Bm0i5KE/",
-                "group": "그릇·주방"
-          },
-          {
-                "name": "그린푸드주방·반도상사·보령모사·중앙사",
-                "addr": "남대문시장 그릇상가 일대",
-                "hours": "방문 전 확인 권장",
-                "note": "남대문시장 코스에서 함께 소개된 주방·그릇 매장",
-                "naver": "https://map.naver.com/p/search/%EB%82%A8%EB%8C%80%EB%AC%B8%20%EA%B7%B8%EB%A6%87%EC%83%81%EA%B0%80",
-                "ig": "https://www.instagram.com/p/DdNtA9aP5Pp/",
-                "group": "그릇·주방"
-          },
-          {
-                "name": "키디파크",
-                "addr": "서울 중구 남대문시장4길 29 (구글 지도 34-15)",
-                "hours": "월~토 08:30–19:00 · 일 09:00–17:00",
-                "note": "키티·산리오·몬치치 굿즈 · 산리오 정품 현금 결제 20% 할인",
-                "naver": "https://map.naver.com/p/search/%ED%82%A4%EB%94%94%ED%8C%8C%ED%81%AC%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
-                "ig": "https://www.instagram.com/p/DegimthBbTi/",
-                "group": "소품·키티"
-          },
-          {
-                "name": "해피니스무역",
-                "addr": "서울 중구 남대문시장4길 28-4",
-                "hours": "방문 전 확인 권장",
-                "note": "키티샵 · 작지만 알찬 소품샵",
-                "naver": "https://map.naver.com/p/search/%ED%95%B4%ED%94%BC%EB%8B%88%EC%8A%A4%EB%AC%B4%EC%97%AD%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
-                "ig": "https://www.instagram.com/p/DfRlIQsIFEB/",
-                "group": "소품·키티"
-          },
-          {
-                "name": "더라온 (C동 153호)",
-                "addr": "남대문 중앙상가 C동 3번 출입구 오른쪽 (153호)",
-                "hours": "방문 전 확인 권장",
-                "note": "키티 때밀이·주방·목욕용품 한곳 · 네고 가능",
-                "naver": "https://map.naver.com/p/search/%EB%8D%94%EB%9D%BC%EC%98%A8%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
-                "ig": "https://www.instagram.com/p/DfoFtzty5fT/",
-                "group": "소품·키티"
-          },
-          {
-                "name": "와와 (치이카와)",
-                "addr": "남대문시장 (정확 위치 미확인)",
-                "hours": "방문 전 확인 권장",
-                "note": "치이카와 굿즈 코스(대도·해피니스무역·키디파크·와와)",
-                "naver": "https://map.naver.com/p/search/%EC%99%80%EC%99%80%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
-                "ig": "https://www.instagram.com/p/DfUZr5pufhP/",
-                "group": "소품·키티"
-          },
-          {
-                "name": "경희사",
-                "addr": "남대문시장 일대",
-                "hours": "방문 전 확인 권장",
-                "note": "목욕 가방·주방 핸드타월 디자인 다양",
-                "naver": "https://map.naver.com/p/search/%EA%B2%BD%ED%9D%AC%EC%82%AC%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
-                "ig": "https://www.instagram.com/p/DfRlIQsIFEB/",
-                "group": "소품·키티"
-          },
-          {
-                "name": "계룡사·보경사·옥공예사",
-                "addr": "남대문시장 일대",
-                "hours": "방문 전 확인 권장",
-                "note": "옥제품·옥반지는 보경사·옥공예사 유명",
-                "naver": "https://map.naver.com/p/search/%EA%B3%84%EB%A3%A1%EC%82%AC%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
-                "ig": "https://www.instagram.com/p/DfRlIQsIFEB/",
-                "group": "소품·키티"
-          },
-          {
-                "name": "뱅글 (C동 52호)",
-                "addr": "남대문 중앙상가 C동 52호",
-                "hours": "방문 전 확인 권장",
-                "note": "악세사리·비녀",
-                "naver": "https://map.naver.com/p/search/%EB%B1%85%EA%B8%80%20%EB%82%A8%EB%8C%80%EB%AC%B8",
-                "ig": "https://www.instagram.com/p/DftAuiQT_q-/",
-                "group": "소품·키티"
-          },
-          {
-                "name": "남대문 꽃시장 (꽃종합상가)",
-                "addr": "서울 중구 남대문시장4길 21 3층",
-                "hours": "월~목 07:00–18:00 · 금·토 07:00–19:00 · 일 휴무",
-                "note": "부피 커서 마지막 코스로 · 토요일 오후 3시 전 방문 권장",
-                "naver": "https://map.naver.com/p/search/%EB%82%A8%EB%8C%80%EB%AC%B8%20%EA%BD%83%EC%A2%85%ED%95%A9%EC%83%81%EA%B0%80",
-                "ig": "https://www.instagram.com/p/DdgMIoShsbv/",
-                "group": "꽃시장"
-          },
-          {
-                "name": "마포꽃집·꽃주는마음",
-                "addr": "남대문 꽃시장 내",
-                "hours": "방문 전 확인 권장",
-                "note": "남대문시장 꽃 코스에서 함께 소개",
-                "naver": "https://map.naver.com/p/search/%EB%82%A8%EB%8C%80%EB%AC%B8%20%EA%BD%83%EC%8B%9C%EC%9E%A5%20%EB%A7%88%ED%8F%AC%EA%BD%83%EC%A7%91",
-                "ig": "https://www.instagram.com/p/DdNtA9aP5Pp/",
-                "group": "꽃시장"
-          },
-          {
-                "name": "콩코드커피",
-                "addr": "서울 중구 남대문로 6 1층 102호",
-                "hours": "월~금 07:30–15:30 · 토 09:00–15:00 · 일 휴무",
-                "note": "아그작라떼(비정제 사탕수수 바삭) · 웨이팅 25~30분 · 일찍 마감",
-                "naver": "https://map.naver.com/p/search/%EC%BD%A9%EC%BD%94%EB%93%9C%EC%BB%A4%ED%94%BC%20%EB%82%A8%EB%8C%80%EB%AC%B8",
-                "ig": "https://www.instagram.com/p/Dc5CHb_IWvc/",
-                "group": "먹거리·카페"
-          },
-          {
-                "name": "몬티스트 랩 커피",
-                "addr": "서울 중구 퇴계로 34 1층",
-                "hours": "월~목 07:30–16:30 · 금 10:00–15:00 · 토·일 휴무",
-                "note": "민트모히또라떼·유기농 땅콩버터 · 오후 4시 전후 마감",
-                "naver": "https://map.naver.com/p/search/%EB%AA%AC%ED%8B%B0%EC%8A%A4%ED%8A%B8%EB%9E%A9%20%EC%BB%A4%ED%94%BC%20%EB%82%A8%EB%8C%80%EB%AC%B8",
-                "ig": "https://www.instagram.com/p/DelczoTziEt/",
-                "group": "먹거리·카페"
-          },
-          {
-                "name": "로컬스티치 & 노노샵",
-                "addr": "서울 중구 퇴계로4길 2 1~2층",
-                "hours": "월~금 09:30–21:00 · 토·일 10:30–21:00",
-                "note": "비건 카페 & 라이프스타일샵 · 즉석 땅콩버터·리필 공병 · 3층 서점",
-                "naver": "https://map.naver.com/p/search/%EB%85%B8%EB%85%B8%EC%83%B5%20%EB%82%A8%EB%8C%80%EB%AC%B8",
-                "ig": "https://www.instagram.com/p/DelczoTziEt/",
-                "group": "먹거리·카페"
-          },
-          {
-                "name": "앤트러사이트 은막 남대문",
-                "addr": "서울 중구 남대문시장길 25-8 (은막)",
-                "hours": "방문 전 확인 권장",
-                "note": "시장 안 쉬어가기 좋은 카페 · 코코넛라떼·말차 무화과 마들렌",
-                "naver": "https://map.naver.com/p/search/%EC%95%A4%ED%8A%B8%EB%9F%AC%EC%82%AC%EC%9D%B4%ED%8A%B8%20%EC%9D%80%EB%A7%89%20%EB%82%A8%EB%8C%80%EB%AC%B8",
-                "ig": "https://www.instagram.com/p/DdJc628p6E2/",
-                "group": "먹거리·카페"
-          },
-          {
-                "name": "티 살롱 바이 팔레드 신",
-                "addr": "서울 중구 퇴계로 67 레스케이프 호텔 6F",
-                "hours": "매일 11:30–15:00 · 17:30–22:00 (애프터눈티 L.O 16:00 · 예약 권장)",
-                "note": "윈터 애프터눈 티 2인 12만 원 · 평일 오후 2시 웨이팅 마감 잦음",
-                "naver": "https://map.naver.com/p/search/%ED%8B%B0%EC%82%B4%EB%A1%B1%20%EB%B0%94%EC%9D%B4%20%ED%8C%94%EB%A0%88%EB%93%9C%20%EC%8B%A0",
-                "ig": "https://www.instagram.com/p/DhAkfyHtDwd/",
-                "group": "먹거리·카페"
-          },
-          {
-                "name": "가메골손왕만두",
-                "addr": "서울 중구 남대문시장4길 42",
-                "hours": "월~토 08:20–19:30 · 일 휴무",
-                "note": "회현역 5번 출구 시장 초입 · 줄 최고 · 넉넉히 주문 · 2층서 칼국수와 함께",
-                "naver": "https://map.naver.com/p/search/%EA%B0%80%EB%A9%94%EA%B3%A8%EC%86%90%EC%99%95%EB%A7%8C%EB%91%90%20%EB%82%A8%EB%8C%80%EB%AC%B8",
-                "ig": "https://www.instagram.com/p/DfRlIQsIFEB/",
-                "group": "먹거리·카페"
-          },
-          {
-                "name": "김진호호떡",
-                "addr": "서울 중구 남대문시장길 31 (공명상가 103호)",
-                "hours": "방문 전 확인 권장",
-                "note": "꿀호떡·치즈호떡·고르곤졸라",
-                "naver": "https://map.naver.com/p/search/%EA%B9%80%EC%A7%84%ED%98%B8%ED%98%B8%EB%96%A1%20%EB%82%A8%EB%8C%80%EB%AC%B8",
-                "ig": "https://www.instagram.com/p/DdJc628p6E2/",
-                "group": "먹거리·카페"
-          },
-          {
-                "name": "남대문명물호떡",
-                "addr": "서울 중구 남대문시장길 14",
-                "hours": "매일 09:00–19:00 · 일 휴무",
-                "note": "야채호떡 — 약간 매콤·카레향",
-                "naver": "https://map.naver.com/p/search/%EB%82%A8%EB%8C%80%EB%AC%B8%EB%AA%85%EB%AC%BC%ED%98%B8%EB%96%A1",
-                "ig": "https://www.instagram.com/p/DfRlIQsIFEB/",
-                "group": "먹거리·카페"
-          },
-          {
-                "name": "애니떡볶이",
-                "addr": "서울 중구 남대문시장4길 12",
-                "hours": "방문 전 확인 권장",
-                "note": "무떡볶이 · 쫀득 쌀떡·꾸덕 양념·무채 아삭",
-                "naver": "https://map.naver.com/p/search/%EC%95%A0%EB%8B%88%EB%96%A1%EB%B3%B6%EC%9D%B4%20%EB%82%A8%EB%8C%80%EB%AC%B8",
-                "ig": "https://www.instagram.com/p/DdJc628p6E2/",
-                "group": "먹거리·카페"
-          },
-          {
-                "name": "거제식당",
-                "addr": "서울 중구 남대문시장4길 42-1",
-                "hours": "월~토 06:00–22:30 · 일 휴무",
-                "note": "칼국수골목 40년 노포 · 보리밥+칼국수+냉면 세트 9,000원대",
-                "naver": "https://map.naver.com/p/search/%EA%B1%B0%EC%A0%9C%EC%8B%9D%EB%8B%B9%20%EB%82%A8%EB%8C%80%EB%AC%B8",
-                "ig": "https://www.instagram.com/p/DfRlIQsIFEB/",
-                "group": "먹거리·카페"
-          },
-          {
-                "name": "목포갈치",
-                "addr": "서울 중구 남대문시장길 18-4",
-                "hours": "방문 전 확인 권장",
-                "note": "갈치골목 갈치조림 · 갈치골목은 대기 짧은 집으로",
-                "naver": "https://map.naver.com/p/search/%EB%AA%A9%ED%8F%AC%EA%B0%88%EC%B9%98%20%EB%82%A8%EB%8C%80%EB%AC%B8",
-                "ig": "https://www.instagram.com/p/DhAkfyHtDwd/",
-                "group": "먹거리·카페"
-          },
-          {
-                "name": "막내회집",
-                "addr": "서울 중구 남대문시장2가길 2 2층",
-                "hours": "매일 09:00–22:00",
-                "note": "14,000원 회 한상 · 평일 점심 웨이팅 적음",
-                "naver": "https://map.naver.com/p/search/%EB%A7%89%EB%82%B4%ED%9A%8C%EC%A7%91%20%EB%82%A8%EB%8C%80%EB%AC%B8",
-                "ig": "https://www.instagram.com/p/Dc5CHb_IWvc/",
-                "group": "먹거리·카페"
-          },
-          {
-                "name": "자매식당",
-                "addr": "서울 중구 남대문시장2가길 6-9 2층",
-                "hours": "방문 전 확인 권장",
-                "note": "쌀라펀+꿔바로우 · 평일 점심 11:30부터 만석",
-                "naver": "https://map.naver.com/p/search/%EC%9E%90%EB%A7%A4%EC%8B%9D%EB%8B%B9%20%EB%82%A8%EB%8C%80%EB%AC%B8",
-                "ig": "https://www.instagram.com/p/Dc5CHb_IWvc/",
-                "group": "먹거리·카페"
-          },
-          {
-                "name": "프라임커피숍",
-                "addr": "남대문·회현 일대 (지도 검색 미확인)",
-                "hours": "방문 전 확인 권장",
-                "note": "생과일 가득 빙수 (어른들 캔모아 감성)",
-                "naver": "https://map.naver.com/p/search/%ED%94%84%EB%9D%BC%EC%9E%84%EC%BB%A4%ED%94%BC%EC%88%8D%20%EB%82%A8%EB%8C%80%EB%AC%B8",
-                "ig": "https://www.instagram.com/p/Dc5CHb_IWvc/",
-                "group": "먹거리·카페"
-          },
-          {
-                "name": "효자손왕만두",
-                "addr": "서울 중구 남대문시장4길 14",
-                "hours": "매일 07:30–21:00",
-                "note": "옛날 도나스도 맛있는 만두집",
-                "naver": "https://map.naver.com/p/search/%ED%9A%A8%EC%9E%90%EC%86%90%EC%99%95%EB%A7%8C%EB%91%90%20%EB%82%A8%EB%8C%80%EB%AC%B8",
-                "ig": "https://www.instagram.com/p/DdJc628p6E2/",
-                "group": "먹거리·카페"
-          },
-          {
-                "name": "남대문과일꼬치",
-                "addr": "회현역 5번 출구 앞 (주소 미확인)",
-                "hours": "방문 전 확인 권장",
-                "note": "식사 후 입가심 과일꼬치",
-                "naver": "https://map.naver.com/p/search/%EB%82%A8%EB%8C%80%EB%AC%B8%20%EA%B3%BC%EC%9D%BC%EA%BC%AC%EC%B9%98",
-                "ig": "https://www.instagram.com/p/DdJc628p6E2/",
-                "group": "먹거리·카페"
-          },
-          {
-                "name": "일광전구 서울 쇼룸",
-                "addr": "서울 중구 퇴계로4길 2-1",
-                "hours": "방문 전 확인 권장",
-                "note": "조명 쇼룸 (남대문 코스 부록)",
-                "naver": "https://map.naver.com/p/search/%EC%9D%BC%EA%B4%91%EC%A0%84%EA%B5%AC%20%EC%84%9C%EC%9A%B8%20%EC%87%BC%EB%A3%B8",
-                "ig": "https://www.instagram.com/p/DbQZEAePvRj/",
-                "group": "기타"
-          },
-          {
-                "name": "한양사",
-                "addr": "서울 중구 남대문시장4길 3",
-                "hours": "매일 09:00–19:00",
-                "note": "국산 면 손수건·스카프 (인스타 핫 스카프 매장)",
-                "naver": "https://map.naver.com/p/search/%ED%95%9C%EC%96%91%EC%82%AC%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
-                "ig": "https://www.instagram.com/p/DddradITB2T/",
-                "group": "잠옷·수건"
-          },
-          {
-                "name": "성원사",
-                "addr": "서울 중구 남대문시장4길 3",
-                "hours": "방문 전 확인 권장",
-                "note": "잠옷 바지 한 벌 10,000원",
-                "naver": "https://map.naver.com/p/search/%EC%84%B1%EC%9B%90%EC%82%AC%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
-                "ig": "https://www.instagram.com/p/DfRlIQsIFEB/",
-                "group": "잠옷·수건"
-          },
-          {
-                "name": "남시어패럴",
-                "addr": "서울 중구 남대문시장4길 3",
-                "hours": "매일 10:00–19:00",
-                "note": "아이~성인 잠옷 가성비",
-                "naver": "https://map.naver.com/p/search/%EB%82%A8%EC%8B%9C%EC%96%B4%ED%8C%A8%EB%9F%B4%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
-                "ig": "https://www.instagram.com/p/DddradITB2T/",
-                "group": "잠옷·수건"
-          },
-          {
-                "name": "대창상회·파주상회 (일본 식품)",
-                "addr": "대도종합상가 D동 (남대문시장4길 9)",
-                "hours": "방문 전 확인 권장",
-                "note": "일본 간식·식품 종류 최다 (칼디 제품 등)",
-                "naver": "https://map.naver.com/p/search/%ED%8C%8C%EC%A3%BC%EC%83%81%ED%9A%8C%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
-                "ig": "https://www.instagram.com/p/Dbs8Bm0i5KE/",
-                "group": "잠옷·수건"
-          },
-          {
-                "name": "트라이·실버투유·파고다상사·송미네·앵두씨네·넘버원·엔젤스카프",
-                "addr": "남대문시장 일대",
-                "hours": "방문 전 확인 권장",
-                "note": "실내화 5,000원 · 산책가방 · 이불·침구 · 일본 우양산 · 손수건 · 레이스 팬티 · 스카프 5,000원",
-                "naver": "https://map.naver.com/p/search/%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5%20%EC%87%BC%ED%95%91",
-                "ig": "https://www.instagram.com/p/DddradITB2T/",
-                "group": "잠옷·수건"
-          },
-          {
-                "name": "남대문시장길 37 한일상가 3호 (가죽 벨트)",
-                "addr": "서울 중구 남대문시장길 37 한일상가 3호 (1층)",
-                "hours": "방문 전 확인 권장",
-                "note": "통가죽 벨트 2만 원대(댓글 기준) · \"대대손손 물려줄 내구성\" 후기 · 지도에 건물명 미등록(남대문시장길 37 기준)",
-                "naver": "https://map.naver.com/p/search/%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5%EA%B8%B8%2037",
-                "ig": "https://www.instagram.com/p/DhU_Yq6z2a6/",
-                "group": "가죽·벨트"
-          }
-    ]
-  },
-{
     id: "DhWtbMhsfZR",
     cat: "코스",
     title: "용산 1일 2카페 4시간 코스",
@@ -14622,6 +14144,484 @@ const ITEMS = [
         "label": "TIP",
         "text": "건식 빵가루 추천 · 한 번에 많이 만들어 냉동 보관"
       }
+    ]
+  },
+{
+    "id": "namdaemun-course",
+    "cat": "코스",
+    "title": "남대문 코스 (남대문시장·회현)",
+    "summary": "남대문·회현 저장 게시물 32편을 하나로 통합 — 사우나 상회 · 그릇상가 · 키티/캐릭터 · 꽃시장 · 먹거리·카페 · 잠옷·수건 · 가죽·벨트. 팁: 회현역 5번 출구 시작, 평일 5시 전 방문·일요일 휴무 많음, 꽃은 마지막 코스. 사우나템 시세 메모: 때타올 2,000원 · 코끼리타월 대 4,000/소 2,000 · 문어괄사 3,000 · 사우나 모자 3,000~28,000",
+    "ig": "https://www.instagram.com/p/DfRlIQsIFEB/",
+    "thumb": "data:image/jpeg;base64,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",
+    "places": [
+          {
+                "name": "제일상회",
+                "addr": "서울 중구 남대문시장길 20-1 (남창동 34-29)",
+                "hours": "방문 전 확인 권장 · 평일 5시 전 방문 권장(일요일 휴무 많음)",
+                "note": "사우나템 · 코끼리타올·사우나 모자·목욕용품 인기 1순위",
+                "naver": "https://map.naver.com/p/search/%EC%A0%9C%EC%9D%BC%EC%83%81%ED%9A%8C%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
+                "ig": "https://www.instagram.com/p/DfRlIQsIFEB/",
+                "group": "사우나·목욕"
+          },
+          {
+                "name": "부창상회",
+                "addr": "서울 중구 남대문시장4길 9",
+                "hours": "방문 전 확인 권장",
+                "note": "목욕용품 성지 · 비누·입욕제·진실이네 빛소금·구슬 괄사",
+                "naver": "https://map.naver.com/p/search/%EB%B6%80%EC%B0%BD%EC%83%81%ED%9A%8C%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
+                "ig": "https://www.instagram.com/p/DdgMIoShsbv/",
+                "group": "사우나·목욕"
+          },
+          {
+                "name": "크린아로마",
+                "addr": "남대문시장 D동 1층 일대 (정확 주소 미확인)",
+                "hours": "방문 전 확인 권장",
+                "note": "얇은 사우나 모자 종류 가장 많음",
+                "naver": "https://map.naver.com/p/search/%ED%81%AC%EB%A6%B0%EC%95%84%EB%A1%9C%EB%A7%88%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
+                "ig": "https://www.instagram.com/p/DegimthBbTi/",
+                "group": "사우나·목욕"
+          },
+          {
+                "name": "미조타월·미조상사",
+                "addr": "남대문시장 일대 (정확 주소 미확인)",
+                "hours": "방문 전 확인 권장",
+                "note": "사우나 모자 직접 제작·색상 다양·택배 가능",
+                "naver": "https://map.naver.com/p/search/%EB%AF%B8%EC%A1%B0%ED%83%80%EC%9B%94%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
+                "ig": "https://www.instagram.com/p/DdgMIoShsbv/",
+                "group": "사우나·목욕"
+          },
+          {
+                "name": "라팜",
+                "addr": "서울 중구 소월로 9",
+                "hours": "방문 전 확인 권장",
+                "note": "샤워·사우나 용품 · 캐릭터 장바구니(작은 것 2개 5,000원)",
+                "naver": "https://map.naver.com/p/search/%EB%9D%BC%ED%8C%9C%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
+                "ig": "https://www.instagram.com/p/DdgMIoShsbv/",
+                "group": "사우나·목욕"
+          },
+          {
+                "name": "성실사",
+                "addr": "서울 중구 소월로 3 지하수입상가 300",
+                "hours": "방문 전 확인 권장",
+                "note": "수제 때비누 · 때비누 아저씨 꿀팁",
+                "naver": "https://map.naver.com/p/search/%EC%84%B1%EC%8B%A4%EC%82%AC%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
+                "ig": "https://www.instagram.com/p/DetHT4XzgVG/",
+                "group": "사우나·목욕"
+          },
+          {
+                "name": "미래상사",
+                "addr": "남대문시장 일대 (정확 주소 미확인)",
+                "hours": "방문 전 확인 권장",
+                "note": "때타월 용도·세기별로 설명해주심",
+                "naver": "https://map.naver.com/p/search/%EB%AF%B8%EB%9E%98%EC%83%81%EC%82%AC%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
+                "ig": "https://www.instagram.com/p/DegimthBbTi/",
+                "group": "사우나·목욕"
+          },
+          {
+                "name": "티나",
+                "addr": "남대문시장 일대 (정확 주소 미확인)",
+                "hours": "방문 전 확인 권장",
+                "note": "샤워글러브 종류 많음",
+                "naver": "https://map.naver.com/p/search/%ED%8B%B0%EB%82%98%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
+                "ig": "https://www.instagram.com/p/DegimthBbTi/",
+                "group": "사우나·목욕"
+          },
+          {
+                "name": "대훈상회",
+                "addr": "남대문시장 일대 (정확 주소 미확인)",
+                "hours": "방문 전 확인 권장",
+                "note": "목욕·생활잡화",
+                "naver": "https://map.naver.com/p/search/%EB%8C%80%ED%9B%88%EC%83%81%ED%9A%8C%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
+                "ig": "https://www.instagram.com/p/DddradITB2T/",
+                "group": "사우나·목욕"
+          },
+          {
+                "name": "독수리",
+                "addr": "남대문시장 일대 (부창상회 근처)",
+                "hours": "방문 전 확인 권장",
+                "note": "부코 빗 · 개별 포장이라 선물용 좋음",
+                "naver": "https://map.naver.com/p/search/%EB%8F%85%EC%88%98%EB%A6%AC%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
+                "ig": "https://www.instagram.com/p/DdgMIoShsbv/",
+                "group": "사우나·목욕"
+          },
+          {
+                "name": "간판 없는 수세미집",
+                "addr": "신세계 가는 방향, 카페 바로 오른쪽",
+                "hours": "방문 전 확인 권장",
+                "note": "등밀이 긴 타월 1,000원",
+                "naver": "https://map.naver.com/p/search/%EB%82%A8%EB%8C%80%EB%AC%B8%20%EC%88%98%EC%84%B8%EB%AF%B8%EC%A7%91",
+                "ig": "https://www.instagram.com/p/DdgMIoShsbv/",
+                "group": "사우나·목욕"
+          },
+          {
+                "name": "웰니스템 (수입상가)",
+                "addr": "대도종합상가 D동 수입상가",
+                "hours": "방문 전 확인 권장",
+                "note": "목욕템·수영템·영양제",
+                "naver": "https://map.naver.com/p/search/%EC%9B%B0%EB%8B%88%EC%8A%A4%ED%85%9C%20%EB%82%A8%EB%8C%80%EB%AC%B8",
+                "ig": "https://www.instagram.com/p/DbQZEAePvRj/",
+                "group": "사우나·목욕"
+          },
+          {
+                "name": "현대기물 & 박그릇",
+                "addr": "서울 중구 남대문시장4길 3 (남대문 중앙상가 C동 3층)",
+                "hours": "월~토 09:00–18:00 · 일 휴무",
+                "note": "그릇상가 · 규모 최대·품목 최다 (그릇 성지)",
+                "naver": "https://map.naver.com/p/search/%ED%98%84%EB%8C%80%EA%B8%B0%EB%AC%BC%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
+                "ig": "https://www.instagram.com/p/DfRlIQsIFEB/",
+                "group": "그릇·주방"
+          },
+          {
+                "name": "아주키친",
+                "addr": "서울 중구 남대문시장4길 3 (남대문 중앙상가 C동 3층)",
+                "hours": "월~토 09:00–18:00 · 일 휴무",
+                "note": "아기자기한 색감·귀여운 밀크컵, 가격표 표시 · 카드결제 시 부가세 10%",
+                "naver": "https://map.naver.com/p/search/%EC%95%84%EC%A3%BC%ED%82%A4%EC%B9%9C%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
+                "ig": "https://www.instagram.com/p/DdgMIoShsbv/",
+                "group": "그릇·주방"
+          },
+          {
+                "name": "주방사",
+                "addr": "남대문 중앙상가 C동 3층",
+                "hours": "방문 전 확인 권장",
+                "note": "깔끔·고급스러운 디자인",
+                "naver": "https://map.naver.com/p/search/%EC%A3%BC%EB%B0%A9%EC%82%AC%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
+                "ig": "https://www.instagram.com/p/DfRlIQsIFEB/",
+                "group": "그릇·주방"
+          },
+          {
+                "name": "벨키친",
+                "addr": "남대문 중앙상가 C동 3층",
+                "hours": "방문 전 확인 권장",
+                "note": "다양한 컵·키치한 접시",
+                "naver": "https://map.naver.com/p/search/%EB%B2%A8%ED%82%A4%EC%B9%9C%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
+                "ig": "https://www.instagram.com/p/DfRlIQsIFEB/",
+                "group": "그릇·주방"
+          },
+          {
+                "name": "혜지그릇",
+                "addr": "대도종합상가 D동 1-30호 (남창동 33-1)",
+                "hours": "방문 전 확인 권장",
+                "note": "키티 장바구니·캐릭터 주방타올, 저렴",
+                "naver": "https://map.naver.com/p/search/%ED%98%9C%EC%A7%80%EA%B7%B8%EB%A6%87%20%EB%82%A8%EB%8C%80%EB%AC%B8",
+                "ig": "https://www.instagram.com/p/DdJc628p6E2/",
+                "group": "그릇·주방"
+          },
+          {
+                "name": "보물섬",
+                "addr": "서울 중구 남대문시장4길 32",
+                "hours": "방문 전 확인 권장",
+                "note": "귀여운 쪼꼬미 그릇 천지",
+                "naver": "https://map.naver.com/p/search/%EB%B3%B4%EB%AC%BC%EC%84%AC%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
+                "ig": "https://www.instagram.com/p/DbQZEAePvRj/",
+                "group": "그릇·주방"
+          },
+          {
+                "name": "대도종합상가 (D동 수입상가)",
+                "addr": "서울 중구 남대문시장4길 9",
+                "hours": "월~토 06:00–18:00 · 일 휴무",
+                "note": "대창상회·파주상회(일본 식품·간식)·혜지그릇·웰니스템",
+                "naver": "https://map.naver.com/p/search/%EB%8C%80%EB%8F%84%EC%A2%85%ED%95%A9%EC%83%81%EA%B0%80%20%EB%82%A8%EB%8C%80%EB%AC%B8",
+                "ig": "https://www.instagram.com/p/Dbs8Bm0i5KE/",
+                "group": "그릇·주방"
+          },
+          {
+                "name": "그린푸드주방·반도상사·보령모사·중앙사",
+                "addr": "남대문시장 그릇상가 일대",
+                "hours": "방문 전 확인 권장",
+                "note": "남대문시장 코스에서 함께 소개된 주방·그릇 매장",
+                "naver": "https://map.naver.com/p/search/%EB%82%A8%EB%8C%80%EB%AC%B8%20%EA%B7%B8%EB%A6%87%EC%83%81%EA%B0%80",
+                "ig": "https://www.instagram.com/p/DdNtA9aP5Pp/",
+                "group": "그릇·주방"
+          },
+          {
+                "name": "키디파크",
+                "addr": "서울 중구 남대문시장4길 29 (구글 지도 34-15)",
+                "hours": "월~토 08:30–19:00 · 일 09:00–17:00",
+                "note": "키티·산리오·몬치치 굿즈 · 산리오 정품 현금 결제 20% 할인",
+                "naver": "https://map.naver.com/p/search/%ED%82%A4%EB%94%94%ED%8C%8C%ED%81%AC%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
+                "ig": "https://www.instagram.com/p/DegimthBbTi/",
+                "group": "소품·키티"
+          },
+          {
+                "name": "해피니스무역",
+                "addr": "서울 중구 남대문시장4길 28-4",
+                "hours": "방문 전 확인 권장",
+                "note": "키티샵 · 작지만 알찬 소품샵",
+                "naver": "https://map.naver.com/p/search/%ED%95%B4%ED%94%BC%EB%8B%88%EC%8A%A4%EB%AC%B4%EC%97%AD%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
+                "ig": "https://www.instagram.com/p/DfRlIQsIFEB/",
+                "group": "소품·키티"
+          },
+          {
+                "name": "더라온 (C동 153호)",
+                "addr": "남대문 중앙상가 C동 3번 출입구 오른쪽 (153호)",
+                "hours": "방문 전 확인 권장",
+                "note": "키티 때밀이·주방·목욕용품 한곳 · 네고 가능",
+                "naver": "https://map.naver.com/p/search/%EB%8D%94%EB%9D%BC%EC%98%A8%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
+                "ig": "https://www.instagram.com/p/DfoFtzty5fT/",
+                "group": "소품·키티"
+          },
+          {
+                "name": "와와 (치이카와)",
+                "addr": "남대문시장 (정확 위치 미확인)",
+                "hours": "방문 전 확인 권장",
+                "note": "치이카와 굿즈 코스(대도·해피니스무역·키디파크·와와)",
+                "naver": "https://map.naver.com/p/search/%EC%99%80%EC%99%80%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
+                "ig": "https://www.instagram.com/p/DfUZr5pufhP/",
+                "group": "소품·키티"
+          },
+          {
+                "name": "경희사",
+                "addr": "남대문시장 일대",
+                "hours": "방문 전 확인 권장",
+                "note": "목욕 가방·주방 핸드타월 디자인 다양",
+                "naver": "https://map.naver.com/p/search/%EA%B2%BD%ED%9D%AC%EC%82%AC%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
+                "ig": "https://www.instagram.com/p/DfRlIQsIFEB/",
+                "group": "소품·키티"
+          },
+          {
+                "name": "계룡사·보경사·옥공예사",
+                "addr": "남대문시장 일대",
+                "hours": "방문 전 확인 권장",
+                "note": "옥제품·옥반지는 보경사·옥공예사 유명",
+                "naver": "https://map.naver.com/p/search/%EA%B3%84%EB%A3%A1%EC%82%AC%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
+                "ig": "https://www.instagram.com/p/DfRlIQsIFEB/",
+                "group": "소품·키티"
+          },
+          {
+                "name": "뱅글 (C동 52호)",
+                "addr": "남대문 중앙상가 C동 52호",
+                "hours": "방문 전 확인 권장",
+                "note": "악세사리·비녀",
+                "naver": "https://map.naver.com/p/search/%EB%B1%85%EA%B8%80%20%EB%82%A8%EB%8C%80%EB%AC%B8",
+                "ig": "https://www.instagram.com/p/DftAuiQT_q-/",
+                "group": "소품·키티"
+          },
+          {
+                "name": "남대문 꽃시장 (꽃종합상가)",
+                "addr": "서울 중구 남대문시장4길 21 3층",
+                "hours": "월~목 07:00–18:00 · 금·토 07:00–19:00 · 일 휴무",
+                "note": "부피 커서 마지막 코스로 · 토요일 오후 3시 전 방문 권장",
+                "naver": "https://map.naver.com/p/search/%EB%82%A8%EB%8C%80%EB%AC%B8%20%EA%BD%83%EC%A2%85%ED%95%A9%EC%83%81%EA%B0%80",
+                "ig": "https://www.instagram.com/p/DdgMIoShsbv/",
+                "group": "꽃시장"
+          },
+          {
+                "name": "마포꽃집·꽃주는마음",
+                "addr": "남대문 꽃시장 내",
+                "hours": "방문 전 확인 권장",
+                "note": "남대문시장 꽃 코스에서 함께 소개",
+                "naver": "https://map.naver.com/p/search/%EB%82%A8%EB%8C%80%EB%AC%B8%20%EA%BD%83%EC%8B%9C%EC%9E%A5%20%EB%A7%88%ED%8F%AC%EA%BD%83%EC%A7%91",
+                "ig": "https://www.instagram.com/p/DdNtA9aP5Pp/",
+                "group": "꽃시장"
+          },
+          {
+                "name": "콩코드커피",
+                "addr": "서울 중구 남대문로 6 1층 102호",
+                "hours": "월~금 07:30–15:30 · 토 09:00–15:00 · 일 휴무",
+                "note": "아그작라떼(비정제 사탕수수 바삭) · 웨이팅 25~30분 · 일찍 마감",
+                "naver": "https://map.naver.com/p/search/%EC%BD%A9%EC%BD%94%EB%93%9C%EC%BB%A4%ED%94%BC%20%EB%82%A8%EB%8C%80%EB%AC%B8",
+                "ig": "https://www.instagram.com/p/Dc5CHb_IWvc/",
+                "group": "먹거리·카페"
+          },
+          {
+                "name": "몬티스트 랩 커피",
+                "addr": "서울 중구 퇴계로 34 1층",
+                "hours": "월~목 07:30–16:30 · 금 10:00–15:00 · 토·일 휴무",
+                "note": "민트모히또라떼·유기농 땅콩버터 · 오후 4시 전후 마감",
+                "naver": "https://map.naver.com/p/search/%EB%AA%AC%ED%8B%B0%EC%8A%A4%ED%8A%B8%EB%9E%A9%20%EC%BB%A4%ED%94%BC%20%EB%82%A8%EB%8C%80%EB%AC%B8",
+                "ig": "https://www.instagram.com/p/DelczoTziEt/",
+                "group": "먹거리·카페"
+          },
+          {
+                "name": "로컬스티치 & 노노샵",
+                "addr": "서울 중구 퇴계로4길 2 1~2층",
+                "hours": "월~금 09:30–21:00 · 토·일 10:30–21:00",
+                "note": "비건 카페 & 라이프스타일샵 · 즉석 땅콩버터·리필 공병 · 3층 서점",
+                "naver": "https://map.naver.com/p/search/%EB%85%B8%EB%85%B8%EC%83%B5%20%EB%82%A8%EB%8C%80%EB%AC%B8",
+                "ig": "https://www.instagram.com/p/DelczoTziEt/",
+                "group": "먹거리·카페"
+          },
+          {
+                "name": "앤트러사이트 은막 남대문",
+                "addr": "서울 중구 남대문시장길 25-8 (은막)",
+                "hours": "방문 전 확인 권장",
+                "note": "시장 안 쉬어가기 좋은 카페 · 코코넛라떼·말차 무화과 마들렌",
+                "naver": "https://map.naver.com/p/search/%EC%95%A4%ED%8A%B8%EB%9F%AC%EC%82%AC%EC%9D%B4%ED%8A%B8%20%EC%9D%80%EB%A7%89%20%EB%82%A8%EB%8C%80%EB%AC%B8",
+                "ig": "https://www.instagram.com/p/DdJc628p6E2/",
+                "group": "먹거리·카페"
+          },
+          {
+                "name": "티 살롱 바이 팔레드 신",
+                "addr": "서울 중구 퇴계로 67 레스케이프 호텔 6F",
+                "hours": "매일 11:30–15:00 · 17:30–22:00 (애프터눈티 L.O 16:00 · 예약 권장)",
+                "note": "윈터 애프터눈 티 2인 12만 원 · 평일 오후 2시 웨이팅 마감 잦음",
+                "naver": "https://map.naver.com/p/search/%ED%8B%B0%EC%82%B4%EB%A1%B1%20%EB%B0%94%EC%9D%B4%20%ED%8C%94%EB%A0%88%EB%93%9C%20%EC%8B%A0",
+                "ig": "https://www.instagram.com/p/DhAkfyHtDwd/",
+                "group": "먹거리·카페"
+          },
+          {
+                "name": "가메골손왕만두",
+                "addr": "서울 중구 남대문시장4길 42",
+                "hours": "월~토 08:20–19:30 · 일 휴무",
+                "note": "회현역 5번 출구 시장 초입 · 줄 최고 · 넉넉히 주문 · 2층서 칼국수와 함께",
+                "naver": "https://map.naver.com/p/search/%EA%B0%80%EB%A9%94%EA%B3%A8%EC%86%90%EC%99%95%EB%A7%8C%EB%91%90%20%EB%82%A8%EB%8C%80%EB%AC%B8",
+                "ig": "https://www.instagram.com/p/DfRlIQsIFEB/",
+                "group": "먹거리·카페"
+          },
+          {
+                "name": "김진호호떡",
+                "addr": "서울 중구 남대문시장길 31 (공명상가 103호)",
+                "hours": "방문 전 확인 권장",
+                "note": "꿀호떡·치즈호떡·고르곤졸라",
+                "naver": "https://map.naver.com/p/search/%EA%B9%80%EC%A7%84%ED%98%B8%ED%98%B8%EB%96%A1%20%EB%82%A8%EB%8C%80%EB%AC%B8",
+                "ig": "https://www.instagram.com/p/DdJc628p6E2/",
+                "group": "먹거리·카페"
+          },
+          {
+                "name": "남대문명물호떡",
+                "addr": "서울 중구 남대문시장길 14",
+                "hours": "매일 09:00–19:00 · 일 휴무",
+                "note": "야채호떡 — 약간 매콤·카레향",
+                "naver": "https://map.naver.com/p/search/%EB%82%A8%EB%8C%80%EB%AC%B8%EB%AA%85%EB%AC%BC%ED%98%B8%EB%96%A1",
+                "ig": "https://www.instagram.com/p/DfRlIQsIFEB/",
+                "group": "먹거리·카페"
+          },
+          {
+                "name": "애니떡볶이",
+                "addr": "서울 중구 남대문시장4길 12",
+                "hours": "방문 전 확인 권장",
+                "note": "무떡볶이 · 쫀득 쌀떡·꾸덕 양념·무채 아삭",
+                "naver": "https://map.naver.com/p/search/%EC%95%A0%EB%8B%88%EB%96%A1%EB%B3%B6%EC%9D%B4%20%EB%82%A8%EB%8C%80%EB%AC%B8",
+                "ig": "https://www.instagram.com/p/DdJc628p6E2/",
+                "group": "먹거리·카페"
+          },
+          {
+                "name": "거제식당",
+                "addr": "서울 중구 남대문시장4길 42-1",
+                "hours": "월~토 06:00–22:30 · 일 휴무",
+                "note": "칼국수골목 40년 노포 · 보리밥+칼국수+냉면 세트 9,000원대",
+                "naver": "https://map.naver.com/p/search/%EA%B1%B0%EC%A0%9C%EC%8B%9D%EB%8B%B9%20%EB%82%A8%EB%8C%80%EB%AC%B8",
+                "ig": "https://www.instagram.com/p/DfRlIQsIFEB/",
+                "group": "먹거리·카페"
+          },
+          {
+                "name": "목포갈치",
+                "addr": "서울 중구 남대문시장길 18-4",
+                "hours": "방문 전 확인 권장",
+                "note": "갈치골목 갈치조림 · 갈치골목은 대기 짧은 집으로",
+                "naver": "https://map.naver.com/p/search/%EB%AA%A9%ED%8F%AC%EA%B0%88%EC%B9%98%20%EB%82%A8%EB%8C%80%EB%AC%B8",
+                "ig": "https://www.instagram.com/p/DhAkfyHtDwd/",
+                "group": "먹거리·카페"
+          },
+          {
+                "name": "막내회집",
+                "addr": "서울 중구 남대문시장2가길 2 2층",
+                "hours": "매일 09:00–22:00",
+                "note": "14,000원 회 한상 · 평일 점심 웨이팅 적음",
+                "naver": "https://map.naver.com/p/search/%EB%A7%89%EB%82%B4%ED%9A%8C%EC%A7%91%20%EB%82%A8%EB%8C%80%EB%AC%B8",
+                "ig": "https://www.instagram.com/p/Dc5CHb_IWvc/",
+                "group": "먹거리·카페"
+          },
+          {
+                "name": "자매식당",
+                "addr": "서울 중구 남대문시장2가길 6-9 2층",
+                "hours": "방문 전 확인 권장",
+                "note": "쌀라펀+꿔바로우 · 평일 점심 11:30부터 만석",
+                "naver": "https://map.naver.com/p/search/%EC%9E%90%EB%A7%A4%EC%8B%9D%EB%8B%B9%20%EB%82%A8%EB%8C%80%EB%AC%B8",
+                "ig": "https://www.instagram.com/p/Dc5CHb_IWvc/",
+                "group": "먹거리·카페"
+          },
+          {
+                "name": "프라임커피숍",
+                "addr": "남대문·회현 일대 (지도 검색 미확인)",
+                "hours": "방문 전 확인 권장",
+                "note": "생과일 가득 빙수 (어른들 캔모아 감성)",
+                "naver": "https://map.naver.com/p/search/%ED%94%84%EB%9D%BC%EC%9E%84%EC%BB%A4%ED%94%BC%EC%88%8D%20%EB%82%A8%EB%8C%80%EB%AC%B8",
+                "ig": "https://www.instagram.com/p/Dc5CHb_IWvc/",
+                "group": "먹거리·카페"
+          },
+          {
+                "name": "효자손왕만두",
+                "addr": "서울 중구 남대문시장4길 14",
+                "hours": "매일 07:30–21:00",
+                "note": "옛날 도나스도 맛있는 만두집",
+                "naver": "https://map.naver.com/p/search/%ED%9A%A8%EC%9E%90%EC%86%90%EC%99%95%EB%A7%8C%EB%91%90%20%EB%82%A8%EB%8C%80%EB%AC%B8",
+                "ig": "https://www.instagram.com/p/DdJc628p6E2/",
+                "group": "먹거리·카페"
+          },
+          {
+                "name": "남대문과일꼬치",
+                "addr": "회현역 5번 출구 앞 (주소 미확인)",
+                "hours": "방문 전 확인 권장",
+                "note": "식사 후 입가심 과일꼬치",
+                "naver": "https://map.naver.com/p/search/%EB%82%A8%EB%8C%80%EB%AC%B8%20%EA%B3%BC%EC%9D%BC%EA%BC%AC%EC%B9%98",
+                "ig": "https://www.instagram.com/p/DdJc628p6E2/",
+                "group": "먹거리·카페"
+          },
+          {
+                "name": "일광전구 서울 쇼룸",
+                "addr": "서울 중구 퇴계로4길 2-1",
+                "hours": "방문 전 확인 권장",
+                "note": "조명 쇼룸 (남대문 코스 부록)",
+                "naver": "https://map.naver.com/p/search/%EC%9D%BC%EA%B4%91%EC%A0%84%EA%B5%AC%20%EC%84%9C%EC%9A%B8%20%EC%87%BC%EB%A3%B8",
+                "ig": "https://www.instagram.com/p/DbQZEAePvRj/",
+                "group": "기타"
+          },
+          {
+                "name": "한양사",
+                "addr": "서울 중구 남대문시장4길 3",
+                "hours": "매일 09:00–19:00",
+                "note": "국산 면 손수건·스카프 (인스타 핫 스카프 매장)",
+                "naver": "https://map.naver.com/p/search/%ED%95%9C%EC%96%91%EC%82%AC%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
+                "ig": "https://www.instagram.com/p/DddradITB2T/",
+                "group": "잠옷·수건"
+          },
+          {
+                "name": "성원사",
+                "addr": "서울 중구 남대문시장4길 3",
+                "hours": "방문 전 확인 권장",
+                "note": "잠옷 바지 한 벌 10,000원",
+                "naver": "https://map.naver.com/p/search/%EC%84%B1%EC%9B%90%EC%82%AC%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
+                "ig": "https://www.instagram.com/p/DfRlIQsIFEB/",
+                "group": "잠옷·수건"
+          },
+          {
+                "name": "남시어패럴",
+                "addr": "서울 중구 남대문시장4길 3",
+                "hours": "매일 10:00–19:00",
+                "note": "아이~성인 잠옷 가성비",
+                "naver": "https://map.naver.com/p/search/%EB%82%A8%EC%8B%9C%EC%96%B4%ED%8C%A8%EB%9F%B4%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
+                "ig": "https://www.instagram.com/p/DddradITB2T/",
+                "group": "잠옷·수건"
+          },
+          {
+                "name": "대창상회·파주상회 (일본 식품)",
+                "addr": "대도종합상가 D동 (남대문시장4길 9)",
+                "hours": "방문 전 확인 권장",
+                "note": "일본 간식·식품 종류 최다 (칼디 제품 등)",
+                "naver": "https://map.naver.com/p/search/%ED%8C%8C%EC%A3%BC%EC%83%81%ED%9A%8C%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5",
+                "ig": "https://www.instagram.com/p/Dbs8Bm0i5KE/",
+                "group": "잠옷·수건"
+          },
+          {
+                "name": "트라이·실버투유·파고다상사·송미네·앵두씨네·넘버원·엔젤스카프",
+                "addr": "남대문시장 일대",
+                "hours": "방문 전 확인 권장",
+                "note": "실내화 5,000원 · 산책가방 · 이불·침구 · 일본 우양산 · 손수건 · 레이스 팬티 · 스카프 5,000원",
+                "naver": "https://map.naver.com/p/search/%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5%20%EC%87%BC%ED%95%91",
+                "ig": "https://www.instagram.com/p/DddradITB2T/",
+                "group": "잠옷·수건"
+          },
+          {
+                "name": "남대문시장길 37 한일상가 3호 (가죽 벨트)",
+                "addr": "서울 중구 남대문시장길 37 한일상가 3호 (1층)",
+                "hours": "방문 전 확인 권장",
+                "note": "통가죽 벨트 2만 원대(댓글 기준) · \"대대손손 물려줄 내구성\" 후기 · 지도에 건물명 미등록(남대문시장길 37 기준)",
+                "naver": "https://map.naver.com/p/search/%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5%EA%B8%B8%2037",
+                "ig": "https://www.instagram.com/p/DhU_Yq6z2a6/",
+                "group": "가죽·벨트"
+          }
     ]
   },
 {
