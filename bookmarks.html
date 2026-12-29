@@ -24061,6 +24061,11 @@ function render() {
   }
   document.getElementById("count-pill").textContent = `${filtered.length}건`;
   host.innerHTML = "";
+  const fabEl = document.getElementById("bm-edit-fab");
+  if (fabEl) {
+    fabEl.textContent = editMode ? "완료" : "편집";
+    fabEl.classList.toggle("active", editMode);
+  }
 
 
 
@@ -24069,10 +24074,17 @@ function render() {
     empty.className = "empty";
     empty.textContent = "조건에 맞는 북마크가 아직 없어요.";
     host.appendChild(empty);
+    renderPager(0, 1);
     return;
   }
 
-  filtered.forEach(item => {
+  const totalPages = Math.max(1, Math.ceil(filtered.length / BM_PAGE_SIZE));
+  if (bmPage > totalPages) bmPage = totalPages;
+  if (bmPage < 1) bmPage = 1;
+  const startIdx = (bmPage - 1) * BM_PAGE_SIZE;
+  const pageItems = filtered.slice(startIdx, startIdx + BM_PAGE_SIZE);
+
+  pageItems.forEach(item => {
     const cat = getCat(item);
     const visited = isVisited(item.id);
     const noteKind = NOTE_CATS[cat] || "";
@@ -24207,6 +24219,72 @@ function render() {
     });
     host.appendChild(card);
   });
+  renderPager(filtered.length, totalPages);
+}
+
+const BM_PAGE_SIZE = 20;
+let bmPage = 1;
+
+function renderPager(totalCount, totalPages) {
+  let nav = document.getElementById("bm-pager");
+  if (!nav) {
+    const host = document.getElementById("grid");
+    if (!host || !host.parentNode) return;
+    nav = document.createElement("nav");
+    nav.id = "bm-pager";
+    nav.className = "bm-pager";
+    nav.setAttribute("aria-label", "페이지 이동");
+    host.parentNode.insertBefore(nav, host.nextSibling);
+  }
+  if (totalCount <= BM_PAGE_SIZE) {
+    nav.innerHTML = "";
+    nav.style.display = "none";
+    return;
+  }
+  nav.style.display = "flex";
+  nav.innerHTML = "";
+
+  const go = (p) => {
+    if (p < 1 || p > totalPages || p === bmPage) return;
+    bmPage = p;
+    render();
+    const anchor = document.getElementById("cat-tabs") || document.querySelector(".search-row");
+    if (anchor) anchor.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const makeBtn = (label, page, disabled, active, aria) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "bm-pg-btn" + (active ? " active" : "");
+    b.textContent = label;
+    if (aria) b.setAttribute("aria-label", aria);
+    b.disabled = !!disabled;
+    b.addEventListener("click", () => go(page));
+    return b;
+  };
+
+  nav.appendChild(makeBtn("‹", bmPage - 1, bmPage <= 1, false, "이전 페이지"));
+
+  const pages = [];
+  const win = 1;
+  pages.push(1);
+  if (bmPage - win > 2) pages.push("...");
+  for (let p = Math.max(2, bmPage - win); p <= Math.min(totalPages - 1, bmPage + win); p++) pages.push(p);
+  if (bmPage + win < totalPages - 1) pages.push("...");
+  if (totalPages > 1) pages.push(totalPages);
+
+  pages.forEach(p => {
+    if (p === "...") {
+      const sp = document.createElement("span");
+      sp.className = "bm-pg-dots";
+      sp.textContent = "…";
+      nav.appendChild(sp);
+    } else {
+      nav.appendChild(makeBtn(String(p), p, false, p === bmPage, p + "페이지"));
+    }
+  });
+
+  nav.appendChild(makeBtn("›", bmPage + 1, bmPage >= totalPages, false, "다음 페이지"));
 }
 
 document.getElementById("edit-toggle").addEventListener("click", () => {
@@ -24220,17 +24298,20 @@ document.querySelectorAll(".tab").forEach(btn => {
     document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     activeCat = btn.dataset.cat;
+    bmPage = 1;
     render();
   });
 });
 
 document.getElementById("sort-select").addEventListener("change", e => {
   sortMode = e.target.value;
+  bmPage = 1;
   render();
 });
 
 document.getElementById("search-input").addEventListener("input", e => {
   query = e.target.value;
+  bmPage = 1;
   render();
 });
 
@@ -24565,6 +24646,84 @@ render();
     cursor: pointer;
   }
 </style>
+
+
+<style>
+  /* === BOOKMARKS PAGINATION BAR (20/page) === */
+  .bm-pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 16px 4px 8px;
+    margin-top: 4px;
+  }
+  .bm-pg-btn {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 9px;
+    border-radius: 10px;
+    border: 1px solid #E8B5C9;
+    background: #FFFFFF;
+    color: #7C5165;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .bm-pg-btn.active {
+    background: #E682A9;
+    border-color: #C95E89;
+    color: #FFFFFF;
+  }
+  .bm-pg-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .bm-pg-dots {
+    color: #B48A9D;
+    font-size: 13px;
+    padding: 0 2px;
+  }
+  /* === FLOATING EDIT/DONE PILL FAB (BOTTOM-RIGHT) === */
+  .bm-edit-fab {
+    position: fixed;
+    right: 16px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    z-index: 900;
+    height: 40px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1.5px solid #C95E89;
+    background: #FFFFFF;
+    color: #BA4A77;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(186, 74, 119, 0.22);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .bm-edit-fab.active {
+    background: #E682A9;
+    border-color: #C95E89;
+    color: #FFFFFF;
+  }
+</style>
+<button class="bm-edit-fab" id="bm-edit-fab" type="button" aria-label="편집 모드 전환">편집</button>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const fab = document.getElementById("bm-edit-fab");
+    const topBtn = document.getElementById("edit-toggle");
+    if (fab && topBtn) {
+      fab.addEventListener("click", () => topBtn.click());
+    }
+  });
+</script>
 
 </body>
 </html>
