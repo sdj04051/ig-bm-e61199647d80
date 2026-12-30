@@ -3037,6 +3037,7 @@
       else if (/면접|공고|채용|지원|넥스트빌더/.test(t)) el.classList.add("cat-job");
       else if (/발표|당첨|설문|퀴즈|추첨|기프티콘/.test(t)) el.classList.add("cat-survey");
       else if (/도서관|반납|지샘터|북마크/.test(t)) el.classList.add("cat-pink");
+      else if (el.classList.contains("cal-ev-row")) el.classList.add("cat-custom");
     });
   }
   document.addEventListener("DOMContentLoaded", () => {
