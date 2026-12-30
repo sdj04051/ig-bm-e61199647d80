@@ -3051,8 +3051,7 @@
   // ---- 캘린더 데이터 (schedule.html과 같은 소스: sohee_calendar_v2 + sohee_review_cal_v1) ----
   const SEED_CAL = {
     "2026-12-28": ["[마감] 오늘클립 챌린지 4주차 (23:59)"],
-    "2026-12-29": ["[당첨발표] 대한어머니회 · 문체부 · 성남시 · 만화영상진흥원 (유력)"],
-    "2026-12-30": ["[반납] 지샘터 도서관 책 3권 마감", "[면접] ㈜넥스트빌더 1차 결과 예정", "[당첨발표] 신용보증재단 · 서울교통공사 · 씨울프 · 건설근로자"],
+    "2026-12-30": ["[반납] 지샘터 도서관 책 3권 마감", "[면접] ㈜넥스트빌더 1차 결과 예정"],
     "2026-12-31": ["[당첨발표] 경기문화재단 소통채널 (GS25 2,000원 300명)"],
     "2027-01-04": ["[당첨발표] 인천 도시재생 · 통일플러스 · 국립박물관문화재단 (전원 발송)"],
     "2027-01-15": [
@@ -3061,11 +3060,22 @@
       "[공모전 발표] 재정경제부 양극화 완화 정책제안 공모 (1월 중 확인)"
     ]
   };
+  // 결과까지 끝난 당첨발표(12/29·12/30)는 '발표 대기'에서 제외 — 저장된 캘린더에도 반영
+  const RETIRED_ANNOUNCEMENTS = [
+    "[당첨발표] 대한어머니회 · 문체부 · 성남시 · 만화영상진흥원 (유력)",
+    "[당첨발표] 신용보증재단 · 서울교통공사 · 씨울프 · 건설근로자"
+  ];
   function loadCalendar() {
     let base = parseJson("sohee_calendar_v2", null);
     if (!base || typeof base !== "object" || Array.isArray(base)) base = SEED_CAL;
     const map = {};
     Object.keys(base).forEach(k => { map[k] = Array.isArray(base[k]) ? base[k].slice() : []; });
+    let retired = false;
+    Object.keys(map).forEach(k => {
+      const kept = map[k].filter(x => !RETIRED_ANNOUNCEMENTS.includes(String(x).trim()));
+      if (kept.length !== map[k].length) { map[k] = kept; retired = true; }
+    });
+    if (retired) { try { localStorage.setItem("sohee_calendar_v2", JSON.stringify(map)); } catch {} }
     const rv = parseJson("sohee_review_cal_v1", {}) || {};
     Object.values(rv).forEach(entry => {
       if (entry && entry.status === "submitted" && entry.resultDate && entry.title) {
