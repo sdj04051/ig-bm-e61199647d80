@@ -2670,7 +2670,7 @@
       if (!head || !btn || !list) return;
       let open = false;
       function toggle() {
-        open = !open;
+        open = !(list.style.display !== "none");
         list.style.display = open ? "" : "none"; btn.classList.toggle("is-open", open);
         btn.classList.toggle("is-open", open); btn.innerHTML = (open ? "접기" : "펼치기") + '<svg class="md-chevron" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15.375 6 9.375 7.4 7.975 12 12.575 16.6 7.975 18 9.375Z"/></svg>';
       }
