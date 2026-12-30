@@ -3058,7 +3058,8 @@
       "[공모전 발표] 캠코 소상공인 특별채무조정 명칭 공모전 (1월 중 확인)",
       "[공모전 발표] 한전KPS Interesting KPS 윤리·인권 아이디어 (1월 중 확인)",
       "[공모전 발표] 재정경제부 양극화 완화 정책제안 공모 (1월 중 확인)"
-    ]
+    ],
+    "2027-01-16": ["[일정] GFC 2기 데모데이 (디캠프 마포) 12:00~17:30 · 디캠프 마포 5층 박병원홀 · 무료 · 네트워킹 참여 · https://event-us.kr/gfcstartup/event/143452"]
   };
   // 결과까지 끝난 당첨발표(12/29·12/30)는 '발표 대기'에서 제외 — 저장된 캘린더에도 반영
   const RETIRED_ANNOUNCEMENTS = [
@@ -3076,6 +3077,14 @@
       if (kept.length !== map[k].length) { map[k] = kept; retired = true; }
     });
     if (retired) { try { localStorage.setItem("sohee_calendar_v2", JSON.stringify(map)); } catch {} }
+    let seedAdded = false;
+    Object.keys(SEED_CAL).forEach(k => {
+      if (!Object.prototype.hasOwnProperty.call(map, k)) {
+        map[k] = SEED_CAL[k].slice();
+        seedAdded = true;
+      }
+    });
+    if (seedAdded) { try { localStorage.setItem("sohee_calendar_v2", JSON.stringify(map)); } catch {} }
     const rv = parseJson("sohee_review_cal_v1", {}) || {};
     Object.values(rv).forEach(entry => {
       if (entry && entry.status === "submitted" && entry.resultDate && entry.title) {

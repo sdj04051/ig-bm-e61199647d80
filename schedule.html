@@ -932,6 +932,7 @@
   }
   .cal-ev-act.del { color: #C4526D; }
   .cal-ev-row { cursor: pointer; }
+  .cal-ev-txt { overflow-wrap: anywhere; word-break: break-word; }
   .cal-ev-row.done { opacity: 0.6; }
   .cal-ev-row.done .cal-ev-txt { text-decoration: line-through; color: #9A7485; }
   /* === 날짜가 지난 일정 자동 완료 표시 (Asia/Seoul 기준 오늘 이전) === */
@@ -2711,7 +2712,8 @@
       "[공모전 발표] 캠코 소상공인 특별채무조정 명칭 공모전 (1월 중 확인)",
       "[공모전 발표] 한전KPS Interesting KPS 윤리·인권 아이디어 (1월 중 확인)",
       "[공모전 발표] 재정경제부 양극화 완화 정책제안 공모 (1월 중 확인)"
-    ]
+    ],
+    "2027-01-16": ["[일정] GFC 2기 데모데이 (디캠프 마포) 12:00~17:30 · 디캠프 마포 5층 박병원홀 · 무료 · 네트워킹 참여 · https://event-us.kr/gfcstartup/event/143452"]
   };
   // 오늘 날짜는 기기 시간대와 무관하게 한국 시간(Asia/Seoul) 기준 YYYY-MM-DD 로 계산한다
   function kstTodayKey() {
@@ -2767,12 +2769,24 @@
     if (changed) { try { localStorage.setItem(CAL_KEY_V2, JSON.stringify(map)); } catch {} }
     return map;
   }
+  // 새로 추가한 시드 일정을 기기에 이미 저장된 캘린더에도 반영 (그 날짜 키가 아직 없을 때만 1회 추가 — 사용자가 편집·삭제한 날짜는 건드리지 않음)
+  function mergeMissingSeedDates(map) {
+    let changed = false;
+    Object.keys(SEED_CAL_EVENTS).forEach(k => {
+      if (!Object.prototype.hasOwnProperty.call(map, k)) {
+        map[k] = SEED_CAL_EVENTS[k].slice();
+        changed = true;
+      }
+    });
+    if (changed) { try { localStorage.setItem(CAL_KEY_V2, JSON.stringify(map)); } catch {} }
+    return map;
+  }
   function loadCalMap() {
     try {
       const raw = localStorage.getItem(CAL_KEY_V2);
       if (raw) {
         const obj = JSON.parse(raw);
-        if (obj && typeof obj === "object") return mergeReviewItems(retirePassedAnnouncements(obj));
+        if (obj && typeof obj === "object") return mergeReviewItems(mergeMissingSeedDates(retirePassedAnnouncements(obj)));
       }
       // First-time migration: merge SEED + any v1 custom events
       const merged = {};
