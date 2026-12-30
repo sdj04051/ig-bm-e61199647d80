@@ -937,9 +937,10 @@
   /* === 날짜가 지난 일정 자동 완료 표시 (Asia/Seoul 기준 오늘 이전) === */
   .cal-ev-row.past-done { opacity: 0.55; }
   .cal-ev-row.past-done .cal-ev-txt { text-decoration: line-through; color: #9A7485; }
-  .cal-cell.past-done .cal-num { text-decoration: line-through; opacity: 0.55; }
+  /* 캘린더 날짜 숫자·하트에는 빗금(취소선)을 긋지 않음 */
+  .cal-cell.past-done .cal-num { text-decoration: none; opacity: 1; }
   .cal-cell.past-done .cal-dots { opacity: 0.55; }
-  .cal-cell.past-done .cal-heart { text-decoration: line-through; }
+  .cal-cell.past-done .cal-heart { text-decoration: none; }
 
 
   /* === SUBPAGES: hide repeated profile sidebar & expand main content full width === */
