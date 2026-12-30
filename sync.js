@@ -1,7 +1,8 @@
 (function () {
   const API = "https://script.google.com/macros/s/AKfycbwSEVD3i0d5p9AGCz6ZowpfKOsOOCgahvdJyKFd4eKXT9a8Mdop2PWIdC1oG8QC6C3Q8Q/exec";
   const SYNC_PREFIXES = ["sohee_", "igbm_", "daily_"];
-  const SKIP = new Set(["sohee_vid_v1", "sohee_visit_date", "sohee_visit_today", "sohee_visit_total", "sohee_guestbook_v1"]);
+  // sohee_notices_read_v1은 notices.js가 합집합(union) 병합으로 직접 동기화한다
+  const SKIP = new Set(["sohee_vid_v1", "sohee_visit_date", "sohee_visit_today", "sohee_visit_total", "sohee_guestbook_v1", "sohee_notices_read_v1"]);
   const LOCK_MS = 12000;
 
   function shouldSync(k) {

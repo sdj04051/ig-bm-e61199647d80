@@ -2209,7 +2209,7 @@
 
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
-<script src="./sync.js?v=20261229v4"></script>
+<script src="./sync.js?v=20261230v5"></script>
 </head>
 <body>
 <div class="cy-shell">
@@ -2320,10 +2320,22 @@
                 </a>
               </div>
               <div class="news-counts">
-                <div class="nc-cell"><span>북마크</span><b>996</b></div>
-                <div class="nc-cell"><span>누적응모</span><b>158</b></div>
-                <div class="nc-cell"><span>오늘루틴</span><b id="stat-done">0/3</b></div>
-                <div class="nc-cell"><span>도서관</span><b id="stat-dday">D-2</b></div>
+                <a class="nc-cell nc-tile" id="tile-jobs" href="./jobs.html">
+                  <span class="nc-k">지원 현황</span>
+                  <span class="nc-v"><span class="nc-line">대기 <b id="tile-jobs-wait">–</b>건</span><span class="nc-line">마감임박 <b id="tile-jobs-due">–</b>건</span></span>
+                </a>
+                <a class="nc-cell nc-tile" id="tile-todo" href="./todo.html">
+                  <span class="nc-k">오늘 할 일</span>
+                  <span class="nc-v">미완료 <b id="tile-todo-v">–</b>개</span>
+                </a>
+                <a class="nc-cell nc-tile" id="tile-next" href="./schedule.html">
+                  <span class="nc-k">다음 일정</span>
+                  <span class="nc-v" id="tile-next-v">–</span>
+                </a>
+                <a class="nc-cell nc-tile" id="tile-survey" href="./jobs.html#survey">
+                  <span class="nc-k">발표 대기 설문</span>
+                  <span class="nc-v" id="tile-survey-v">–</span>
+                </a>
               </div>
             </div>
           </section>
@@ -2927,8 +2939,274 @@
   .cal-ev-row.cat-survey { border-left: 3px solid #5AB892 !important; }
   .cal-ev-row.cat-mine { border-left: 3px solid #F29A63 !important; }
   .cal-ev-row.cat-lib { border-left: 3px solid #E682A9 !important; }
+
+  /* === HOME 4-TILE SUMMARY (지원 현황 · 오늘 할 일 · 다음 일정 · 발표 대기 설문) === */
+  .news-counts .nc-tile {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    min-width: 0 !important;
+    text-decoration: none !important;
+    color: inherit !important;
+    cursor: pointer;
+    -webkit-tap-highlight-color: rgba(224,79,130,0.12);
+  }
+  .news-counts .nc-tile:hover { background: #FFF3F8 !important; }
+  .news-counts .nc-tile:active { background: #FDEAF2 !important; }
+  .news-counts .nc-tile .nc-k {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: var(--muted, #8F5A72) !important;
+    line-height: 1.25 !important;
+    white-space: nowrap;
+  }
+  .news-counts .nc-tile .nc-v {
+    display: block !important;
+    font-size: 12.5px !important;
+    font-weight: 800 !important;
+    color: #B0386A !important;
+    line-height: 1.3 !important;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .news-counts .nc-tile .nc-v b { color: #E04F82 !important; }
+  .news-counts .nc-tile .nc-v .nc-line { display: block; white-space: nowrap; }
+  .news-counts .nc-tile .nc-v .nc-sub { font-size: 11px; font-weight: 700; color: #9B7888; }
+
+  /* === PC HEADER ALIGNMENT: 제목을 키티 미니룸 왼쪽 라인에 맞추고 살짝 아래로 === */
+  @media (min-width: 720px) {
+    .cy-head {
+      display: grid !important;
+      grid-template-columns: var(--pc-title-offset, 269px) max-content minmax(0, 1fr) !important;
+      align-items: center !important;
+      justify-content: initial !important;
+      column-gap: 0 !important;
+      row-gap: 0 !important;
+      padding: 2px 4px 4px 0 !important;
+    }
+    .cy-head .cy-counts {
+      grid-column: 1; grid-row: 1;
+      justify-self: start; align-self: center;
+      position: relative; top: 8px;
+    }
+    .cy-head .cy-title {
+      grid-column: 2; grid-row: 1;
+      justify-self: start; align-self: center;
+      position: relative; top: 8px;
+      margin: 0 !important;
+      white-space: nowrap;
+    }
+    .cy-head .cy-url {
+      grid-column: 3; grid-row: 1;
+      justify-self: end; align-self: center;
+      position: relative; top: 8px;
+      text-align: right;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
 </style>
 
-<script src="./notices.js?v=20261229v3" defer></script>
+<script>
+(function initHomeTiles() {
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function kstParts() {
+    try {
+      const p = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+      const g = (t) => { const hit = p.find(x => x.type === t); return hit ? hit.value : ""; };
+      if (g("year") && g("month") && g("day")) return { y: +g("year"), m: +g("month"), d: +g("day") };
+    } catch {}
+    const n = new Date();
+    return { y: n.getFullYear(), m: n.getMonth() + 1, d: n.getDate() };
+  }
+  const T = kstParts();
+  const todayKey = `${T.y}-${pad(T.m)}-${pad(T.d)}`;
+  const todayUtc = Date.UTC(T.y, T.m - 1, T.d);
+  function keyToUtc(k) { const [y, m, d] = k.split("-").map(Number); return Date.UTC(y, m - 1, d); }
+  function diffDays(k) { return Math.round((keyToUtc(k) - todayUtc) / 86400000); }
+  function parseJson(key, fallback) {
+    try { const raw = localStorage.getItem(key); if (raw === null) return fallback; const v = JSON.parse(raw); return v == null ? fallback : v; } catch { return fallback; }
+  }
+
+  // ---- 2. 오늘 할 일: sohee_todos_v1 (없으면 기본 할 일) ----
+  (function () {
+    const el = document.getElementById("tile-todo-v");
+    if (!el) return;
+    let todos = parseJson("sohee_todos_v1", null);
+    if (!Array.isArray(todos)) {
+      try { todos = (typeof DEFAULT_TODOS !== "undefined" && Array.isArray(DEFAULT_TODOS)) ? DEFAULT_TODOS : []; } catch { todos = []; }
+    }
+    const pending = todos.filter(t => t && !t.done).length;
+    el.textContent = String(pending);
+    const tile = document.getElementById("tile-todo");
+    if (tile) tile.title = `오늘 할 일 미완료 ${pending}개 · 완료 ${todos.length - pending}/${todos.length}`;
+  })();
+
+  // ---- 캘린더 데이터 (schedule.html과 같은 소스: sohee_calendar_v2 + sohee_review_cal_v1) ----
+  const SEED_CAL = {
+    "2026-12-28": ["[마감] 오늘클립 챌린지 4주차 (23:59)"],
+    "2026-12-29": ["[당첨발표] 대한어머니회 · 문체부 · 성남시 · 만화영상진흥원 (유력)"],
+    "2026-12-30": ["[반납] 지샘터 도서관 책 3권 마감", "[면접] ㈜넥스트빌더 1차 결과 예정", "[당첨발표] 신용보증재단 · 서울교통공사 · 씨울프 · 건설근로자"],
+    "2026-12-31": ["[당첨발표] 경기문화재단 소통채널 (GS25 2,000원 300명)"],
+    "2027-01-04": ["[당첨발표] 인천 도시재생 · 통일플러스 · 국립박물관문화재단 (전원 발송)"],
+    "2027-01-15": [
+      "[공모전 발표] 캠코 소상공인 특별채무조정 명칭 공모전 (1월 중 확인)",
+      "[공모전 발표] 한전KPS Interesting KPS 윤리·인권 아이디어 (1월 중 확인)",
+      "[공모전 발표] 재정경제부 양극화 완화 정책제안 공모 (1월 중 확인)"
+    ]
+  };
+  function loadCalendar() {
+    let base = parseJson("sohee_calendar_v2", null);
+    if (!base || typeof base !== "object" || Array.isArray(base)) base = SEED_CAL;
+    const map = {};
+    Object.keys(base).forEach(k => { map[k] = Array.isArray(base[k]) ? base[k].slice() : []; });
+    const rv = parseJson("sohee_review_cal_v1", {}) || {};
+    Object.values(rv).forEach(entry => {
+      if (entry && entry.status === "submitted" && entry.resultDate && entry.title) {
+        const label = "[공모전 발표] " + entry.title;
+        if (!Array.isArray(map[entry.resultDate])) map[entry.resultDate] = [];
+        if (!map[entry.resultDate].includes(label)) map[entry.resultDate].push(label);
+      }
+    });
+    return map;
+  }
+  const calMap = loadCalendar();
+  const doneMap = parseJson("sohee_cal_done_v1", {}) || {};
+  const todosForLib = parseJson("sohee_todos_v1", []) || [];
+  const libDone = Object.keys(doneMap).some(k => k.includes("지샘터") && doneMap[k] === true)
+    || (Array.isArray(todosForLib) && todosForLib.some(t => String(t.text || "").includes("지샘터") && !!t.done));
+
+  // ---- 3. 다음 일정: 오늘(KST) 이후 가장 가까운 일정 1개 ----
+  (function () {
+    const el = document.getElementById("tile-next-v");
+    if (!el) return;
+    const tile = document.getElementById("tile-next");
+    const list = [];
+    Object.keys(calMap).forEach(k => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || k < todayKey) return;
+      const arr = Array.isArray(calMap[k]) ? calMap[k] : [];
+      arr.forEach(txt => {
+        const s = String(txt || "").trim();
+        if (!s) return;
+        if (doneMap[k + "::" + s] === true) return;
+        if (s.includes("지샘터") && libDone) return;
+        list.push({ date: k, text: s });
+      });
+    });
+    list.sort((a, b) => a.date.localeCompare(b.date));
+    const next = list[0];
+    if (!next) { el.textContent = "일정 없음"; if (tile) tile.title = "예정된 일정이 없어요"; return; }
+    const diff = diffDays(next.date);
+    const parts = next.date.split("-");
+    const dday = diff === 0 ? "D-DAY" : "D-" + diff;
+    el.innerHTML = `${dday} <span class="nc-sub">${Number(parts[1])}/${Number(parts[2])}</span>`;
+    if (tile) tile.title = `${next.date} ${next.text}`;
+  })();
+
+  // ---- 4. 발표 대기 설문: 7일 안에 발표 예정인 설문·퀴즈·공모전 (KST) ----
+  (function () {
+    const el = document.getElementById("tile-survey-v");
+    if (!el) return;
+    const tile = document.getElementById("tile-survey");
+    let cnt = 0, first = null;
+    Object.keys(calMap).forEach(k => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+      const diff = diffDays(k);
+      if (diff < 0 || diff > 7) return;
+      const arr = Array.isArray(calMap[k]) ? calMap[k] : [];
+      arr.forEach(txt => {
+        const s = String(txt || "");
+        if (!/발표/.test(s)) return;
+        if (doneMap[k + "::" + s] === true) return;
+        cnt++;
+        if (!first || k < first.date) first = { date: k, text: s };
+      });
+    });
+    if (!cnt) { el.textContent = "대기 없음"; if (tile) tile.title = "7일 안에 예정된 발표가 없어요"; return; }
+    el.innerHTML = `발표 임박 <b>${cnt}</b>건`;
+    if (tile && first) tile.title = `${first.date.slice(5).replace("-", "/")} ${first.text}`;
+  })();
+
+  // ---- 1. 지원 현황: jobs.html의 APPLIED_JOBS·BOOKMARK_JOBS·REC_JOBS 실시간 파싱 ----
+  function parseJobsArray(html, name) {
+    const m = html.match(new RegExp("const\\s+" + name + "\\s*=\\s*(\\[[^\\n]*\\]);"));
+    if (!m) return null;
+    try { return JSON.parse(m[1]); } catch { return null; }
+  }
+  function parseDeadline(meta) {
+    const m = String(meta || "").match(/~\s*(\d{1,2})\/(\d{1,2})/);
+    if (!m) return null;
+    const mm = Number(m[1]), dd = Number(m[2]);
+    const yy = (mm < T.m) ? T.y + 1 : T.y;
+    const key = `${yy}-${pad(mm)}-${pad(dd)}`;
+    return { key, diff: diffDays(key) };
+  }
+  (function () {
+    const waitEl = document.getElementById("tile-jobs-wait");
+    const dueEl = document.getElementById("tile-jobs-due");
+    const tile = document.getElementById("tile-jobs");
+    if (!waitEl || !dueEl) return;
+    fetch("./jobs.html", { cache: "no-store" })
+      .then(r => r.ok ? r.text() : Promise.reject(new Error("http " + r.status)))
+      .then(html => {
+        const applied = parseJobsArray(html, "APPLIED_JOBS");
+        const bm = parseJobsArray(html, "BOOKMARK_JOBS") || [];
+        const rec = parseJobsArray(html, "REC_JOBS") || [];
+        if (!applied) throw new Error("no APPLIED_JOBS");
+        const st = parseJson("sohee_job_status_v1", {}) || {};
+        const appliedIds = new Set(applied.map(j => j.id));
+        let waiting = applied.filter(j => String(j.status || "").includes("진행")).length;
+        bm.concat(rec).forEach(j => { if (st[j.id] === "applied" && !appliedIds.has(j.id)) waiting++; });
+        const seen = new Set();
+        let due = 0;
+        const consider = (j, active) => {
+          if (!j || !active || seen.has(j.id)) return;
+          seen.add(j.id);
+          const dl = parseDeadline(j.meta);
+          if (dl && dl.diff >= 0 && dl.diff <= 7) due++;
+        };
+        applied.forEach(j => consider(j, String(j.status || "").includes("진행")));
+        bm.forEach(j => consider(j, st[j.id] !== "applied" && st[j.id] !== "skip"));
+        rec.forEach(j => consider(j, st[j.id] !== "applied" && st[j.id] !== "skip"));
+        waitEl.textContent = String(waiting);
+        dueEl.textContent = String(due);
+        if (tile) tile.title = `지원 진행중 ${waiting}건 · 7일 안 마감 ${due}건`;
+      })
+      .catch(() => {
+        waitEl.textContent = "–";
+        dueEl.textContent = "–";
+        if (tile) tile.title = "지원 현황을 불러오지 못했어요";
+      });
+  })();
+})();
+</script>
+
+<script>
+(function syncPcTitleOffset() {
+  const head = document.querySelector(".cy-head");
+  const mini = document.querySelector(".cy-miniroom-pc");
+  if (!head || !mini) return;
+  const mq = window.matchMedia("(min-width: 720px)");
+  function apply() {
+    if (!mq.matches) { head.style.removeProperty("--pc-title-offset"); return; }
+    const hr = head.getBoundingClientRect();
+    const mr = mini.getBoundingClientRect();
+    if (!mr.width) return;
+    const padLeft = parseFloat(getComputedStyle(head).paddingLeft) || 0;
+    const off = Math.max(0, Math.round((mr.left - hr.left - padLeft) * 10) / 10);
+    head.style.setProperty("--pc-title-offset", off + "px");
+  }
+  apply();
+  window.addEventListener("resize", apply);
+  window.addEventListener("load", apply);
+  if (mq.addEventListener) mq.addEventListener("change", apply);
+  setTimeout(apply, 400);
+})();
+</script>
+
+<script src="./notices.js?v=20261230v4" defer></script>
 </body>
 </html>

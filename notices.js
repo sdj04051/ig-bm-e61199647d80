@@ -1,5 +1,8 @@
 (function initSoheeNotices() {
   const READ_KEY = "sohee_notices_read_v1";
+  const API = "https://script.google.com/macros/s/AKfycbwSEVD3i0d5p9AGCz6ZowpfKOsOOCgahvdJyKFd4eKXT9a8Mdop2PWIdC1oG8QC6C3Q8Q/exec";
+  const PUSH_WAIT_MS = 1500;
+  const pushState = { version: 0, pushedVersion: 0 };
   const STYLE_ID = "sohee-notices-style";
   if (!document.getElementById(STYLE_ID)) {
     const st = document.createElement("style");
@@ -216,11 +219,83 @@
     document.head.appendChild(st);
   }
 
-  function loadRead() {
-    try { return JSON.parse(localStorage.getItem(READ_KEY) || "[]"); } catch { return []; }
+  function parseIds(raw) {
+    try {
+      const arr = JSON.parse(raw || "[]");
+      return Array.isArray(arr) ? arr.filter(x => typeof x === "string" && x) : [];
+    } catch { return []; }
   }
-  function saveRead(ids) {
-    try { localStorage.setItem(READ_KEY, JSON.stringify(ids)); } catch {}
+  function loadLocalRead() {
+    try { return parseIds(localStorage.getItem(READ_KEY)); } catch { return []; }
+  }
+  function persistLocalRead() {
+    try { localStorage.setItem(READ_KEY, JSON.stringify(Array.from(readIds))); } catch {}
+  }
+
+  let readIds = new Set(loadLocalRead());
+
+  // 같은 날짜의 시간대별 북마크 알림(id: {날짜}-bm-09 등)을 읽었으면 합산 알림({날짜}-bm-daily)도 읽음으로 본다
+  function legacyDailyRead(n) {
+    const m = /^(\d{4}-\d{2}-\d{2})-bm-daily$/.exec(n.id || "");
+    if (!m) return false;
+    const prefix = m[1] + "-bm-";
+    for (const id of readIds) {
+      if (id !== n.id && id.startsWith(prefix)) return true;
+    }
+    return false;
+  }
+  function isRead(n) {
+    return readIds.has(n.id) || legacyDailyRead(n);
+  }
+
+  function migrateLegacyRead() {
+    let changed = false;
+    notices.forEach(n => {
+      if (!n || !n.id || readIds.has(n.id)) return;
+      if (legacyDailyRead(n)) { readIds.add(n.id); changed = true; }
+    });
+    return changed;
+  }
+
+  function fetchRemoteRead() {
+    return fetch(API + "?action=sync_get&t=" + Date.now(), { cache: "no-store" })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if (!d || !d.ok || !d.data) return null;
+        const raw = d.data[READ_KEY];
+        if (raw == null) return [];
+        return parseIds(raw);
+      })
+      .catch(() => null);
+  }
+
+  function pushRemoteRead(useKeepalive) {
+    const ver = pushState.version;
+    const ids = Array.from(readIds);
+    return fetch(API, {
+      method: "POST",
+      keepalive: !!useKeepalive,
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "sync_set", data: { [READ_KEY]: JSON.stringify(ids) } })
+    }).then(r => {
+      if (r && r.ok && ver > pushState.pushedVersion) pushState.pushedVersion = ver;
+    }).catch(() => {});
+  }
+
+  // PC·모바일 읽음 상태를 합집합(union)으로 병합해 어느 기기에서 읽은 알림도 다시 안 뜨게 한다
+  function mergeRemoteRead() {
+    return fetchRemoteRead().then(remote => {
+      if (!remote) return;
+      const remoteSet = new Set(remote);
+      let changed = false;
+      remote.forEach(id => { if (!readIds.has(id)) { readIds.add(id); changed = true; } });
+      if (migrateLegacyRead()) changed = true;
+      if (changed) { pushState.version++; persistLocalRead(); }
+      const missingOnRemote = Array.from(readIds).some(id => !remoteSet.has(id));
+      if (missingOnRemote) pushRemoteRead(false);
+      else pushState.pushedVersion = pushState.version;
+      renderAll();
+    });
   }
   function tagClass(tag) {
     if (tag === "공고" || tag === "채용") return "t-job";
@@ -240,8 +315,7 @@
   let modalBg = null;
 
   function unreadCount() {
-    const read = new Set(loadRead());
-    return notices.filter(n => !read.has(n.id)).length;
+    return notices.filter(n => !isRead(n)).length;
   }
 
   function updateBadge() {
@@ -251,33 +325,64 @@
     bellBadgeEl.style.display = cnt > 0 ? "" : "none";
   }
 
-  function markRead(id) {
-    const read = new Set(loadRead());
-    read.add(id);
-    saveRead(Array.from(read));
+  function renderAll() {
     updateBadge();
-    renderModalList();
+    if (modalBg && modalBg.classList.contains("open")) renderModalList();
     renderHomeUpdatedNews();
   }
 
+  function markRead(id) {
+    if (!id) return Promise.resolve();
+    if (readIds.has(id)) { renderAll(); return Promise.resolve(); }
+    readIds.add(id);
+    pushState.version++;
+    persistLocalRead();
+    renderAll();
+    return pushRemoteRead(false);
+  }
+
   function markAllRead() {
-    saveRead(notices.map(n => n.id));
-    updateBadge();
-    renderModalList();
-    renderHomeUpdatedNews();
+    let changed = false;
+    notices.forEach(n => {
+      if (n && n.id && !readIds.has(n.id)) { readIds.add(n.id); changed = true; }
+    });
+    if (changed) { pushState.version++; persistLocalRead(); }
+    renderAll();
+    return changed ? pushRemoteRead(false) : Promise.resolve();
+  }
+
+  // 알림을 누르면 읽음 저장·시트 동기화가 끝난 뒤(최대 1.5초 대기) 이동해서
+  // 페이지가 먼저 넘어가며 읽음이 유실되는 문제를 막는다
+  function handleNoticeClick(e, n) {
+    const href = n.href || "./index.html";
+    const openNew = e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1;
+    const push = markRead(n.id);
+    if (openNew) return;
+    e.preventDefault();
+    let navigated = false;
+    const go = () => {
+      if (navigated) return;
+      navigated = true;
+      window.location.href = href;
+    };
+    const timer = setTimeout(go, PUSH_WAIT_MS);
+    Promise.resolve(push).then(() => {
+      clearTimeout(timer);
+      if (pushState.version <= pushState.pushedVersion) go();
+      else setTimeout(go, 200);
+    });
   }
 
   function renderModalList() {
     const list = modalBg && modalBg.querySelector(".nt-list");
     if (!list) return;
-    const read = new Set(loadRead());
     list.innerHTML = "";
     if (!notices.length) {
       list.innerHTML = '<div class="nt-empty">아직 도착한 알림이 없어요 ♡</div>';
       return;
     }
     notices.forEach(n => {
-      const isUnread = !read.has(n.id);
+      const isUnread = !isRead(n);
       const a = document.createElement("a");
       a.className = "nt-item" + (isUnread ? " unread" : "");
       a.href = n.href || "./index.html";
@@ -289,7 +394,7 @@
         `</div>` +
         `<div class="nt-item-title">${n.title || ""}</div>` +
         (n.body ? `<div class="nt-item-body">${n.body}</div>` : ``);
-      a.addEventListener("click", () => markRead(n.id));
+      a.addEventListener("click", (e) => handleNoticeClick(e, n));
       list.appendChild(a);
     });
   }
@@ -297,17 +402,16 @@
   function renderHomeUpdatedNews() {
     const host = document.querySelector(".news-wrap .news-list");
     if (!host || !notices.length) return;
-    const read = new Set(loadRead());
     host.innerHTML = "";
     notices.slice(0, 4).forEach(n => {
-      const isUnread = !read.has(n.id);
+      const isUnread = !isRead(n);
       const a = document.createElement("a");
       a.className = "news-item";
       a.href = n.href || "./index.html";
       a.innerHTML =
         `<span class="cy-badge ${homeBadgeClass(n.tag)}">${n.tag || "알림"}</span>` +
         `<span>${isUnread ? '<span class="nt-home-dot"></span>' : ''}${n.title || ""}</span>`;
-      a.addEventListener("click", () => markRead(n.id));
+      a.addEventListener("click", (e) => handleNoticeClick(e, n));
       host.appendChild(a);
     });
     const note = host.closest("section") && host.closest("section").querySelector(".sec-note");
@@ -373,15 +477,27 @@
 
   function start() {
     ensureUI();
-    fetch("./notices.json?t=" + Date.now())
+    fetch("./notices.json?t=" + Date.now(), { cache: "no-store" })
       .then(r => r.ok ? r.json() : [])
       .then(arr => {
         notices = Array.isArray(arr) ? arr : [];
-        updateBadge();
-        renderHomeUpdatedNews();
+        migrateLegacyRead();
+        renderAll();
+        return mergeRemoteRead();
       })
-      .catch(() => {});
+      .catch(() => { mergeRemoteRead(); });
   }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") {
+      if (pushState.version > pushState.pushedVersion) pushRemoteRead(true);
+    } else if (document.visibilityState === "visible" && notices.length) {
+      mergeRemoteRead();
+    }
+  });
+  window.addEventListener("pagehide", () => {
+    if (pushState.version > pushState.pushedVersion) pushRemoteRead(true);
+  });
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start);

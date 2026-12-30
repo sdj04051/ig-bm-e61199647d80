@@ -934,6 +934,12 @@
   .cal-ev-row { cursor: pointer; }
   .cal-ev-row.done { opacity: 0.6; }
   .cal-ev-row.done .cal-ev-txt { text-decoration: line-through; color: #9A7485; }
+  /* === 날짜가 지난 일정 자동 완료 표시 (Asia/Seoul 기준 오늘 이전) === */
+  .cal-ev-row.past-done { opacity: 0.55; }
+  .cal-ev-row.past-done .cal-ev-txt { text-decoration: line-through; color: #9A7485; }
+  .cal-cell.past-done .cal-num { text-decoration: line-through; opacity: 0.55; }
+  .cal-cell.past-done .cal-dots { opacity: 0.55; }
+  .cal-cell.past-done .cal-heart { text-decoration: line-through; }
 
 
   /* === SUBPAGES: hide repeated profile sidebar & expand main content full width === */
@@ -2232,7 +2238,7 @@
 
 </style>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2" as="font" type="font/woff2" crossorigin />
-<script src="./sync.js?v=20261229v4"></script>
+<script src="./sync.js?v=20261230v5"></script>
 </head>
 <body>
 <div class="cy-shell">
@@ -2707,9 +2713,20 @@
       "[공모전 발표] 재정경제부 양극화 완화 정책제안 공모 (1월 중 확인)"
     ]
   };
+  // 오늘 날짜는 기기 시간대와 무관하게 한국 시간(Asia/Seoul) 기준 YYYY-MM-DD 로 계산한다
+  function kstTodayKey() {
+    try {
+      const p = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+      const g = (t) => { const hit = p.find(x => x.type === t); return hit ? hit.value : ""; };
+      if (g("year") && g("month") && g("day")) return `${g("year")}-${g("month")}-${g("day")}`;
+    } catch {}
+    const n = new Date();
+    return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`;
+  }
   const _calNow = new Date();
-  let calYear = _calNow.getFullYear(), calMonth = _calNow.getMonth();
-  let calSelected = `${calYear}-${String(calMonth+1).padStart(2,"0")}-${String(_calNow.getDate()).padStart(2,"0")}`;
+  const _calTodayKey = kstTodayKey();
+  let calYear = Number(_calTodayKey.slice(0, 4)), calMonth = Number(_calTodayKey.slice(5, 7)) - 1;
+  let calSelected = _calTodayKey;
   let calEditMode = false;
 
   function fmtDateKey(y, m, d) {
@@ -2785,6 +2802,7 @@
     const map = loadCalMap();
     const list = Array.isArray(map[calSelected]) ? map[calSelected] : [];
     const doneMap = loadCalDone();
+    const isPastDay = calSelected < kstTodayKey();
     host.innerHTML = "";
     if (!list.length) {
       const emp = document.createElement("div");
@@ -2809,7 +2827,7 @@
         : evCat === "pink" ? "🩷 "
         : "🧡 ";
       const r = document.createElement("div");
-      r.className = "cal-ev-row cat-" + evCat + (isDone ? " done" : "");
+      r.className = "cal-ev-row cat-" + evCat + (isDone ? " done" : "") + (isPastDay ? " past-done" : "");
       const sp = document.createElement("span");
       sp.className = "cal-ev-txt";
       sp.style.flex = "1";
@@ -2890,8 +2908,7 @@
     });
     const firstDow = new Date(calYear, calMonth, 1).getDay();
     const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-    const now = new Date();
-    const todayKey = fmtDateKey(now.getFullYear(), now.getMonth(), now.getDate());
+    const todayKey = kstTodayKey();
     const map = loadCalMap();
     for (let i = 0; i < firstDow; i++) {
       const e = document.createElement("div");
@@ -2919,6 +2936,7 @@
       } else if (hasOther) {
         cell.classList.add("has-ev");
       }
+      if (key < todayKey && arr.length) cell.classList.add("past-done");
       const _getEvCat = (t) => {
         const str = String(t || "");
         if (/공모전/.test(str)) return "contest";
@@ -3026,6 +3044,6 @@
   }
 </style>
 
-<script src="./notices.js?v=20261229v3" defer></script>
+<script src="./notices.js?v=20261230v4" defer></script>
 </body>
 </html>
