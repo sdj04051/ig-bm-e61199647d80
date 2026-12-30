@@ -2326,7 +2326,7 @@
                 </a>
                 <a class="nc-cell nc-tile" id="tile-todo" href="./todo.html">
                   <span class="nc-k">오늘 할 일</span>
-                  <span class="nc-v">미완료 <b id="tile-todo-v">–</b>개</span>
+                  <span class="nc-v"><span class="nc-line">미완료 <b id="tile-todo-v">–</b>개</span></span>
                 </a>
                 <a class="nc-cell nc-tile" id="tile-next" href="./schedule.html">
                   <span class="nc-k">다음 일정</span>
@@ -2962,7 +2962,10 @@
     white-space: nowrap;
   }
   .news-counts .nc-tile .nc-v {
-    display: block !important;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 32px;
     font-size: 12.5px !important;
     font-weight: 800 !important;
     color: #B0386A !important;
@@ -3102,7 +3105,7 @@
     const diff = diffDays(next.date);
     const parts = next.date.split("-");
     const dday = diff === 0 ? "D-DAY" : "D-" + diff;
-    el.innerHTML = `${dday} <span class="nc-sub">${Number(parts[1])}/${Number(parts[2])}</span>`;
+    el.innerHTML = `<span class="nc-line">${dday} <span class="nc-sub">${Number(parts[1])}/${Number(parts[2])}</span></span>`;
     if (tile) tile.title = `${next.date} ${next.text}`;
   })();
 
@@ -3126,7 +3129,7 @@
       });
     });
     if (!cnt) { el.textContent = "대기 없음"; if (tile) tile.title = "7일 안에 예정된 발표가 없어요"; return; }
-    el.innerHTML = `발표 임박 <b>${cnt}</b>건`;
+    el.innerHTML = `<span class="nc-line">발표 임박 <b>${cnt}</b>건</span>`;
     if (tile && first) tile.title = `${first.date.slice(5).replace("-", "/")} ${first.text}`;
   })();
 
