@@ -2661,6 +2661,13 @@
         <!-- Right Main Content Sheet -->
         <main class="cy-right">
           <section id="books-sec">
+            <div class="bk-elib-bar" aria-label="전자도서관 바로가기">
+              <span class="bk-elib-title">📖 전자도서관 바로가기</span>
+              <div class="bk-elib-links">
+                <a class="bk-elib-link" href="https://elib.seoul.go.kr/main" target="_blank" rel="noopener">서울도서관 전자도서관<span class="bk-elib-arrow" aria-hidden="true">↗</span></a>
+                <a class="bk-elib-link" href="https://e-lib.sen.go.kr/" target="_blank" rel="noopener">서울시교육청 전자도서관<span class="bk-elib-arrow" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
             <div class="bk-top-controls">
               <div class="bk-view-seg" role="tablist" aria-label="보기 방식">
                 <button class="bk-seg-btn active" id="view-shelf-btn" type="button">표지 보기</button>
@@ -4291,6 +4298,38 @@
     .sp-author { font-size: 10px; }
     .sp-pill { font-size: 10.5px; height: 20px; padding: 0 7px; }
     .sp-note { display: flex; }
+  }
+</style>
+
+<style>
+  /* === 전자도서관 바로가기 바 === */
+  .bk-elib-bar {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    background: #FFF7FA; border: 1px solid #EED0DC; border-radius: 12px;
+    padding: 10px 12px; margin-bottom: 10px; box-sizing: border-box;
+  }
+  .bk-elib-title {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12.5px; font-weight: 700; color: #BA4A77; white-space: nowrap;
+  }
+  .bk-elib-links {
+    flex: 1 1 260px; min-width: 0;
+    display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .bk-elib-link {
+    flex: 1 1 150px; min-width: 0;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    min-height: 36px; padding: 0 12px; border-radius: 9px;
+    border: 1.5px solid #E3A7C1; background: #FFFFFF; color: #BA4A77;
+    font-size: 12.5px; font-weight: 700; line-height: 1.15; text-decoration: none;
+    white-space: nowrap; box-sizing: border-box;
+  }
+  .bk-elib-link:hover, .bk-elib-link:focus-visible { background: #FCE5EE; border-color: #C95E89; }
+  .bk-elib-link:active { background: #F9D6E4; border-color: #BA4A77; }
+  .bk-elib-arrow { font-size: 12px; color: #E0709C; flex-shrink: 0; }
+  @media (max-width: 380px) {
+    .bk-elib-title { flex: 1 1 100%; }
+    .bk-elib-link { font-size: 12px; padding: 0 9px; }
   }
 </style>
 
